@@ -1,4 +1,4 @@
-<meta charset="utf-8">
+ <meta charset="utf-8">
 <title>Wervingsreserve Crescendo CVO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
@@ -292,6 +292,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <legend><span class="n">5</span>Documenten</legend>
         <div class="f"><label for="fCV">CV *</label><div class="drop"><input id="fCV" type="file" accept=".pdf,.doc,.docx"><span class="hint">PDF of Word, max. 5 MB</span></div></div>
         <div class="f"><label for="fMot">Motivatiebrief</label><div class="drop"><input id="fMot" type="file" accept=".pdf,.doc,.docx"><span class="hint">Mag ook kort. Wat spreekt je aan in werken met volwassenen?</span></div></div>
+        <div class="f full"><label for="fExtra">Andere documenten <span class="hint">· niet verplicht, bv. diploma, getuigschrift of attest kennis Nederlands</span></label><div class="drop"><input id="fExtra" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.png"><span class="hint">Meerdere bestanden mogelijk, max. 5 MB per bestand</span></div></div>
         <div class="f full"><label class="consent"><input type="checkbox" id="fGdpr"> <span>Ik ga ermee akkoord dat Crescendo CVO mijn gegevens en documenten bijhoudt in de wervingsreserve, zodat ik gecontacteerd kan worden voor een passende opdracht. Na 2 jaar krijg ik de vraag of ik in de wervingsreserve wil blijven. Ik kan mijn gegevens altijd laten aanpassen of verwijderen. *</span></label></div>
       </fieldset>
 
@@ -547,6 +548,10 @@ function setIntText(){const v=$("#fBron").value==="vacature";$("#vacWrap").hidde
   $("#intText").textContent=v?"Naast je reactie op deze vacature brengen we graag je interesses in kaart, zodat we je ook kunnen contacteren voor andere passende opdrachten.":"Waar ligt je interesse? Zo kunnen we je contacteren zodra er een opdracht is die bij je past."}
 $("#fBron").addEventListener("change",setIntText);
 $("#fDipTaal").addEventListener("change",e=>{$("#nlWrap").hidden=e.target.value!=="Een andere taal"});
+// komt de kandidaat via een vacaturelink (?vac=…&cl=…), dan staat de vacature al ingevuld
+try{const q=new URLSearchParams(location.search),vac=q.get("vac"),cl=q.get("cl");
+  if(vac){$("#fBron").value="vacature";setIntText();$("#fVac").value=vac}
+  if(cl){const box=$(`[name=cluster][value="${CSS.escape(cl)}"]`);if(box)box.checked=true}}catch(e){}
 const vals=n=>$$(`[name="${n}"]:checked`).map(i=>i.value);
 
 $("#fill").addEventListener("click",()=>{
@@ -740,6 +745,7 @@ const FIELDS=[
  ["Attest kennis Nederlands","Keuze","Formulier","","Enkel bij een diploma in een andere taal: C1 of hoger · B2 · ander niveau · nog niet"],
  ["Andere talen","Tekst","Formulier","","Optioneel"],
  ["CV, Motivatiebrief","Bijlage","Formulier","CV ja","PDF/Word, max 5 MB"],
+ ["Andere documenten","Bijlagen, meerdere","Formulier","","bv. diploma, getuigschrift, attest Nederlands; PDF/Word/afbeelding, max 5 MB per bestand"],
  ["Toestemming bewaring","Ja/nee","Formulier","ja","Zonder vinkje geen inzending"],
  ["Ingediend op","Datum","Automatisch","",""],
  ["Schooljaar","Berekend","Automatisch","","bv. 26-27 (vanaf 1 september)"],
