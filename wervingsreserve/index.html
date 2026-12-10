@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Wervingsreserve Crescendo CVO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
@@ -184,6 +185,26 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
 .ptitle{display:flex;flex-direction:column;line-height:1.25}
 .ptitle b{color:var(--title);font-size:1rem}
 .ptitle span{color:var(--fg-soft);font-size:.85rem}
+
+.lead{margin:0;color:var(--fg-soft)}
+.ponly{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#000}
+  .noprint,nav.tabs,.toast,#scrim,.formfoot,.formgrid>aside,#formAside,.intro{display:none!important}
+  header.top{position:static!important;box-shadow:none!important;border:0!important}
+  .ponly{display:inline;font-weight:400;font-style:italic;color:#555}
+  .cond[hidden]{display:flex!important}
+  .fhead{background:none!important;color:#000!important;padding-left:0!important}
+  .fhead h2,.fhead p{color:#000!important}
+  .f,.avail{break-inside:avoid}
+  body.drawer-open .toast{display:none!important}
+  .formgrid{display:block!important}
+  form.cand{border:0!important;box-shadow:none!important}
+  body.drawer-open main,body.drawer-open header.top{display:none!important}
+  body.drawer-open .drawer{position:static!important;width:auto!important;box-shadow:none!important;border:0!important;display:flex!important}
+  body.drawer-open .drawer .db{overflow:visible!important}
+}
 </style>
 
 <header class="top">
@@ -192,6 +213,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
       <span class="logo"><img src="data:image/png;base64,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" alt="Crescendo CVO, centrum voor volwassenenonderwijs"></span>
       <div class="ptitle"><b>Personeelsdatabank</b><span>Wervingsreserve</span></div>
       <span class="demo">Prototype · voorbeelddata</span>
+      <button class="small noprint" id="pagePrint" type="button">Afdrukken / PDF</button>
     </div>
     <nav class="tabs" aria-label="Schermen">
       <a href="#formulier">1 · Formulier kandidaat</a>
@@ -227,12 +249,13 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <div class="f"><label for="fWoon">Woonplaats</label><input id="fWoon" type="text" placeholder="bv. Mechelen"></div>
         <div class="f"><label for="fBron">Waarom solliciteer je? *</label>
           <select id="fBron"><option value="spontaan">Spontane sollicitatie</option><option value="vacature">Ik reageer op een vacature</option></select></div>
-        <div class="f full" id="vacWrap" hidden><label for="fVac">Welke vacature?</label><input id="fVac" type="text" placeholder="Wordt automatisch ingevuld als je via de vacaturelink komt"></div>
+        <div class="f full cond" id="vacWrap" hidden><label for="fVac">Welke vacature? <span class="ponly">· verschijnt enkel bij een reactie op een vacature</span></label><input id="fVac" type="text" placeholder="Wordt automatisch ingevuld als je via de vacaturelink komt"></div>
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">2</span>Wat wil je doen?</legend>
-        <div class="f full"><label>Functie *</label><div class="chips" id="fFunctie"></div></div>
+        <legend><span class="n">2</span>Jouw interesses</legend>
+        <p class="f full lead" id="intText">Waar ligt je interesse? Zo kunnen we je contacteren zodra er een opdracht is die bij je past.</p>
+        <div class="f full"><label>Voor welke functies heb je interesse? * <span class="hint">· meerdere mogelijk</span></label><div class="chips" id="fFunctie"></div></div>
         <div class="f full"><label>Opleidingsdomein(en) * <span class="hint">· meerdere mogelijk, bepaalt welke adjunct je sollicitatie krijgt</span></label><div class="chips" id="fCluster"></div></div>
         <div class="f full"><label for="fVakken">Vakken of modules die je kan geven</label><input id="fVakken" type="text" placeholder="bv. Engels B1, Excel gevorderd, Wiskunde 2e graad"></div>
       </fieldset>
@@ -246,24 +269,30 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
           <select id="fErv"><option>Geen</option><option>Minder dan 2 jaar</option><option>2 tot 5 jaar</option><option>Meer dan 5 jaar</option></select></div>
         <div class="f"><label for="fVwo">Ervaring met volwassenen?</label>
           <select id="fVwo"><option>Nee</option><option>Ja</option></select></div>
+        <div class="f"><label for="fDipTaal">In welke taal behaalde je je diploma? *</label>
+          <select id="fDipTaal"><option value="">Kies…</option><option>Nederlands</option><option>Een andere taal</option></select></div>
+        <div class="f cond" id="nlWrap" hidden><label for="fNl">Heb je een attest kennis Nederlands? <span class="ponly">· verschijnt enkel bij een diploma in een andere taal</span></label>
+          <select id="fNl"><option value="">Kies…</option><option>Ja, niveau C1 of hoger</option><option>Ja, niveau B2</option><option>Ja, ander niveau</option><option>Nog niet</option></select>
+          <span class="hint">Wie lesgeeft met een diploma in een andere taal, heeft een bewijs van kennis van het Nederlands nodig.</span></div>
+        <div class="f full"><label for="fTalen">Welke andere talen spreek je? <span class="hint">· niet verplicht, vaak een troef</span></label><input id="fTalen" type="text" placeholder="bv. Frans, Engels, Arabisch"></div>
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">4</span>Waar en wanneer?</legend>
-        <div class="f full"><label>Campussen waar je kan werken *</label><div class="chips" id="fCampus"></div></div>
+        <legend><span class="n">4</span>Waar en wanneer kan je werken?</legend>
+        <div class="f full"><label>Campussen waar je kan werken *</label><div class="chips" id="fCampus"></div>
+          <div class="chips" style="margin-top:6px"><label><input type="checkbox" id="fOnline"> Ik kan ook online lesgeven</label></div></div>
         <div class="f"><label for="fVanaf">Beschikbaar vanaf *</label><input id="fVanaf" type="date"></div>
         <div class="f"><label for="fUren">Gewenste opdracht</label>
           <select id="fUren"><option>Enkele uren per week</option><option>Halftijds</option><option>Voltijds</option><option>Enkel vervangingen</option></select></div>
         <div class="f full"><label>Wanneer kan je lesgeven? <span class="hint">· vink aan wat kan</span></label>
           <div style="overflow-x:auto"><table class="avail" id="fAvail"></table></div></div>
-        <div class="f full"><div class="chips"><label><input type="checkbox" id="fOnline"> Ik kan ook online lesgeven</label></div></div>
       </fieldset>
 
       <fieldset>
         <legend><span class="n">5</span>Documenten</legend>
         <div class="f"><label for="fCV">CV *</label><div class="drop"><input id="fCV" type="file" accept=".pdf,.doc,.docx"><span class="hint">PDF of Word, max. 5 MB</span></div></div>
         <div class="f"><label for="fMot">Motivatiebrief</label><div class="drop"><input id="fMot" type="file" accept=".pdf,.doc,.docx"><span class="hint">Mag ook kort. Wat spreekt je aan in werken met volwassenen?</span></div></div>
-        <div class="f full"><label class="consent"><input type="checkbox" id="fGdpr"> <span>Ik geef Crescendo CVO toestemming om mijn gegevens 2 jaar te bewaren in de wervingsreserve. Daarna vragen we of je wil blijven. Je kan je gegevens altijd laten verwijderen. *</span></label></div>
+        <div class="f full"><label class="consent"><input type="checkbox" id="fGdpr"> <span>Ik ga ermee akkoord dat Crescendo CVO mijn gegevens en documenten bijhoudt in de wervingsreserve, zodat ik gecontacteerd kan worden voor een passende opdracht. Na 2 jaar krijg ik de vraag of ik in de wervingsreserve wil blijven. Ik kan mijn gegevens altijd laten aanpassen of verwijderen. *</span></label></div>
       </fieldset>
 
       <div class="formfoot">
@@ -445,6 +474,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <li>Welk algemeen adres gebruiken we als afzender en voor antwoorden (bv. jobs@ of een no-reply)?</li>
         <li>Komen administratieve en ICT-profielen in dezelfde lijst, met Team Personeel als ontvanger?</li>
         <li>Bewaartermijn: 2 jaar zoals in het voorstel, of korter?</li>
+        <li>Taal: we vragen niet naar de moedertaal, wel naar de taal van het diploma en een attest Nederlands. Welk niveau is vereist per functie? Na te vragen bij Team Personeel.</li>
         <li>Mogen collega's elkaars kandidaten zien over domeinen heen? (Aanbevolen: ja, zo benut je talent breder.)</li>
       </ul>
     </div>
@@ -463,7 +493,8 @@ const CLUSTERS=[
  ["Zorg & Welzijn","#c8b7cd"],["Koken","#abb47c"],["Techniek","#5e91a5"],["Ambachten","#b16b5c"],["Mode","#b3cdc5"],
  ["Ecologie & Groen","#87946f"],["Verkoop & Logistiek","#4783a5"],["Toerisme","#f8c7c8"],["Fotografie & Grafisch","#f5f0e0"],["Politie","#cae8f3"]];
 const CCOL=Object.fromEntries(CLUSTERS);
-const CAMPUS=["Mechelen","Lier","Halle","Rode","Online"];
+const CAMPUS=["Mechelen","Diploma Secundair Mechelen","Halle","Rode","Lier","Tervuren","Zaventem","Keerbergen","Berlaar"];
+const CAMPUS_F=[...CAMPUS,"Online"];
 const FUNCTIE=["Lesgever","Administratief","ICT-ondersteuning","Andere"];
 const DAGEN=["ma","di","wo","do","vr","za"];
 const DEEL=[["vm","Voormiddag"],["nm","Namiddag"],["av","Avond"]];
@@ -492,7 +523,7 @@ const seed=[
  {voornaam:"Lien",naam:"Peeters",email:"lien.peeters@voorbeeld.be",woon:"Lier",bron:"spontaan",functie:"Lesgever",clusters:["Diploma Secundair"],vakken:"Wiskunde, Fysica",diploma:"Master Industriële wetenschappen",ped:"Nee",erv:"Geen",vwo:"Nee",campus:["Lier","Mechelen"],vanaf:"2027-02-01",uren:"Enkele uren per week",mom:allMom(["ma","wo"],["av"]),online:true,cv:true,mot:false,ingediend:"2026-10-30",status:"Nieuw",pot:"",opm:""},
  {voornaam:"Marc",naam:"Janssens",email:"marc.janssens@voorbeeld.be",woon:"Bonheiden",bron:"spontaan",functie:"Lesgever",clusters:["Techniek","Ambachten"],vakken:"Elektriciteit, lassen",diploma:"Bachelor Elektromechanica",ped:"Ja",erv:"Meer dan 5 jaar",vwo:"Ja",campus:["Mechelen"],vanaf:"2026-09-01",uren:"Halftijds",mom:allMom(["ma","di","wo","do"],["av"]),online:false,cv:true,mot:true,ingediend:"2026-05-04",status:"Werfreserve",pot:"Ja",opm:"Ervaren, 20 jaar in de industrie. Proefles was sterk."},
  {voornaam:"Hanne",naam:"Wouters",email:"hanne.w@voorbeeld.be",woon:"Halle",bron:"vacature",vac:"Administratief medewerker Halle",functie:"Administratief",clusters:["Administratie"],vakken:"",diploma:"Bachelor Office management",ped:"Nee",erv:"Geen",vwo:"Nee",campus:["Halle"],vanaf:"2026-12-01",uren:"Voltijds",mom:allMom(DAGEN.slice(0,5),["vm","nm"]),online:false,cv:true,mot:true,ingediend:"2026-10-12",status:"Uitgenodigd",pot:"Misschien",opm:"Gesprek op 6 november met 2 adjuncten."},
- {voornaam:"Ana",naam:"Ferreira",email:"ana.ferreira@voorbeeld.be",woon:"Mechelen",bron:"spontaan",functie:"Lesgever",clusters:["NT2"],vakken:"NT2 richtgraad 3, Portugees",diploma:"Master Vertalen",ped:"Ja",erv:"Meer dan 5 jaar",vwo:"Ja",campus:["Mechelen","Online"],vanaf:"2026-10-01",uren:"Halftijds",mom:allMom(["ma","di","wo","do","vr"],["vm"]),online:true,cv:true,mot:true,ingediend:"2025-03-14",status:"Werfreserve",pot:"Ja",opm:"Beperkte beschikbaarheid 's avonds."},
+ {voornaam:"Ana",naam:"Ferreira",email:"ana.ferreira@voorbeeld.be",woon:"Mechelen",bron:"spontaan",functie:"Lesgever",clusters:["NT2"],vakken:"NT2 richtgraad 3, Portugees",diploma:"Master Vertalen",ped:"Ja",erv:"Meer dan 5 jaar",vwo:"Ja",campus:["Mechelen"],vanaf:"2026-10-01",uren:"Halftijds",mom:allMom(["ma","di","wo","do","vr"],["vm"]),online:true,cv:true,mot:true,ingediend:"2025-03-14",status:"Werfreserve",pot:"Ja",opm:"Beperkte beschikbaarheid 's avonds."},
  {voornaam:"Tom",naam:"De Smet",email:"tom.desmet@voorbeeld.be",woon:"Rode",bron:"spontaan",functie:"ICT-ondersteuning",clusters:["ICT"],vakken:"M365, netwerkbeheer",diploma:"Bachelor Toegepaste informatica",ped:"Nee",erv:"Geen",vwo:"Nee",campus:["Rode","Halle"],vanaf:"2026-11-01",uren:"Voltijds",mom:allMom(DAGEN.slice(0,5),["vm","nm"]),online:false,cv:true,mot:false,ingediend:"2026-09-22",status:"Werfreserve",pot:"Misschien",opm:""},
  {voornaam:"Elif",naam:"Kaya",email:"elif.kaya@voorbeeld.be",woon:"Mechelen",bron:"spontaan",functie:"Lesgever",clusters:["Zorg & Welzijn"],vakken:"Zorgkundige, EHBO",diploma:"Bachelor Verpleegkunde",ped:"Bezig",erv:"Minder dan 2 jaar",vwo:"Nee",campus:["Mechelen","Lier"],vanaf:"2026-09-01",uren:"Enkele uren per week",mom:allMom(["za"],["vm","nm"]).concat(allMom(["wo"],["av"])),online:false,cv:true,mot:true,ingediend:"2026-06-10",status:"Aangeworven",pot:"Ja",opm:"Aangeworven voor module EHBO, sept 2026."},
  {voornaam:"Pieter",naam:"Claes",email:"pieter.claes@voorbeeld.be",woon:"Lier",bron:"spontaan",functie:"Lesgever",clusters:["Talen"],vakken:"Engels B1-B2, Spaans A1",diploma:"Master Taal- en letterkunde",ped:"Ja",erv:"2 tot 5 jaar",vwo:"Ja",campus:["Lier"],vanaf:"2026-09-01",uren:"Halftijds",mom:allMom(["ma","di","wo","do"],["av"]),online:true,cv:true,mot:true,ingediend:"2026-02-20",status:"Werfreserve",pot:"Ja",opm:"Zou ook TB (technisch-pedagogische begeleiding) willen opnemen."},
@@ -508,17 +539,20 @@ data.forEach(c=>{c.adj=c.clusters.map(k=>ROUTE[k]||"(nog toe te wijzen)").join("
 
 // ---------- formulier ----------
 const chipHtml=(name,items,type="checkbox",color)=>items.map(it=>`<label><input type="${type}" name="${name}" value="${esc(it)}">${color?`<span class="dot" style="background:${CCOL[it]}"></span>`:""}${esc(it)}</label>`).join("");
-$("#fFunctie").innerHTML=chipHtml("functie",FUNCTIE,"radio");
+$("#fFunctie").innerHTML=chipHtml("functie",FUNCTIE);
 $("#fCluster").innerHTML=chipHtml("cluster",CLUSTERS.map(c=>c[0]),"checkbox",true);
 $("#fCampus").innerHTML=chipHtml("campus",CAMPUS);
 $("#fAvail").innerHTML=`<tr><th></th>${DAGEN.map(d=>`<th>${d}</th>`).join("")}</tr>`+DEEL.map(([k,l])=>`<tr><th style="text-align:left">${l}</th>${DAGEN.map(d=>`<td><input type="checkbox" name="mom" value="${d}-${k}" aria-label="${d} ${l}"></td>`).join("")}</tr>`).join("");
-$("#fBron").addEventListener("change",e=>$("#vacWrap").hidden=e.target.value!=="vacature");
+function setIntText(){const v=$("#fBron").value==="vacature";$("#vacWrap").hidden=!v;
+  $("#intText").textContent=v?"Naast je reactie op deze vacature brengen we graag je interesses in kaart, zodat we je ook kunnen contacteren voor andere passende opdrachten.":"Waar ligt je interesse? Zo kunnen we je contacteren zodra er een opdracht is die bij je past."}
+$("#fBron").addEventListener("change",setIntText);
+$("#fDipTaal").addEventListener("change",e=>{$("#nlWrap").hidden=e.target.value!=="Een andere taal"});
 const vals=n=>$$(`[name="${n}"]:checked`).map(i=>i.value);
 
 $("#fill").addEventListener("click",()=>{
   $("#fVoornaam").value="Inès";$("#fNaam").value="Bouzid";$("#fMail").value="ines.bouzid@voorbeeld.be";$("#fTel").value="0470 12 34 56";$("#fWoon").value="Mechelen";
   $$('[name=functie]')[0].checked=true;["NT2","Talen"].forEach(v=>$(`[name=cluster][value="${v}"]`).checked=true);
-  $("#fVakken").value="NT2 richtgraad 2, Frans A2";$("#fDiploma").value="Master Taalkunde";$("#fPed").value="Ja";$("#fErv").value="2 tot 5 jaar";$("#fVwo").value="Ja";
+  $("#fVakken").value="NT2 richtgraad 2, Frans A2";$("#fDiploma").value="Master Taalkunde";$("#fPed").value="Ja";$("#fErv").value="2 tot 5 jaar";$("#fVwo").value="Ja";$("#fDipTaal").value="Nederlands";$("#fTalen").value="Frans, Arabisch";
   ["Mechelen","Lier"].forEach(v=>$(`[name=campus][value="${v}"]`).checked=true);$("#fVanaf").value="2026-12-01";$("#fUren").value="Halftijds";
   ["ma-av","di-av","do-av","za-vm"].forEach(v=>$(`[name=mom][value="${v}"]`).checked=true);$("#fGdpr").checked=true;
   $("#formErr").textContent="Voorbeeld ingevuld. Een CV mag je hier overslaan.";
@@ -533,17 +567,18 @@ $("#candForm").addEventListener("submit",e=>{
   if(!vals("functie").length)miss.push("functie");
   if(!vals("cluster").length)miss.push("opleidingsdomein");
   if(!vals("campus").length)miss.push("campus");
+  if(!$("#fDipTaal").value)miss.push("taal van je diploma");
   if(!$("#fGdpr").checked)miss.push("toestemming bewaartermijn");
   if(miss.length){$("#formErr").textContent="Nog in te vullen: "+miss.join(", ")+".";return}
   const today=TODAY.toISOString().slice(0,10);
   const c={id:data.length+1,voornaam:$("#fVoornaam").value.trim(),naam:$("#fNaam").value.trim(),email:$("#fMail").value.trim(),tel:$("#fTel").value,woon:$("#fWoon").value,
-    bron:$("#fBron").value,vac:$("#fVac").value,functie:vals("functie")[0],clusters:vals("cluster"),vakken:$("#fVakken").value,diploma:$("#fDiploma").value,
+    bron:$("#fBron").value,vac:$("#fVac").value,functie:vals("functie").join(", "),diptaal:$("#fDipTaal").value,nl:$("#fNl").value,talen:$("#fTalen").value.trim(),clusters:vals("cluster"),vakken:$("#fVakken").value,diploma:$("#fDiploma").value,
     ped:$("#fPed").value||"Nee",erv:$("#fErv").value,vwo:$("#fVwo").value,campus:vals("campus"),vanaf:$("#fVanaf").value||today,uren:$("#fUren").value,
     mom:vals("mom"),online:$("#fOnline").checked,cv:!!$("#fCV").files.length||true,mot:!!$("#fMot").files.length,ingediend:today,status:"Nieuw",pot:"",opm:"",
     sj:sj(today),tot:addY(today,2),log:[[today,"Formulier ingediend · status Nieuw"]]};
   c.adj=c.clusters.map(k=>ROUTE[k]||"(nog toe te wijzen)").join(", ");
   data.unshift(c);
-  $("#candForm").reset();$("#vacWrap").hidden=true;$("#formErr").textContent="";
+  $("#candForm").reset();setIntText();$("#nlWrap").hidden=true;$("#formErr").textContent="";
   $("#formAside").innerHTML=`<div class="ok-box"><h3>Verstuurd</h3><p>Dit is er net gebeurd:</p>
    <ul class="hex"><li>Item aangemaakt voor <b>${esc(c.voornaam)} ${esc(c.naam)}</b>, status Nieuw.</li><li>Bevestigingsmail naar ${esc(c.email)}.</li><li>Melding naar ${esc(c.adj)}.</li></ul>
    <button class="primary" id="goDb">Bekijk in de databank</button></div>`;
@@ -561,7 +596,7 @@ function applyView(list,v){
   return list.filter(c=>v==="alle"||(v==="nieuw"&&c.status==="Nieuw")||(v==="reserve"&&c.status==="Werfreserve")||
    (v==="nu"&&ACTIVE.includes(c.status)&&new Date(c.vanaf)<=TODAY)||(v==="termijn"&&new Date(c.tot)<=in60&&c.status!=="Gearchiveerd"));
 }
-const FGROUPS=[["cluster","Domein",CLUSTERS.map(c=>c[0]),true],["campus","Campus",CAMPUS],["status","Status",STATUS.map(s=>s[0])],["functie","Functie",FUNCTIE],["ped","Pedagogisch diploma",["Ja","Bezig","Nee"]],["dag","Kan lesgeven op",["Overdag","Avond","Zaterdag"]]];
+const FGROUPS=[["cluster","Domein",CLUSTERS.map(c=>c[0]),true],["campus","Campus",CAMPUS_F],["status","Status",STATUS.map(s=>s[0])],["functie","Functie",FUNCTIE],["ped","Pedagogisch diploma",["Ja","Bezig","Nee"]],["dag","Kan lesgeven op",["Overdag","Avond","Zaterdag"]]];
 function renderFilters(){
   $("#filters").innerHTML=FGROUPS.map(([k,l,items,col])=>{
     const shown=k==="cluster"?items.filter(it=>data.some(c=>c.clusters.includes(it))):items;
@@ -585,9 +620,9 @@ function filtered(){
   let list=applyView(data,state.view).filter(c=>{
     const f=state.f;
     if(f.cluster.length&&!f.cluster.some(x=>c.clusters.includes(x)))return false;
-    if(f.campus.length&&!f.campus.some(x=>c.campus.includes(x)))return false;
+    if(f.campus.length&&!f.campus.some(x=>c.campus.includes(x)||(x==="Online"&&c.online)))return false;
     if(f.status.length&&!f.status.includes(c.status))return false;
-    if(f.functie.length&&!f.functie.includes(c.functie))return false;
+    if(f.functie.length&&!f.functie.some(x=>c.functie.split(", ").includes(x)))return false;
     if(f.ped.length&&!f.ped.includes(c.ped))return false;
     if(f.dag.length&&!f.dag.some(d=>dagMatch(c,d)))return false;
     if(q){const hay=[c.voornaam,c.naam,c.email,c.woon,c.vakken,c.diploma,c.opm,c.vac,c.clusters.join(" "),c.campus.join(" ")].join(" ").toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
@@ -621,7 +656,7 @@ $("#q").addEventListener("input",e=>{state.q=e.target.value;render(false)});
 $("#resetBtn").onclick=()=>{state.q="";$("#q").value="";Object.keys(state.f).forEach(k=>state.f[k]=[]);state.view="alle";render()};
 $("#matchBtn").onclick=()=>{state.match=!state.match;$("#matchBtn").setAttribute("aria-pressed",state.match);$("#matchBox").hidden=!state.match;$("#matchBtn").classList.toggle("primary",state.match);render(false)};
 $("#mCluster").innerHTML=CLUSTERS.map(c=>`<option>${c[0]}</option>`).join("");
-$("#mCampus").innerHTML=`<option value="">Maakt niet uit</option>`+CAMPUS.map(c=>`<option>${c}</option>`).join("");
+$("#mCampus").innerHTML=`<option value="">Maakt niet uit</option>`+CAMPUS_F.map(c=>`<option>${c}</option>`).join("");
 $("#mMoment").innerHTML=`<option value="">Maakt niet uit</option>`+DAGEN.flatMap(d=>DEEL.map(([k,l])=>`<option value="${d}-${k}">${d} ${l.toLowerCase()}</option>`)).join("");
 $("#mStart").value="2026-11-16";$("#mMoment").value="di-av";
 ["#mCluster","#mCampus","#mMoment","#mStart","#mPed"].forEach(s=>$(s).addEventListener("change",()=>render(false)));
@@ -630,7 +665,7 @@ $("#mStart").value="2026-11-16";$("#mMoment").value="di-av";
 function openDrawer(id){
   const c=data.find(x=>x.id===id);if(!c)return;
   const avail=`<table class="avail"><tr><th></th>${DAGEN.map(d=>`<th>${d}</th>`).join("")}</tr>${DEEL.map(([k,l])=>`<tr><th style="text-align:left">${l}</th>${DAGEN.map(d=>`<td>${c.mom.includes(d+"-"+k)?"●":""}</td>`).join("")}</tr>`).join("")}</table>`;
-  $("#drawer").innerHTML=`<div class="dh"><div style="flex:1;min-width:0"><h2>${esc(c.voornaam)} ${esc(c.naam)}</h2><div class="sub">${esc(c.functie)} · ${c.bron==="vacature"?"reactie op vacature: "+esc(c.vac||""):"spontane sollicitatie"}</div></div><button class="small" id="close" aria-label="Sluiten">Sluiten</button></div>
+  $("#drawer").innerHTML=`<div class="dh"><div style="flex:1;min-width:0"><h2>${esc(c.voornaam)} ${esc(c.naam)}</h2><div class="sub">${esc(c.functie)} · ${c.bron==="vacature"?"reactie op vacature: "+esc(c.vac||""):"spontane sollicitatie"}</div></div><button class="small noprint" id="dPrint">Afdrukken / PDF</button><button class="small noprint" id="close" aria-label="Sluiten">Sluiten</button></div>
   <div class="db">
     <div class="two" style="gap:12px">
       <div class="f"><label for="dStatus">Status</label><select id="dStatus">${STATUS.map(s=>`<option ${s[0]===c.status?"selected":""}>${s[0]}</option>`).join("")}</select></div>
@@ -644,6 +679,8 @@ function openDrawer(id){
       <dt>Diploma</dt><dd>${esc(c.diploma)}</dd>
       <dt>Pedagogisch diploma</dt><dd><span class="yn ${c.ped.toLowerCase()}">${esc(c.ped)}</span></dd>
       <dt>Ervaring onderwijs</dt><dd>${esc(c.erv)} · volwassenen: ${esc(c.vwo)}</dd>
+      <dt>Taal diploma</dt><dd>${esc(c.diptaal||"Nederlands")}${c.diptaal==="Een andere taal"?" · attest Nederlands: "+esc(c.nl||"–"):""}</dd>
+      <dt>Andere talen</dt><dd>${esc(c.talen||"–")}</dd>
       <dt>Campussen</dt><dd>${c.campus.map(esc).join(", ")}${c.online?" · ook online":""}</dd>
       <dt>Beschikbaar vanaf</dt><dd>${fmt(c.vanaf)} · ${esc(c.uren)}</dd>
       <dt>Melding naar</dt><dd>${esc(c.adj)}</dd>
@@ -656,13 +693,15 @@ function openDrawer(id){
     <div><h3 style="margin-bottom:8px">Historiek</h3><ul class="log">${c.log.map(([d,t])=>`<li><time>${fmt(d)}</time>${esc(t)}</li>`).join("")}</ul></div>
   </div>`;
   $("#drawer").hidden=false;$("#scrim").hidden=false;$("#close").focus();
-  $("#close").onclick=closeDrawer;
+  $("#close").onclick=closeDrawer;document.body.classList.add("drawer-open");
+  $("#dPrint").onclick=doPrint;
   const today=TODAY.toISOString().slice(0,10);
   $("#save").onclick=()=>{const ns=$("#dStatus").value;if(ns!==c.status){c.log.push([today,`Status ${c.status} → ${ns} (door adjunct)`]);c.status=ns;if(ns==="Aangeworven")c.log.push([today,"Onboardingformulier gestart met kandidaatgegevens"])}
     c.pot=$("#dPot").value;c.opm=$("#dOpm").value;closeDrawer();render();toast(ns==="Aangeworven"?"Bewaard · onboarding gestart":"Bewaard")};
   const inv=$("#invite");if(inv)inv.onclick=()=>{$("#dStatus").value="Uitgenodigd";$("#save").click()};
 }
-function closeDrawer(){$("#drawer").hidden=true;$("#scrim").hidden=true}
+function closeDrawer(){$("#drawer").hidden=true;$("#scrim").hidden=true;document.body.classList.remove("drawer-open")}
+function doPrint(){try{window.print()}catch(e){toast("Afdrukken lukt hier niet. Open de GitHub-pagina.")}}
 $("#scrim").onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 
@@ -685,7 +724,7 @@ const FIELDS=[
  ["E-mail, Gsm, Woonplaats","Tekst","Formulier","e-mail ja",""],
  ["Bron","Keuze","Formulier","ja","Spontaan · Vacature"],
  ["Vacature","Tekst","Formulier / URL","","Vooraf ingevuld via parameter in de vacaturelink"],
- ["Functie","Keuze","Formulier","ja",FUNCTIE.join(" · ")],
+ ["Functie(s) met interesse","Meerkeuze","Formulier","ja",FUNCTIE.join(" · ")],
  ["Opleidingsdomein(en)","Keuze, meerdere","Formulier","ja","15 domeinen, = clusters"],
  ["Vakken / modules","Tekst (meerdere regels)","Formulier","",""],
  ["Hoogste diploma","Tekst","Formulier","ja",""],
@@ -696,7 +735,10 @@ const FIELDS=[
  ["Beschikbaar vanaf","Datum","Formulier","ja",""],
  ["Gewenste opdracht","Keuze","Formulier","","Enkele uren · Halftijds · Voltijds · Vervangingen"],
  ["Momenten","Keuze, meerdere","Formulier","","ma–za × voormiddag/namiddag/avond (18 waarden, bv. di-av)"],
- ["Online lesgeven","Ja/nee","Formulier","",""],
+ ["Online lesgeven","Ja/nee","Formulier","","Staat in het formulier onder de campussen"],
+ ["Taal van het diploma","Keuze","Formulier","ja","Nederlands · een andere taal"],
+ ["Attest kennis Nederlands","Keuze","Formulier","","Enkel bij een diploma in een andere taal: C1 of hoger · B2 · ander niveau · nog niet"],
+ ["Andere talen","Tekst","Formulier","","Optioneel"],
  ["CV, Motivatiebrief","Bijlage","Formulier","CV ja","PDF/Word, max 5 MB"],
  ["Toestemming bewaring","Ja/nee","Formulier","ja","Zonder vinkje geen inzending"],
  ["Ingediend op","Datum","Automatisch","",""],
@@ -713,6 +755,7 @@ $("#statusTbl").innerHTML=`<tr><th>Status</th><th>Betekenis</th></tr>`+STATUS.ma
 // ---------- routing ----------
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 const VIEWS_IDS=["formulier","databank","meldingen","specificatie"];
+$("#pagePrint").onclick=doPrint;
 function route(){
   const h=(location.hash||"#formulier").slice(1);const v=VIEWS_IDS.includes(h)?h:"formulier";
   VIEWS_IDS.forEach(x=>$("#v-"+x).hidden=x!==v);
