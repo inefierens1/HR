@@ -102,7 +102,7 @@ legend .n{display:inline-grid;place-items:center;width:24px;height:27px;backgrou
 .grid3 th{font-weight:600;color:var(--fg-soft);padding:4px;text-align:center}
 .grid3 th.rl{text-align:left;padding-right:10px}
 .grid3 td{padding:3px}
-.cell{width:52px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-size:.72rem;font-weight:700;padding:0;color:var(--fg-soft)}
+.cell{width:64px;height:40px;line-height:1.1;white-space:normal;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-size:.72rem;font-weight:700;padding:0;color:var(--fg-soft)}
 .cell[data-v="graag"]{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
 .cell[data-v="niet"]{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
 .cell[data-v="na"]{background:var(--surface-2);color:var(--fg-soft);opacity:.5;cursor:not-allowed}
@@ -148,8 +148,8 @@ table.ov tr.sel td{background:var(--info-bg)}
 .signal{font-size:.75rem;color:var(--info);font-weight:700}
 .detail{margin-top:16px;border-left:4px solid var(--accent)}
 .cmpbars{display:flex;flex-direction:column;gap:8px}
-.cmpbars .r{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:.88rem}
-@media (max-width:600px){.cmpbars .r{grid-template-columns:110px minmax(0,1fr) 90px}}
+.cmpbars .r{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center;font-size:.88rem}
+@media (max-width:600px){.cmpbars .r{grid-template-columns:130px minmax(0,1fr)}}
 .bars{display:flex;flex-direction:column;gap:3px}
 .bars i{display:block;height:9px;border-radius:3px}
 .bars i.now{background:var(--fg-soft)} .bars i.wish{background:var(--ok)}
@@ -165,6 +165,28 @@ table.ov tr.sel td{background:var(--info-bg)}
 .ptitle{display:flex;flex-direction:column;line-height:1.25}
 .ptitle b{color:var(--title);font-size:1rem}
 .ptitle span{color:var(--fg-soft);font-size:.85rem}
+.addbox{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:var(--surface)}
+.addbox summary{cursor:pointer;font-weight:700;color:var(--title)}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.addcl{border:0;padding:0;margin:0;display:flex!important;flex-direction:column;gap:4px;grid-template-columns:none!important}
+.addcl legend{font-weight:700;font-size:.85rem;margin-bottom:4px;float:none!important;padding:0}
+.addcl label{display:flex;gap:6px;align-items:center;font-size:.9rem;font-weight:400}
+.limited{margin:0;border-left:4px solid var(--info);background:var(--info-bg);padding:8px 12px;border-radius:4px;font-size:.88rem}
+
+@media print{
+  @page{margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff!important}
+  .noprint,nav.tabs,.toast,.formfoot button,#formAside,.toolbar,#goOv{display:none!important}
+  header.top{position:static!important;border:0!important}
+  .formgrid{display:block!important}
+  .fhead{clip-path:none!important}
+  #combiWrap[hidden]{display:flex!important}
+  .f,tr,.addcl,.panel{break-inside:avoid}
+  .scroll{overflow:visible!important}
+  body.print-detail main>section>*:not(#ovDetail){display:none!important}
+  body.print-detail #ovDetail{border:0!important;box-shadow:none!important;padding:0!important}
+}
 </style>
 
 <header class="top">
@@ -173,6 +195,7 @@ table.ov tr.sel td{background:var(--info-bg)}
       <span class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO4AAABICAIAAAB+yV6GAAAMU2lDQ1BJQ0MgUHJvZmlsZQAAeJyVVwdYU2cXPndkkhBmBGSEvQSRGUBGCCuA7C0qIQkQCCGGBBU3WlrBukUER0WrIBatVkCKC7VopShu6ygOVJRarMWt/E8IoLX/eP7zPLnfed7zfu93zrk3uTkAjB6+TCZBtQAKpAp5fFgQKzUtnUV6DAhgQAU3oPEFRTJObGwUAMDo+nd7cQUQ1XrRSaX1z/h/NW2hqEgAgMQCQJawSFAAgPwAgLcJZHIFAFEGAJazFDKVvw4A9OSpaekAxDqVn6P221R+lto/P8xJjOcCEO8DkGl8vjwHQHMAAFjFghwFAEMLAFykQrEUgBEIAP4FBYVCAMYiALArFuTIABgqfXbWJzo5f9PMGtPk83PGfHUtw0YOFhfJJPw5/2c7/rcVSJSjZ9gCAC1XHh6vqhkAuZ9fGKnyaQDIK2lWdAwA6ACguFg4zFf5zFxleJKaj9oJirjpAMAEQCcXSRJ4I3i8kB8cCQDGAGi2VBIdNcIpzRaHqjhaAGiVWMFLBAADALROVBSSMMI5Ji+MHz33SracyxnBH/Hlwzmo9D8o85M4an1MJ1fEG9HHnEtyE1MAgAqABReLk6MBQBMAiy7KT4gc4WSU5HKjRzlyZbyqFisATC6ShgWp9bHKbHlo/Ah/d0HRaO3YsVwxL3rEv6DITQxX9wq7L+AP528AgA2IpJykUR1RUWrUaC1CUXCIunacLJImJahx3ECmCIpX78UdZJLYET4eJJKEqXALADyxqDhhdG+xQp44cr/wMpkiNlGdJ16dx4+IVeeD74Mo4EIwsEAJLMiCQsgDcVd/cz+wRiKhwAc55IAInEaQ0R0pwxEp8CEBSuB3kIIIisb2BQ1HRVAMUnj/GarCxGOY+uoE2SMxlUo+PAA5FEAkSEAEymEl6VgGyXAf5CD+R0Z8YIEACkEChcPxf4+Poh8RDnAhagRRjp7IYowyiSHEYGI4MZRojxvh/rgvHoX744G4P+6Ks3Hv0To+8gkPCN2Eu4TLhB7C9RniUvlnWU6BHlCO9FUEWZ/2B7fBXXEPPAj3w/1VyjgTNwIn3B1n4xw8APfFPXBv4I7kreoK6zPtv1XwyR0a4VFcKChlHCWQYvf5Tk0HTY8xFVWvP+2POtessX5zxyKfn8/9pPtCKITIz5nYV9gBrAM7jp3B2rBmYGFHsRasEzus8seeuPvDT9zoafHD+eSD5B/PzMc7q+pkkUuDS5/LO3VMIZqtUH0ZuYWyOXJxTq6CxZHJJCIWTypwnsBydXH1BFC9f9Q/b8/jht8rCLPzI7bkNwC/o0NDQz9+xCKOAnzvBUA99BGzYwNoawCcPiRQyovVGK66EIAKDNADQzAFS7ADJ3AFT/CFQAiBCIiBREiD6SCAXCgAOcyCebAYyqACVsF6qIatsB3q4DvYD83QBsfhJzgL5+Ey3IAe6IUnMAAv4C2CICSEjugihogZYo04Iq4IG/FHQpAoJB5JQzKRHESKKJF5yBKkAlmDVCPbkHrke+QQchw5g3Qj15E7SB/yJ/IGxVAaqoeaoDboRJSNctBINBGdhuagM9ESdCm6Aq1Ca9E9aBN6HD2LXkZ70CfoIAaYBsbEzDEnjI1xsRgsHcvG5NgCrByrxGqxRqwV68AuYj1YP/YaJ+K6OAt3wn3xcDwJF+Az8QX4crwar8Ob8JP4RfwOPoB/INAJxgRHgg+BR0gl5BBmEcoIlYSdhIOEU4TLhF7CCyKRyCTaEr2I4cQ0Yh5xLnE5cTNxL/EYsZt4jzhIIpEMSY4kP1IMiU9SkMpIG0l7SEdJF0i9pFdkDbIZ2ZUcSk4nS8ml5ErybvIR8gXyQ/JbihbFmuJDiaEIKXMoKyk7KK2Uc5ReyluqNtWW6kdNpOZRF1OrqI3UU9Sb1OcaGhoWGt4acRpijUUaVRr7NE5r3NF4TdOhOdC4tAyakraCtot2jHad9pxOp9vQA+npdAV9Bb2efoJ+m/5KU1fTWZOnKdRcqFmj2aR5QfMpg8KwZnAY0xkljErGAcY5Rr8WRctGi6vF11qgVaN1SOuq1qC2rvYk7RjtAu3l2ru1z2g/0iHp2OiE6Ah1lups1zmhc08X07XU5eoKdJfo7tA9pdurR9Sz1ePp5elV6H2n16U3oK+j766frD9bv0b/sH4PE2PaMHlMCXMlcz/zCvPNOJNxnHGiccvGNY67MO6lwXiDQAORQbnBXoPLBm8MWYYhhvmGqw2bDW8Z4UYORnFGs4y2GJ0y6h+vN953vGB8+fj94381Ro0djOON5xpvN+40HjQxNQkzkZlsNDlh0m/KNA00zTNdZ3rEtM9M18zfTGy2zuyo2WOWPovDkrCqWCdZA+bG5uHmSvNt5l3mby1sLZIsSi32WtyypFqyLbMt11m2Ww5YmVlNsZpn1WD1qzXFmm2da73BusP6pY2tTYrNlzbNNo9sDWx5tiW2DbY37eh2AXYz7WrtLtkT7dn2+fab7c87oA4eDrkONQ7nHFFHT0ex42bH7gmECd4TpBNqJ1x1ojlxnIqdGpzuODOdo5xLnZudn060mpg+cfXEjokfXDxcJC47XG5M0pkUMal0UuukP10dXAWuNa6X3OhuoW4L3Vrcnrk7uovct7hf89D1mOLxpUe7x3tPL0+5Z6Nnn5eVV6bXJq+rbD12LHs5+7Q3wTvIe6F3m/drH08fhc9+nz98nXzzfXf7PppsO1k0ecfke34Wfny/bX49/iz/TP9v/HsCzAP4AbUBdwMtA4WBOwMfcuw5eZw9nKdBLkHyoINBL7k+3PncY8FYcFhweXBXiE5IUkh1yO1Qi9Cc0IbQgTCPsLlhx8IJ4ZHhq8Ov8kx4Al49byDCK2J+xMlIWmRCZHXk3SiHKHlU6xR0SsSUtVNuRltHS6ObYyCGF7M25lasbezM2B/jiHGxcTVxD+Inxc+L70jQTZiRsDvhRWJQ4srEG0l2Scqk9mRGckZyffLLlOCUNSk9qRNT56eeTTNKE6e1pJPSk9N3pg9ODZm6fmpvhkdGWcaVabbTZk87M91oumT64RmMGfwZBzIJmSmZuzPf8WP4tfzBLF7WpqwBAVewQfBEGChcJ+wT+YnWiB5m+2WvyX6U45ezNqcvNyC3MrdfzBVXi5/lhedtzXuZH5O/K39IkiLZW0AuyCw4JNWR5ktPFpoWzi7sljnKymQ9M31mrp85II+U7yxCiqYVtSj0FDJFp9JO+YXyTrF/cU3xq1nJsw7M1p4tnd05x2HOsjkPS0JLvp2LzxXMbZ9nPm/xvDvzOfO3LUAWZC1oX2i5cOnC3kVhi+oWUxfnL/6l1KV0TelfS1KWtC41Wbpo6b0vwr5oKNMsk5dd/dL3y61f4V+Jv+pa5rZs47IP5cLynytcKior3i0XLP/560lfV309tCJ7RddKz5VbVhFXSVddWR2wum6N9pqSNffWTlnbtI61rnzdX+tnrD9T6V65dQN1g3JDT1VUVctGq42rNr6rzq2+XBNUs3eT8aZlm15uFm6+sCVwS+NWk60VW998I/7m2rawbU21NrWV24nbi7c/2JG8o+Nb9rf1O412Vux8v0u6q6cuvu5kvVd9/W7j3Ssb0AZlQ9+ejD3nvwv+rqXRqXHbXubein2wT7nv8feZ31/ZH7m//QD7QOMP1j9sOqh7sLwJaZrTNNCc29zTktbSfSjiUHurb+vBH51/3NVm3lZzWP/wyiPUI0uPDB0tOTp4THas/3jO8XvtM9pvnEg9celk3MmuU5GnTv8U+tOJDk7H0dN+p9vO+Jw59DP75+aznmebOj06D/7i8cvBLs+upnNe51rOe59v7Z7cfeRCwIXjF4Mv/nSJd+ns5ejL3VeSrly7mnG155rw2qPrkuvPfi3+9e2NRTcJN8tvad2qvG18u/Y3+9/29nj2HL4TfKfzbsLdG/cE957cL7r/rnfpA/qDyodmD+sfuT5q6wvtO/946uPeJ7Inb/vLftf+fdNTu6c//BH4R+dA6kDvM/mzoT+XPzd8vusv97/aB2MHb78oePH2Zfkrw1d1r9mvO96kvHn4dtY70ruq9/bvWz9Efrg5VDA0JOPL+cN/BTBQjTbZAH/uAqCnAeieB6BOVc+Hw4aoZ9phD/6Tr54hh80ToFEPIK4fgHsVYN8OAJtsAEYGQCwdINEbUDe3sc/oLDc8d6qMqAXwTfj7rIKsfzfzqWfST/L+fAWVqjt8vv4LflOC+yfcpu8AACbsSURBVHja7X15eFzVlee7b6/3al9UpaW0S9ZqWbaFN7BZnIANJiuQ4CwkaRo6M4ShJ8s33T0Zvq+h0wn50pBAgE5nQqeBwSTujiFgMNhgS5Zs4022LFmLZS2lKtW+v3r7nT+eVSlJJansQDrp1O/TP6p6W9177rnn/M7yAIQQKaKIP32gxSEooijKRRRRFOUiivgvL8oQQlVVk6mUKIqyorz86qunz55VVbU4VUUsD/DH4PZJkgQAUBRlyuNxlpTQND06Nma1Wh12ezKZZBgGxzAMw4qzVcQfo1aGEEaiUUEQItFo//nzaY7Dcdxhs+lomiSIhrq6mZmZdCplMZspkjw3MCBKUnG2ivjP18qqqqoQ4hiW5rhAMFheWhqORoPBYEN9vY6mFx+sqCrHcSajUfsklU73nz+/ZePG4oQV8Z8jyul0WhBFq8UyGwgIglBRXp5IJERJcthsKJp/Q+B5fmRsrLW5ebFFwQsCRZIAgOK0FbEY+EdhOQSCQY7jqquqEqkURZIIgpiNRhRFMRS1mM0r2s0lDkdey9jr89EUVVZaWpy2Iv4Qoqyoqt/rN7KsoiilTqf2Ib3Iisi7BvyBgNViMRgMeQ9wOZ2iKBbnrIiP3O2DEE7PzHDpdG1tNc9lhs6cD80GREEo8PRYPO4PBEiSXOoARqczGY2BYLA4bUV8tFqZ5/lYLOaw2xVRwjBs3OMBKBqPxMw2i8VuRZdm0yRZTqfTepbtaG9f8S4TU1MAAIfdXpy8Ij4St09RFEVRCIIAAGTSnOfyhChIkiSRJIkAhCDI8ppKhmXynntxZARD0Yb6+sJjKEWauYiPxMAQRPHYBx9okQ4EQQCKQggAABiGKYqCQEQSxYnhsdnpmUyay108iqKkOa6hrq5AOUYQBACgqGowFCqGAIv4kEVZFEUEws7Vq1mWvXLROaINQhgMhVDsyr/hQMhzedI/45NEUfv23IULoiRdrYoFCOIPBjmOK85fER+agTEbCExPT69dsyZXHCVRujwyJosSgiAQQQAASO5dAIIgSKm7wmQ1i5JEU9S12TMoihY55iI+HK0sy7KOpheHMwAKskIGEERVlEwmk2PtIgABo4MXL5w5pwjStdkJGIZxHDcwOFg0M4r4fUXZNzt76fJlk9HIMMxicxYFv7syimGJZDKr/gEACAC8IGAoNjU+4Zv0pFOpa9gcWJZFUVQomOwromhgLEEhezwOu12n0+X5VlUvj1ziuUzu8SiKQqgiCEgkEizL4jiu3RpCiOG4yWouKXVhOHa1j6GoKla0NIq4Nq2c5rhEMlnpdueVY43BQObLFoqi4XBEUVVJkgRRxDAsV0mrihINhofPDSSiMUWWr2IhAjAzMzN26VJxIou4FlG+ND6+/LYuiGIgFhZkMassIYQms3Fqaoqi6ZKSkqUkc3p80nN5Kh6NFW4BV7rdRY65iKs2MERJwjFMkiRqadoBQugN+i8ODomi6DLbaYKEEAIAwpEIjmEmk0k7ZpnTcRwnaarUXU4zugIfLJVOUyRJEERxRotaeWXwgnDi5MlEMkktS59xmUwoEkZRFKowmIiIioQARFFVh91uMpmCoVAymVwhAqIoPJe5NDQSnPUrklLIs+E4fvzkyWIjhKJWRgrh3SCEvCAY9Hpk2RT7kYlLGZ6PhaOZNAcRSBGknqBFXrDb7doBXCajnwumICsl7NM0bXU6jGYjvpLGjcVier0ex/HipBa18nIZ9O91dxMEsbwcIwji9c9yPA8AQDEUQSBAgCiJoVTMZDZl/T89y4qiWAjngKKoKIp+j3didDyVSC6/6sxm8+T0tHw1XmMRf36izHE33XDDioclUqlQLAqucMkoggBB4NNpDkWxQCKizgkiiqIej6dwYwBCKAnixMilieFLkrBcvjLLMCdOnSpOatHAQPLWdMz4fFWVlSuqUEmWJ2emk+mUZu+mk6lYOCqIAkkQKIpBBDIkXWKyXsk3AoDjOIZhrta6RVHU7nLoTSZalz+XX4UQgXCpaqsikD/bfOVAKEQQRCHhh0gsmkynALiyNjKZTCaTYRidlnIBEMCJvC8WKrM4NEVL03Q8HjfOFaIiBZe7znp8dCRmspptDvviHGgUgPHJSZPRaLNakWvtZJBIJnmeN5lMLMPkGkIQQp7nlRyiECAIQRBaamvuFYR81S4oALmRUUmS4olEOp2mKMpkNNI0vdjoEiUpmUyKomg0GhmdbsEBqXQ6708gSZIkCO10RZYXXxlCmOa4LOcDIRREcR6jDwBFkks5HtqTi6JoNptpiipEcUiyHIlGMxxns9lYhsmekslkcIIgFt1IVVVeEHIvLkpSLBYTRdFqsSwOMC+nlbWyZxzDCjFqFVXtHxpAATobDGiMWzAcYnSMjqK4FMen07IkAwxFAYphaKW9VKPnQuEwTdHsEknMhaC2qYHSLZynSDQajkTqa2uvIQR4ur//yWeeicZi2hOuWb36u9/5Tpbjm/X7f/Dkk6PzIzIoAJ+/++67P/UpbdAhhG8eOPDcz3+++OKlTuc//+QnyFyK9v95/HEuk4EQavvUV3bv/tSdd+Yy8Ud6en783HOiJF15mPb27/z1X2c95nQ6/YX771/sG6Ao+tlPfOKLn/88hPClPXt+vW/fL559dkFJ5Wwg8ODDD+++++67PvUpzYD88bPP9h4/vsBae+CrX71p69YFa+CDU6cee+IJCKEWwd2yYcNf3X+/cYkaNg3Do6N///3vK4oCABBEccO6df/tL/9Sy6N88plnaIp68C/+YsEpY+Pjv3jxxW8+9JDFYlEhPNzT808/+YlOp0NRlOf5zRs3PvTAAwuq7PClzNOx8XGWYcrLypClczvDkYjDbpdk+fjZUzpah6JomdMFACIrSrnTBQAQJcliswC7FQAgSzLP85IgxIW0w2wFCHC5XLIkXTODBgAYvTBssVutJTYmhxKxWiwWs5nn+aWCkUvh/e7up59/fmNX1x07dhAEcfzkyYPvvffQt77193/3d1rRCoqiqqp2tLXtvO02bZgEQTh/4cLeffumPZ6Hv/51ck7oTUbj/ffdR8wv7mLmhr6nr+97P/xhR3v77bfd1tTYOO3xHHz//f3vvFNXW6vV0UAI33z77Zd/9asbtmy5bft2DMN6+vr6jh//hx/+8Jvf+IbVYtF+vyRJazs6dnz843D+sFTkzBrP83///e8/+jd/kyttKABSTl8RbS91l5d//q67tLuHwuH+8+effv75yampL3z+8ziGacr4N2+88cqvf71h/fqbtm4tdTrf7+7uPXHiB08++Z1HHslLCaiqeuDgwX9/7bW/+/a3mxobEQRJplIvv/rqP/7oR99+5BGDXr/1+ut/+NRTX9q9m5k/Wcc/+GBVQ4PRaFQU5fU33zx6/PiPvve9+ro6BEEyPP/0c8/95Lnn/ur++3OpMDyvuanIcpXbnZc/9gcCUzMzne3tkiynOc6mqiRJlrtc6UwGQqioyu9sVhXGk0njHEEGUKBjdAzLAACAnqpwuERBFAXx2MkP1nes4VIcz3Fa8j6KopoeWtEdxDA0HolyqTRjYEtKXST1O9EZGBxsb20tpDwWmcuO+vFzz22+7roHvvY1bVbqamrWdnR897HH3jxwYPfdd2d32xKHY/N112VP3HbDDRaLZd8bb1waH29etUr7UEfT161bl3ctcZnMO4cOuSsqvvXwwxaLBUEQm9Xa1tIy5fHUVldfOYbjXtm79+Zt2+7bvVuLZTbU1XWtXfvDH//4aF/frp07s1dzlZRsynkYJF9B5MWRkT179/7Fl7+8/JCaTaYbNm/O/rvj4x9/ac+eX/3mN2s7O1e3tmpDtP/AgY/ddNP9992nPVV1VVVHe/uTP/3pb/fv15bBAsz4fG+9++53HnmkrrZW+8Sg1+++554nnnrqzbffvuczn2ltaqJpeuDChevWr8+d2VNnz97zmc9gGBaNxfpOnPjKF7+oybE2tg987Ws/fvbZk6dP35jDRqCL5eO1N95AUTQrxxBCRVF6jx9/6913IYQ2q7W9uRnDMJZh6mtrSZLUDAcE5smQZxfZNFo5UzyRGJ+ZZg16q8PmrnQrKFJZV1Xf1tS8pq2+dZWjzEUzOkVRCmHWAACyJCUisfGhkUgglP2wo709w/OFq+TzFy7wPL/1+utztUtTY+PWLVuGhoej8fiSnigAmzdskCRpxust5EbJZDKeSKzr7NTkOBviycqx9jAQwuvWrcuNydfX1a1bs6a7t/eqtpqmxsZP3nHH+93dZ8+fv6oTdTR9x44dqqqenCOFfH5/MpXatWNH9qkAAKvb2upqat4+eDDvRTwzMzarNSvHGvQsu/PjH+/p65NkmaKo6zdtOt3fP88gGRlJc1xzYyOCIFMej16vr6yoyD3AaDC0NjcfPXZsOQNDEMVbt28PRyJaCmXvsWNmk2ldZ+fmDRuyg77YG9BRVDKVJ4ZHkaQKoSzLi0/J8Jkpr6eitKy9tVWWZUVVNZMUJwhap3O4Sq64WRk+GYunkylJlFAMVRVFkRUtQ2OBjlFV1TvlCQdCZdVunY4mSRLDsFQ6vcB1WwrhaBQA4FqUH/LfH3hgxXP9gQAKAFVYDQFNUSRJhiMRQRCWOiUQCrEsq5+/ZdMU9dCDDy5UDcjKtWpfuvfe02fP/sdrr9XX1BiWNWoXwOlw6Gg6Eo1mnRCLybTgmXEct1osJ0+fzj/LmYwpn2e/Yf36DXNq+JYbb/znX/wiHIlkPfV3Dx9ub2nRKIFQKMTodNSiOnyT0ZhIJJYU5cPdPS3NTSzD+Pz+0pKSkpKSW268scDpUVU1rycLVTg+OVlfU7P422gijqKou7Q8mUr5A4HG+voFxwAAdIxON5eJoSiKkOH5DC9JEgKhJIqZdEYUhGzVKoqikihOjFwymow2lwMniOHR0fqaGi3xA1kpnAkQhFi6dUEuP5C17yGEF0dG9u7bx7KsZgtmHzUSjdI5BQcEQehZFkVRo9G4Yf36//tv/6bT6dqam9taWkocjgWLTRJFHMMKiVzyPB+ORBZYFIsNm/vvu+/Jn/700JEjn7j99qvyRliWFURRm1xJknAcX6wXSJKUFSWvKKuquuIKdzocNEX5Zmc1UU6mUqdOn/6f3/hGli3BMGyx8OA4LivKkqJc4a6IRqJjI6NGoxGqUJKkAhN0SIJcynvDMay2qjo3qzPX2AhFI4qqVpaWF1LdhGEYo2cZ/RVLX1UURVFVVUEgIgpiPBpLxhKCwGMYlojFuXSa0umaGhoKVJZayRZagP4+ePjwyTNnckOhkiQ9/t3v5vYzCASD/+vRR3N/0aqGhge/9jWrxQIAuOO228rLyp546qnD3d16vZ4kSY0uaGlqytW1hfAvR48dO3fhQu4nn/3kJ3ft2LHgsI729hs2b/7lyy83NTSsyllyKwJDUZAzXwCAxdOkfbKUAKw4rQRB1FRVjY2PtzY3AwCGhodpms56HRpPkvemC+44T5TrqqsFQXC7K4aHhicnp0ZHx2RZpijSYrE4Shw6nQ4gAMVQHMcxFMsdaYIgc8tG5u+AEMcxVVFUFebNrI/EojiGl5Vc6TxEFVzqh2IYimEIQiAIQulog9mY1a+peDIRjaVT6elLE6WVFbKqXDPNvBg2q1VzgzKZTHdf36d37br3nnvw+Qy3zWb71sMP55Yt6nS6LIdAUdTGrq69L77IcdyFoaHuvr7BoaFv/+///bff/OamOUOuQKzv7Lzr058G82+dN93qzp07T50586NnnnnyH//xKoj8Qggm7ZBrrX7AMKyxvv7g4cO7du4EEJ4bGNiyaVOuOQ7zrRO4YogkFA4Hw+GOzo5IJBrw+yPhCIqi8Xg8FospsgJQVKejWb2epigAAEmSDMswDEPiOIZhKlwyyVhW1EQyYbNYF6saAEA4GsExDCrq5PR017p12O8Xq8Nx3GyzCIoUzaRqa6ozaW5gaPDmlSwlDMMgghTiaLa3tHz9/vuzZx0/efK2j32sxOGYv00RdTU1K7KBDMN0rVvXtW5dIpH4p6ef/ucXXljd3s4yDIaiKoSFJG2bTKaGOdd+ebiczr/8ylcee+KJ/3j99a3XX48U3KYnGwDSWkEslipZUTTeKW8RRiFD6na7o7FYLBYDAMx4vV/83OdyafK8N1UVZcEdF96+1OWqrKgAANhs1oaGhrbVbThOKIoKAMAJHMNQURSjkYh3xuvxzExOTo6OjJ0/P3Cu//zMzEw8FpdlGcOwxRYVQeBmk2kpK0KF6mwogOJ4U2Pj71na1NPb+86hQxzHsSxb6nJRJGmz27YVkECiBZASixJQPzh16qU9e+I5HoaaM6x37NiRTKWullVYDKPR2NjYmE6ng6EQgiAGg0EQhAUMjKqqPb29//rSSwv6KBSOdZ2du3bseH3//tnZWaSwLPBUOm3Q67VJYVk2lU4rysK022QqxTIMmc8WJQkib0gyHIns2btXmpPyEru91Ok8cvRoIBjECSK3OMNoNIqiuHg9ZDKZBe2M0cWxIqvFIoiiJEk4gZtMps61a8rKShfEBQEKUBRACCVJFHhekWWBF0OhyOTE5OCFoYtDwzMz3mQypSgqCgACNQ4YC0cjqVRqyWLBWY+syMlkssDsNgghl8nIsqwoyouvvnq4p0dRlM0bN26/6SaGYfQsS1PU8VOnFEUppMykrqYGQjh48WKuLpQk6aU9e2Z8PmIJD8xdXr5h/fqXXn218GpZCOFigVAUxefzYRimTU9rS0ssHp/xenPHPJ5I/PattxJLDGCB+PSdd5aVlv7sl79ccUy0wJ5GaWuflLlcXCYzMT09L3Do93u93raWlrw6yGq1+gOBBU0rIYRvvfPO2Ph4dlQxDFvX2fnWO++MjI25y8tzowE1VVXhcDg2nwxVVXXa46mfz/GhS0XyBgYHteFGUbS6prpjzWqL1ZrXe7tS+nFlaFAcJwBAMxwf8AfHL40PD49OTk4FAsFYLEYR5IzXJwqiqqooQBcoaQzFZvyzl6cm/f7A8rzsyNhYmuMyPH/y9OnZQADDsN133bXt+us1V1e7pizLFEVtWL+eLICUQBCkraVlw/r1b7799ntHjvCCoNXh/vyXv/T4fFu3bMkb9Nes3hs2b6Yp6l9eeGGBicllMmmOy/3TOigEQ6FHH3/8//3610PDw1rILRQO/+b114+fPLmus1NTSE6HY8uGDXv37evu7RUEAUI4NT29Z+/eGZ/v1ltuWdhub/5dOI6Tln5DgNlk+uSuXZFweLFyVSHkBYHneV4QQuHw4Z6el199tba6Ohu8KHW5Nqxf/8zzz3f39iZTKRXC8YmJl3/1q0gs9rnPfjZ/ZkF1tbu8/Nmf/zxLsyiKcurMmaPHjt396U8vcEzDkUjvsWONdXW5jofZZHJXVBw4dCh3PfT09U1OT3/s5ptXDlzrWbaxoSFXzmiabmioT6VSPq8vGAwRBL7AQsAxTJDEBTseimIIgsiykkqmU8kUhBBHcb/fj2EohADHMYqmGIbROOArzeBwDMz3DrXFMzI6mkqnW5qbMRzXsyyOYRRFbd2yJa+bfHliQlXVBcz8isTT//j613/5yis/e+GFdw4dIkgyGAyGwuGHHnxwXWfnMiRu86pVnR0dR3p7t99886qGhqzL8Q9PPAHmG3MOu/07jzzCMMyt27c/87OfvXPoUFlpKUkQsXh8cnp6+403fuGee8Dc3vile+/9lxde+Mnzz7954ABBEIFgMBaLPfTggzVVVbnXPHHq1PTMzIJ99ZZt227dvn2pX9rV2Xn9pk0HDh1aMMiXxse/+9hjWRPZ6/OtaW//8u7dWW/VaDB8+d57f/bCCz96+um6mhqapmf9fgjhA1/9auMSfdJ0NP2Fz33uN7/97WM/+EGl221g2RmfL5PJ3PeFLyww8U1G44b16yenp6tzQkWasvjcXXe98OKLj37ve06Hg6KoYCiUSCZ33323c34QYLkkz3MDA3m7z6dT6QsXBlVV+Z0AQSTOpRJLJGotcvLCRoMRx/CsmEKoIADR0YzJZGT1LE7g8Ui8q3MtTVHafDc3NRXuC2r5a1RhGVt535By+OjRQCCwuq1t7Zo1uSwEz/MDQ0NGg2HBzCVTqQ9On3aXl2vT4/P78xaBMzpddlXIsnx5aurUmTPhSKS2qmpDV5fFbF6cvxaNx98/fDgUiazt6Fjd1pa7wyiK0nfixOLpAwC4y8urKisRBBmfmIjF4x1tbQsmUZblnmPHaquqKt1u7d+h4WF/4HeboUGvb2xoMBmNi8cQQhiORLp7eyPR6LrOzpZVqwrZ98KRSO/x47N+f2dHR0dbW16SNxqLeb3e1paWvPMSTyTeO3Iknkhs3rChtrp6MYe9nCgHgsFQOJwlOxeMhXfGG43GOC6t/VqO58OJeGH6D4kn4maTWVVhvmdGIFQcNvua9tUrtshH8qVSaFshUgRSzFeeQ4nDYc3JE1hAeFVWVZY4SwL+gH/Wr0IVvQqtiZiMpgzPUySVR85RxGawGiiG0V1L8qcgCPZ8xGoRyJ95QRSO4+cvXJj1+/N+S9N0ZWXlmrVrGIa5qlYsECIEgYej4ZxY0hWFbdYbWFqnInCxX7I8MplMmuOqq6r0KxUgFvFnWttX6Xar6tJBH4AQBNHW3tba1sowV5EfjALUbDLNuyyAeoYx6FgEQQBE1KsRZQjhxdFRqfhuv6IoLwOT0VjqcmXTo5Zy5kwmo9td4XQ6aB0FYSG9hQCOEbFE/IpHAhATazAzhis8AUBkpVA1H4/HZUVZ3dpqLiBt6L82Jqemcr23P0Kk02mP1/tR9F9FCySq+s+fD68gzShBEHqDvry8rMRZoqrqimE7CCFFkMFQAADEpNcbdGwulVegig2GQucGBjAU/UO224onk7F4/I9QUIaGhycmJ/+YRTmeSIyMjV2VKIui+ORPfwohPHrs2KmcRK4FwB599NFCLldVWSmKom7pogwIYSKZEEQRAEDTtMVq5jO8qqpa905k6awolmF0FGVmjfNEHyBGg1Fv0K+YIUDTdFVVFfZhlFhLsjwxORmLx/UsCxFk1u8PhEIoABqByguCz+/HMIzA8aN9fZcnJ50OBwAgGAoFg0GWZZOplJYLFQyFWJb1zs6mUqlIJMLodFMeD5fJMDqd5hzHEwkIIYHjXCaTSqVwHJ/xeoPhsKqqDMMoqjo5NRWJRFRV1el0oiQFg8FAMGjQ6zEMSyaTGZ6naVqW5VA4TFKUb3Y2EAxKkqRn2ZGxMZqmTUajlhQRiUZJgkBRdMbnQxBkxueLxWIkQZAk6Q8E/IEAAEBH016fLxAK0RSF43g4GvXNzvI8bzAYkqlUJpPx+nyiJGlVFOFIxOf3C4KgZ9nU3LeSLLMsq6pqMBSa9fvT6TTLMKqqhsLhcCQSTyS0JNtINOqdnQ2GQlwmU1NVJYrilMcTTySMBoNWGuz1+URRlBWFpChRFBPJpE6n4zIZWVFWNTTo9Xqb1Wq32TAMm5iaSiSTWtLsVYsyAABD0WAopJubj8WynEgleVHItgcwmow0TSEIwvMZsETeHAIgS+sQBWIomssUAgSwev3y9djRWGzw4sVSp5P4kDoS/fu+fbN+fyAYtFqtXq/3TH9/NBYbGBqqcrv/9eWXBUGY8XrHL1+ura5+v7s7GotVlJUFI5HX9+8XJclhtx89dqyupgYiyIuvvNK1du2jjz+u1+sHL168PDkZjkQGL160WiyaCTQwODh48WJDXV1PXx8vCNMzMwODg7F4/HR/f0VZ2emzZ8fGxyPRaP/AQENt7dT09G/feksQhEq3myTJWb//lb17N3Z1XRwZ6R8YkGX59Nmz8Xj84siI2WwOBAI0TU9NT6sQWszmp59/vrqyUlHV3+7fb7VYRsbGpmdmgqGQy+V66dVXZVkmCYKiqNfefDPDcVarVZSkg++9F08kxsbHGYYZHRvr6evjOO7U2bOrGhvj8bjG7F4aH2cYZnh0tPf48TTHnTx9uq2lxR8IvN/dHU8mxycnBUFgGeapZ5+lafpMf7+OpnEcP9zTE45Epj0egCCrGhr27tsXi8enPZ5gKERS1Ov796eSSVGSLo6MVFZUDFy48N6RI+2trd1HjyII8ta7765fu3ZwaCgUDs94vecGBjKZTFlZWW7iB3pVGWc+v3+pjRWgAJtfng0hpHW0o8ReVV1FkkQeAxogBh1rMZgokhIleWHd1EpuH0WSbS0tBcalC+kZ0Hf8+Kd27brz9tsdNtuxEydEUSRxfGpqamJqiheEm7Zu/cTtt0eiUZIkN3Z1bejqqqmuBgjS3Ni4a8cOiqKuUC7wCvciK8rN27Zt3rgxnU7ffuutDXV1kVhMu9fq1tbX3nhDkuV4IlFbU3Pk6NE7d+68c+fOVQ0N5y5cGBoe/uQdd+zasaOirOz84CBAkFX19Xfu3KmVZFa63YIgRGOxnr6+m7duHRoe3rJx466dO9etWXO2v1+L9tms1mAoND4xIcryjM/X3de3Yf36+rq6tR0dRqMxFA4jEPr9/sqKiqbGRookw+FwR3u7y+m8PDkZCAYJHAcAnDh5UhTF2urqO3bsKHE4QuHw5YmJcDhM4risKKfPnhW0b2+7zWa1BoLBKY+nob5+144dN2za5Jud1V4Ifestt2zs6jp99uy0x2O3Wu+47bZt11/PMEwsHj/T308ShE6ne2nPHlmWLWbzrp07N3Z1RWMxQRAmpqYsZnMymezu7a2vrdWsTVVVVVUlCMIfDG687roF5XboVbVT6Whrs5jNeQ0dFKAYhudV5yRJVFa67Q4bhoFc3o2haCOrRxBEr2cNelaW5ZzSeSRvah8yl7E1Nj6uGScflg0ny7IWP9fMboCiDXV1tTU19959d1NjI4RQp7WhmHumbIR5QROM7OBgGKZ9RZGklm6S/YokyZu2bXv73Xe1ig+e57UdiaZpURS1XqYAABzHtYJ7MucWAIDt27YdePfdUqeTZVlZUbTIGYZh2QYd7oqKGa+399ixGzZtSqXTR3p6mlet2vf662fPnbOazdrP/NtvfWt8YuLNt98mSfKrX/rS2wcPnjxzRpblSre7rrZ2/dq1d+zYobUrAQDgGKY1k3C73bW1tZu6unZ87GMQQh1Na+8Bu1L2hmHak6AoikCo2TYEjsuKoigKAgACgNbXnRcEu91eX1e3qr7+Hx59VBsTzShqbGjQtjKCIEbGxhrq6xeEBjs7Oj6xc+e/vfLKAgcXvdrmQBBBBgYH8woZhqFgCbMYItBisbjdbpPJiOMYgkAdRVkMRjSnAGH00nhOyghcRpTT6bRBr/9wW9DqdDq73f5ed/d73d3+YLCupmbK44lEo1MeT27B7JUUKwwbHhubnJ7W2kFoRr+iKN29ve93d2siqxHtcC6kCREE5qiAW7dv7z9/3mazkQShJYUdOXr0bH//mvZ2m822/8CBI0ePTkxOtre2QgjV+ePQ0tx8cXS0rKwMRdGK0tKe3t6evr4z5861t7ZqT6jlNk5OT69ds2Z0bGxjV5csyyiGafaJJEmRaLSnr49lGFlRfLOz/QMDNqs1Eo26y8uTyWQ4HPb6fFq+q/Z7VQhVCMtKS+PxeDgS8c7Oagl62ZIkVVVdTueFoaGjx471nThhMZsJgtAeW1tgLqdzxus9duLE8Q8+4NLpErudIkmvz+cPBv2BAIS/CyM01de/c+hQU2NjTVXVgYMHtSLwXO156uxZ7+ysyWjkcl9wU7itnFtgnOF5VVWZRXnlGZ5PcqnlVwLDMgyjM+gYEuALKi8Mej1AUWzuzWgURVmt1gV2eTKVmvZ43OXlH0UcpK25Oc1xLMOUuVzlZWUAQQRBsFmtDrvd5XJp9U42m81qsehZFgBgNpttVqvVYmEZBscwq8XCC0JlRUVDfb3FbHa5XKVOJ0mSJQ6H0WhkGMZqtWb9ZpqiSl2u6qoqkiTLy8oURUEBWNfZWVZaWltdLUgSgiBr2tsddjtF01aLhc1p+IBhWHVVVUV5OUVRzpISgKKKojSvWlXldhuNRmdJCaPTuUpKmhobS51Oq9W6urWVZVmrxcJlMnabrbG+3mw2ZzIZkqJWt7XpWTaZSllMprUdHSaz2Wg0JlMphmFKnU6b1eqw2RiGMRoMdqtVe/14MpXSM4zL5bJZLCUOB6PTGY1Gu9Vqs1oNen0mk3FXVLQ2N1MUpUWLaYpyuVxlpaUmozGVTldVVtbX1Rn0+vq6ulQqhaJoeWmp1Wy222wGg0HjDOw22+r2dqfD4XQ6G+vqAAB2m81qsWjZS6UuVzqdrq6srKmqyqWtrvFdJNoqWSBn0UR82utRVuJZ9AxbXVHJZzKXRi/xgpBLXEAIFUXFcQxCaDKZ6hvmbS6yLJ/p729uaiqwp20R/8Uo80NHjmzdsqWupubDfK1ONBab8fnampvnmbBc+tLkxDJlURBCPctWllZo6WayLPv9gUg4nEqltQi2LCv+QMDpdOIYqtfrGxobsl4dLwipVMpmtRbfoPPniVg8LgjC4ur03/dlZ2aTaXF/AxzDELDcmxn0DFtV5s6mTeI4Xl5e1tjYWFnl1joS4Thmt9k0klhR1KyFpKrq0b6+vJXrRfyZwGwyOUtKlhGA3+ttqppbmg1PSLJ88dJo3oAzhJDR6eqravElYnKiKI5fGo+EIxiO8byQyWSczpJVTau0xrWwsLL+IpBiDsY1irKqnjp9OhthxlB0QaZbTjWBrrK0Al86tkySZFNzU0tri8Fg1OvZYDgsSZKqQkVVB4aGYnOMbBFFXGN/ZWSFTi5E01zrDc0LxDAMWZQ7QeBEVVkFU0BfTbPFzOrZeCxOUXQqmUQQCBCkzOW6hhz8Iopa+epgNBhmA4EsKYjPj5JABCFwvKm2nim4PyxBEHaHvaW1GSeJ1954U4tdFU3kIj5yUdakue/ECWQumJz7FU2SNRVVK/Y+09oAxOJxCOFsINA/MAAAaFzVuOv2ncUZKuIPYWAgcwnNWoNrBEFoksq2RsYxzF1avkxsWZZlfyAgyXJFWVkwFMJQ1GQ0GvR6s9EIADBeTc/JIor4cHLKDHq9Z2ZGUVWzxaT11QQANFTX0fkawKXS6eHRUYNeX+V2IwCUl5biOF5RVqa1sPgQ0yqKKIryNelmk2nW7wcIiiAIieNVFZWaHAuiyHGcQa+PxeMTk5MV5eUmk6mxvl7ryF1eWpoNxhYnowjkD/aO6xVN3mg87g8HykpcfIYPRyL1dXXxeDwWj1eUlWkJU8W3nRbxJyDKCIKcu3Bh1u+/Zdu2NMehADAsW3yLXhF/kqJcRBHIny4ZV0QRRVEuooiiKBdRxHz8f9Gvc38YRGm8AAAAAElFTkSuQmCC" alt="Crescendo CVO, centrum voor volwassenenonderwijs"></span>
       <div class="ptitle"><b>Personeelsdatabank</b><span>Desiderata</span></div>
       <span class="demo">Prototype · voorbeelddata</span>
+      <button class="small noprint" id="pagePrint" type="button">Afdrukken / PDF</button>
     </div>
     <nav class="tabs" aria-label="Schermen">
       <a href="#vergelijking">1 · Van 7 naar 1</a>
@@ -197,10 +220,10 @@ table.ov tr.sel td{background:var(--info-bg)}
     <div class="panel">
       <h3>Wat we overnemen</h3>
       <ul class="hex">
-        <li><b>Rooster dag × voormiddag/namiddag/avond</b> (ICT, Techniek). Eén raster met drie standen: graag, kan, niet.</li>
+        <li><b>Rooster dag × voormiddag/namiddag/avond</b> (ICT, Techniek). Eén raster met drie standen: héél graag, oké, liever niet.</li>
         <li><b>Schaal heel graag / oké / liever niet</b> (Diploma Secundair, Techniek). Overal dezelfde schaal: voor campussen, opleidingen en andere opdrachten.</li>
-        <li><b>Minimum en maximum</b> (ICT, Diploma Secundair). In lestijden van het eigen ambt, met de noemer erbij.</li>
-        <li><b>Reden bij "niet"</b> (Diploma Secundair). Eén tekstveld, zodat de adjunct de context kent.</li>
+        <li><b>Minimum en maximum</b> (ICT, Diploma Secundair). In % van een voltijdse opdracht, omdat elke opleiding haar eigen noemer heeft.</li>
+        <li><b>Andere opdracht</b> (Diploma Secundair vroeg naar de reden bij "niet"). Nu een gerichte vraag: combineer je met een andere opdracht, en wanneer?</li>
         <li><b>Coördinatie en andere taken</b> (Diploma Secundair). Uitgebreid naar alle clusters.</li>
         <li><b>Voorkeur uurrooster</b> bij 10/20 of meer (Diploma Secundair). Algemeen gemaakt.</li>
       </ul>
@@ -230,20 +253,22 @@ table.ov tr.sel td{background:var(--info-bg)}
     <form class="des" id="desForm" novalidate>
       <div class="fhead">
         <h2>Desiderata schooljaar 2027-2028</h2>
-        <p>Geef je wensen door voor volgend schooljaar. We houden er zoveel mogelijk rekening mee bij het opmaken van de opdrachten en lessenroosters. Het blijven wensen: we kunnen niets garanderen. Invullen tot en met 31 maart.</p>
+        <p><b>Geef ten laatste op 31 maart je wensen voor volgend schooljaar door.</b> We houden hier bij de opmaak van de opdrachten en lessenroosters zoveel mogelijk rekening mee. Het gaat om wensen, waardoor we geen garanties kunnen geven.</p>
       </div>
       <dl class="me" id="meBox"></dl>
 
       <fieldset class="first" style="padding-top:18px">
         <legend><span class="n">1</span>Beschikbaarheid en uurrooster</legend>
-        <p class="hint">Klik op een blok om te wisselen tussen <b>kan</b>, <b>graag</b> en <b>niet</b>. Alles staat standaard op "kan".</p>
+        <p class="hint">Klik op een blok om te wisselen tussen <b>oké</b>, <b>héél graag</b> en <b>liever niet</b>. Alles staat standaard op "oké".</p>
         <div class="scroll"><table class="grid3" id="avail"></table></div>
-        <div class="glegend"><span class="cell" data-v="graag">graag</span><span class="cell">kan</span><span class="cell" data-v="niet">niet</span><span id="nietCount"></span></div>
-        <div class="warn" id="nietWarn" hidden>Je duidt meer dan 3 blokken "niet" aan. Licht hieronder kort toe waarom.</div>
-        <div class="f"><label for="dReden">Waarom kan je op die momenten niet? <span class="hint">· bv. andere job, opleiding, zorgtaak</span></label><input type="text" id="dReden"></div>
+        <div class="glegend"><span class="cell" data-v="graag">Héél graag</span><span class="cell">Oké</span><span class="cell" data-v="niet">Liever niet</span></div>
         <div class="row2">
-          <div class="f"><label for="dOnline">Online lesgeven</label><select id="dOnline"><option>Graag</option><option selected>Kan</option><option>Liever niet</option></select></div>
-          <div class="f"><label for="dRooster">Voorkeur uurrooster <span class="hint">· vanaf een halftijdse opdracht</span></label><select id="dRooster"><option>Geen voorkeur</option><option>Geen 8 lesuren op één dag</option><option>Twee halve voorbereidingsdagen</option><option>Lessen op zo weinig mogelijk dagen</option></select></div>
+          <div class="f"><label for="dCombi">Combineer je jouw opdracht bij Crescendo CVO met een andere opdracht? <span class="hint">· bv. in een andere school, als zelfstandige, in loondienst</span></label><select id="dCombi"><option>Nee</option><option selected>Ja</option></select></div>
+          <div class="f" id="combiWrap"><label for="dReden">Zo ja: waar en wanneer?</label><input type="text" id="dReden" placeholder="bv. lesgever in een secundaire school, maandag- en dinsdagvoormiddag"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="dOnline">Online lesgeven</label><select id="dOnline"><option>Héél graag</option><option selected>Oké</option><option>Liever niet</option></select></div>
+          <div class="f"><label for="dRooster">Voorkeur uurrooster <span class="hint">· vanaf een halftijdse opdracht</span></label><select id="dRooster"><option>Geen voorkeur</option><option>Geen 2 lesblokken achter elkaar</option><option>Geen lesblok 's avonds met daaropvolgend een lesblok 's morgens</option><option>Lessen op zo weinig mogelijk dagen</option></select></div>
         </div>
       </fieldset>
 
@@ -256,8 +281,8 @@ table.ov tr.sel td{background:var(--info-bg)}
         <legend><span class="n">3</span>Volume van je opdracht</legend>
         <div class="row2">
           <div class="f"><label for="dRicht">Volgend jaar wil ik mijn opdracht…</label><select id="dRicht"><option>uitbreiden</option><option selected>behouden</option><option>verminderen</option></select></div>
-          <div class="f"><label>Minimum en maximum <span class="hint">· in lestijden, voltijds = <span id="noemer">24</span></span></label>
-            <div style="display:flex;gap:8px;align-items:center"><input type="number" id="dMin" min="0" aria-label="Minimum"><span>tot</span><input type="number" id="dMax" min="0" aria-label="Maximum"></div></div>
+          <div class="f"><label>Minimum en maximum <span class="hint">· in % van een voltijdse opdracht</span></label>
+            <div style="display:flex;gap:8px;align-items:center"><input type="number" id="dMin" min="0" max="100" step="5" aria-label="Minimum in procent"><span>tot</span><input type="number" id="dMax" min="0" max="100" step="5" aria-label="Maximum in procent"><span>%</span></div></div>
         </div>
         <div class="f"><label for="dVerlof">Plan je een verlofstelsel aan te vragen? <span class="hint">· welk stelsel, welke periode, hoeveel uren. Vragen? Contacteer tijdig Team Personeel.</span></label><input type="text" id="dVerlof" placeholder="Laat leeg als dit niet van toepassing is"></div>
       </fieldset>
@@ -266,8 +291,8 @@ table.ov tr.sel td{background:var(--info-bg)}
         <legend><span class="n">4</span>Opleidingen en modules</legend>
         <p class="hint">Bovenaan staat je huidige opdracht. Daaronder kan je aanduiden wat je ook graag of volgens je diploma zou kunnen geven, ook in een andere cluster.</p>
         <table class="rate" id="oplRate"></table>
-        <div class="f"><label for="oplAdd">Opleiding toevoegen</label><select id="oplAdd"></select></div>
-        <div class="f"><label for="dIdeaal">Welke modules staan in jouw ideale lessenrooster?</label><input type="text" id="dIdeaal" placeholder="bv. NT2 richtgraad 2, Engels B1, AAV Nederlands"></div>
+        <details class="addbox" id="addBox"><summary>Opleidingen of modules toevoegen <span class="hint">· je kan er meerdere aanvinken</span></summary><div class="addgrid" id="oplAdd"></div></details>
+        <div class="f"><label for="dIdeaal">Welke modules staan in jouw ideale lessenrooster?</label><input type="text" id="dIdeaal" placeholder="bv. NT2 richtgraad 2, Engels B1, AAV"></div>
       </fieldset>
 
       <fieldset>
@@ -284,7 +309,7 @@ table.ov tr.sel td{background:var(--info-bg)}
 
       <div class="formfoot">
         <button type="submit" class="primary">Desiderata indienen</button>
-        <span class="hint">Je kan je antwoorden aanpassen tot 31 maart.</span>
+        <span class="hint">Je kan je antwoorden aanpassen tot 31 maart. Je desiderata zijn zichtbaar voor de adjuncten van je clusters. Kies je een opleiding in een andere cluster, dan ziet die adjunct je beschikbaarheid en wensen, maar niet je toelichting, verlof of de details van een andere opdracht.</span>
       </div>
     </form>
     <aside class="note" id="formAside">
@@ -305,10 +330,10 @@ table.ov tr.sel td{background:var(--info-bg)}
   <div class="intro">
     <span class="who">Wat de adjunct ziet · over de clusters heen</span>
     <h2>Alle desiderata op één plek</h2>
-    <p>Elke adjunct ziet de collega's van zijn cluster, en ook wie uit een andere cluster graag bij hem wil lesgeven. Klik op een collega voor het vergelijk huidige opdracht en wens.</p>
+    <p>Elke adjunct ziet de leerkrachten van zijn cluster, en ook wie uit een andere cluster graag bij hem wil lesgeven. Klik op een leerkracht voor het vergelijk huidige opdracht en wens.</p>
   </div>
   <div class="toolbar">
-    <div class="f"><label for="oCluster">Cluster</label><select id="oCluster"></select></div>
+    <div class="f"><label for="oCluster">Bekijk als</label><select id="oCluster"></select></div>
     <div class="f"><label for="oWens">Toon</label><select id="oWens"><option value="">Iedereen</option><option value="meer">Wil meer in deze cluster</option><option value="minder">Wil minder in deze cluster</option><option value="nieuw">Wil instappen in deze cluster</option><option value="taak">Interesse in coördinatie of andere taak</option><option value="open">Nog niet ingediend</option></select></div>
     <div class="f"><label for="oMoment">Kan lesgeven op</label><select id="oMoment"></select></div>
     <div class="f" style="flex:2 1 220px"><label for="oQ">Zoeken</label><input type="search" id="oQ" placeholder="Naam, module, opmerking…"></div>
@@ -331,6 +356,19 @@ table.ov tr.sel td{background:var(--info-bg)}
       <p>Met Forms blijven twee problemen: de collega moet zijn naam en standplaats opnieuw invullen, en de huidige opdracht kan niet vooraf ingevuld worden. Het voorstel is daarom een formulier in de personeelsdatabank, waar de collega al aangemeld is. Kan dat niet, dan is één gedeeld Forms-formulier met bewerkrechten voor alle adjuncten de minimale stap. De antwoorden komen dan via Power Automate in een lijst.</p>
     </div>
     <div class="panel">
+      <h3>Wie ziet wat?</h3>
+      <p class="hint" style="margin:0">Voorstel: elke betrokken adjunct ziet wat nodig is om te plannen; het persoonlijke deel blijft bij de adjuncten van de clusters waar de leerkracht nu lesgeeft. In het formulier staat dit bij het indienen.</p>
+      <div class="scroll"><table class="simple"><tr><th>Onderdeel</th><th>Adjunct van een cluster waar de leerkracht nu lesgeeft</th><th>Adjunct van een cluster waar de leerkracht wil instappen</th></tr>
+        <tr><td>Beschikbaarheid, campussen, online</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Huidige opdracht en wens per cluster</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Min – max, richting van de opdracht</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Andere taken binnen Crescendo CVO, ideale modules</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Verlofstelsel</td><td>✓</td><td>–</td></tr>
+        <tr><td>Andere opdracht</td><td>✓ waar en wanneer</td><td>enkel ja/nee</td></tr>
+        <tr><td>Toelichting</td><td>✓</td><td>–</td></tr></table></div>
+      <p class="hint" style="margin:0">Directie ziet alles. Technisch: rechten per veld of twee weergaven in de lijst, op basis van de koppeling medewerker → clusters.</p>
+    </div>
+    <div class="panel">
       <h3>Velden</h3>
       <div class="scroll"><table class="simple" id="specTbl"></table></div>
     </div>
@@ -348,10 +386,10 @@ table.ov tr.sel td{background:var(--info-bg)}
       <div class="panel">
         <h3>Open vragen</h3>
         <ul class="hex">
-          <li><b>Noemer van een voltijdse opdracht.</b> Diploma Secundair rekent in twintigsten (20/20), ICT in procent, de casus van de directiedag in /24. Welke noemer per ambt gebruiken we? Dit geldt ook voor het onboardingformulier.</li>
+          <li><b>Noemer van een voltijdse opdracht: beslist.</b> De noemer hangt af van de opleiding, niet van het ambt (omzendbrief VWO/2010/01(pers) van 17/05/2010, punt 4.1). Elke opdrachtlijn krijgt dus de noemer van haar opleiding. Het totaal tonen we als percentage van een voltijdse opdracht. Dat geldt ook voor het onboardingformulier. <i>Nog aan te leveren: de noemer per opleiding. In dit prototype staan voorbeeldwaarden.</i></li>
           <li>Welke clusterspecifieke vragen blijven? Voorstel: enkel vragen die echt voor één cluster gelden, zoals de verlengde module bij Diploma Secundair.</li>
           <li>Welke lijst met opleidingen en modules gebruiken we? Best dezelfde als in het onboardingformulier.</li>
-          <li>Zien adjuncten de volledige desiderata van een collega uit een andere cluster, of enkel het deel dat hun cluster aangaat?</li>
+          
           <li>De vier formulieren die nog ontbreken (o.a. NT2 en Talen) nakijken op vragen die hier niet in zitten.</li>
         </ul>
       </div>
@@ -370,86 +408,92 @@ const CCOL={"NT2":"#ed6c71","Talen":"#e2d193","Diploma Secundair":"#40acb6","Tec
 const dot=c=>`<span class="dot" style="background:${CCOL[c]||"#999"}"></span>`;
 const DAGEN=["ma","di","wo","do","vr","za"],DEEL=[["vm","VM"],["nm","NM"],["av","AV"]];
 const NA=new Set(["za-nm","za-av"]);
-const CAMPUS=["Mechelen","Lier","Halle","Sint-Genesius-Rode","Keerbergen","Hoeilaart","Tervuren","Zaventem","Berlaar"];
+const AVL={graag:"Héél graag",kan:"Oké",niet:"Liever niet"};
+const CAMPUS=["Mechelen","Diploma Secundair Mechelen","Halle","Rode","Lier","Tervuren","Zaventem","Keerbergen","Berlaar"];
 const OPL={
- "NT2":["NT2 richtgraad 1","NT2 richtgraad 2","NT2 richtgraad 3","NT2 alfa"],
- "Talen":["Engels","Frans","Spaans","Italiaans","Duits"],
- "Diploma Secundair":["AAV Nederlands","AAV Wiskunde","AAV Wetenschappen","ASO","TaalXL","Studiebegeleiding","Administratief medewerker onthaal","Boekhoudkundig assistent","Winkelverkoper"],
+ "NT2":["NT2 richtgraad 1","NT2 richtgraad 2","NT2 richtgraad 3","School en ouders"],
+ "Talen":["Engels","Frans","Spaans","Italiaans"],
+ "Diploma Secundair":["AAV","ASO","TaalXL","Studiebegeleiding","Administratief medewerker onthaal","Boekhoudkundig assistent","Winkelverkoper"],
  "Techniek":["Basis elektriciteit","Elektrotechnisch installateur","Constructielassen","Fietshersteller","Interieurbouwer","Meubelmaker"],
  "ICT":["Computervaardigheden","Office","Webdesign","Netwerkbeheer"],
  "Zorg & Welzijn":["Zorgkundige","Kinderbegeleider","EHBO"]};
 const OPL2CL={};Object.entries(OPL).forEach(([c,l])=>l.forEach(o=>OPL2CL[o]=c));
 const TAKEN=["Opleidingscoördinator","Trajectbegeleider","Zorgcoach","Technisch-pedagogische begeleiding (TB)","Werken in een ander ondersteunend team"];
-const SCALE=[["graag","Heel graag"],["oke","Oké"],["niet","Liever niet"]];
+const SCALE=[["graag","Héél graag"],["oke","Oké"],["niet","Liever niet"]];
 
 // ---------- 1. vergelijking ----------
 const CMP=[
  ["Naam en e-mail","Via account","Gevraagd","Gevraagd","Uit het Crescendo-account",0],
  ["Officiële standplaats","Gevraagd","Gevraagd","Gevraagd","Automatisch uit de personeelsdatabank",1],
  ["Voorkeur campus / lesplaats","Rangorde","Heel graag ↔ liever niet","Liever niet ↔ heel graag","Heel graag / oké / liever niet per campus",0],
- ["Momenten waarop je niet kan","2 blokken verplicht","Max. 3 blokken (bij voltijds werk)","Open vraag","Raster met 'niet', waarschuwing boven 3",0],
+ ["Momenten waarop je niet kan","2 blokken verplicht","Max. 3 blokken (bij voltijds werk)","Open vraag","Raster met 'liever niet'",0],
  ["Momenten waarop je graag wil","2 blokken verplicht","–","Raster per dag","Zelfde raster met 'graag'",0],
- ["Reden waarom niet","–","Open vraag","In dezelfde open vraag","Eén tekstveld",0],
- ["Volume","Percent + min/max lesmomenten","Min/max in twintigsten","–","Uitbreiden/behouden/verminderen + min/max in lestijden",1],
+ ["Reden waarom niet","–","Open vraag","In dezelfde open vraag","Vraag naar een andere opdracht (waar en wanneer)",0],
+ ["Volume","Percent + min/max lesmomenten","Min/max in twintigsten","–","Uitbreiden/behouden/verminderen + min/max in % van voltijds",1],
  ["Verlofstelsel","Gevraagd","Gevraagd","Gevraagd","Vaste vraag, verwijzing naar Team Personeel",0],
  ["Opleidingen / cursussen","Open vraag","Schaal per opleiding","Aankruisen","Huidige opdracht + schaal per opleiding, over clusters heen",1],
  ["Opleidingen liever niet meer","–","Via schaal","–","Via schaal",1],
  ["Ideale modules","–","4 modules (open)","–","Open vraag",0],
  ["Coördinatie / andere taken","–","Schaal per taak","–","Schaal per taak, voor iedereen",1],
  ["Andere cluster","–","Open vraag","Open vraag","Via opleidingen uit andere clusters",1],
- ["Online lesgeven","–","–","–","Graag / kan / liever niet",1],
+ ["Online lesgeven","–","–","–","Héél graag / oké / liever niet",1],
  ["Voorkeur uurrooster","–","Bij ≥ 10/20","–","Vanaf halftijdse opdracht",0],
  ["Clusterspecifiek","–","Verlengde module, geletterdheid","–","Apart blok, enkel voor die cluster",0],
  ["Opmerking / suggestie","Gevraagd","Gevraagd","Gevraagd","Gevraagd",0]];
 $("#cmpTbl").innerHTML=`<tr><th>Thema</th><th>ICT</th><th>Diploma Secundair</th><th>Techniek</th><th>Uniform formulier</th></tr>`+CMP.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${[1,2,3].map(i=>`<td class="${r[i]==="–"?"n":"y"}"><span class="mk ${r[i]==="–"?"n":"y"}">${r[i]==="–"?"–":"✓"}</span>${r[i]==="–"?"":esc(r[i])}</td>`).join("")}<td class="dec">${r[5]?`<span class="lbl-dir">afgesproken op directiedag</span>`:""}${esc(r[4])}</td></tr>`).join("");
 
 // ---------- 2. formulier ----------
-const ME={naam:"Leerkracht X (voorbeeld)",stand:"Mechelen",noemer:24,opdr:[["NT2","NT2 richtgraad 2",8],["Talen","Frans",10],["Diploma Secundair","AAV Nederlands",6]]};
+// noemer per opleiding (omzendbrief VWO/2010/01): voorbeeldwaarden per cluster
+const NOEM={"NT2":24,"Talen":24,"Diploma Secundair":20,"Techniek":20,"ICT":20,"Zorg & Welzijn":20,"Administratie":20};
+const pctOf=list=>Math.round(list.reduce((s,[c,lt])=>s+lt/(NOEM[c]||20),0)*100);
+const ME={naam:"Leerkracht X (voorbeeld)",stand:"Mechelen",opdr:[["NT2","NT2 richtgraad 2",8],["Talen","Frans",10],["Diploma Secundair","AAV",4]]};
 $("#meBox").innerHTML=`<span class="auto">Automatisch ingevuld uit de personeelsdatabank</span>
  <div><dt>Naam</dt><dd>${ME.naam}</dd></div><div><dt>Standplaats</dt><dd>${ME.stand}</dd></div>
- <div><dt>Huidige opdracht</dt><dd>${ME.opdr.reduce((s,o)=>s+o[2],0)}/${ME.noemer}</dd></div>
+ <div><dt>Huidige opdracht</dt><dd>${ME.opdr.map(o=>esc(o[1])).join(", ")}</dd></div>
  <div><dt>Clusters</dt><dd>${ME.opdr.map(o=>o[0]).join(", ")}</dd></div>`;
-$("#noemer").textContent=ME.noemer;
 const av={};
 function renderAvail(){
-  $("#avail").innerHTML=`<tr><th></th>${DAGEN.map(d=>`<th>${d}</th>`).join("")}</tr>`+DEEL.map(([k,l])=>`<tr><th class="rl">${l}</th>${DAGEN.map(d=>{const id=d+"-"+k;if(NA.has(id))return`<td><button type="button" class="cell" data-v="na" disabled aria-label="${d} ${l}: geen lessen">–</button></td>`;const v=av[id]||"kan";return`<td><button type="button" class="cell" data-id="${id}" data-v="${v}" aria-label="${d} ${l}: ${v}">${v}</button></td>`}).join("")}</tr>`).join("");
+  $("#avail").innerHTML=`<tr><th></th>${DAGEN.map(d=>`<th>${d}</th>`).join("")}</tr>`+DEEL.map(([k,l])=>`<tr><th class="rl">${l}</th>${DAGEN.map(d=>{const id=d+"-"+k;if(NA.has(id))return`<td><button type="button" class="cell" data-v="na" disabled aria-label="${d} ${l}: geen lessen">–</button></td>`;const v=av[id]||"kan";return`<td><button type="button" class="cell" data-id="${id}" data-v="${v}" aria-label="${d} ${l}: ${AVL[v]}">${AVL[v]}</button></td>`}).join("")}</tr>`).join("");
   $$("#avail .cell[data-id]").forEach(b=>b.onclick=()=>{const c=av[b.dataset.id]||"kan";av[b.dataset.id]=c==="kan"?"graag":c==="graag"?"niet":"kan";renderAvail()});
   const n=Object.values(av).filter(v=>v==="niet").length;
-  $("#nietCount").textContent=`${n} × niet`;$("#nietWarn").hidden=n<=3;
+  
 }
 const rateRow=(name,label,val,extra="")=>`<tr><td class="o">${label}${extra}</td><td style="text-align:right"><span class="seg3" role="radiogroup" aria-label="${esc(name)}">${SCALE.map(([v,l])=>`<label><input type="radio" name="${esc(name)}" value="${v}" ${v===val?"checked":""}>${l}</label>`).join("")}</span></td></tr>`;
 $("#campRate").innerHTML=CAMPUS.map(c=>rateRow("c-"+c,esc(c),c===ME.stand?"graag":"oke",c===ME.stand?`<span class="cur">standplaats</span>`:"")).join("");
 let extraOpl=["NT2 richtgraad 3"];
 function renderOpl(){
   const cur=ME.opdr.map(o=>o[1]);
-  let h=`<tr class="grp"><td colspan="2">Huidige opdracht</td></tr>`+ME.opdr.map(([c,o,lt])=>`<tr><td class="o">${dot(c)} ${esc(o)}<span class="cur">${lt}/${ME.noemer}</span></td><td style="text-align:right"><span class="seg3" role="radiogroup" aria-label="${esc(o)}">${[["meer","Meer"],["oke","Behouden"],["minder","Minder"],["niet","Stoppen"]].map(([v,l])=>`<label><input type="radio" name="o-${esc(o)}" value="${v==="stoppen"?"niet":v}" ${(o==="NT2 richtgraad 2"&&v==="meer")||(o==="Frans"&&v==="minder")||(o==="AAV Nederlands"&&v==="oke")?"checked":""}>${l}</label>`).join("")}</span></td></tr>`).join("");
-  h+=`<tr class="grp"><td colspan="2">Ook interesse in</td></tr>`+extraOpl.map(o=>`<tr><td class="o">${dot(OPL2CL[o])} ${esc(o)} <span class="hint">${esc(OPL2CL[o])}</span></td><td style="text-align:right"><span class="seg3" role="radiogroup" aria-label="${esc(o)}">${[["graag","Heel graag"],["oke","Kan (diploma)"],["niet","Liever niet"]].map(([v,l])=>`<label><input type="radio" name="o-${esc(o)}" value="${v}" ${v==="graag"?"checked":""}>${l}</label>`).join("")}</span></td></tr>`).join("");
+  let h=`<tr class="grp"><td colspan="2">Huidige opdracht</td></tr>`+ME.opdr.map(([c,o,lt])=>`<tr><td class="o">${dot(c)} ${esc(o)}</td><td style="text-align:right"><span class="seg3" role="radiogroup" aria-label="${esc(o)}">${[["meer","Meer"],["oke","Behouden"],["minder","Minder"],["niet","Stoppen"]].map(([v,l])=>`<label><input type="radio" name="o-${esc(o)}" value="${v==="stoppen"?"niet":v}" ${(o==="NT2 richtgraad 2"&&v==="meer")||(o==="Frans"&&v==="minder")||(o==="AAV Nederlands"&&v==="oke")?"checked":""}>${l}</label>`).join("")}</span></td></tr>`).join("");
+  h+=`<tr class="grp"><td colspan="2">Ook interesse in</td></tr>`+extraOpl.map(o=>`<tr><td class="o">${dot(OPL2CL[o])} ${esc(o)} <span class="hint">${esc(OPL2CL[o])}</span></td><td style="text-align:right"><span class="seg3" role="radiogroup" aria-label="${esc(o)}">${[["graag","Héél graag"],["oke","Kan (diploma)"],["niet","Liever niet"]].map(([v,l])=>`<label><input type="radio" name="o-${esc(o)}" value="${v}" ${v==="graag"?"checked":""}>${l}</label>`).join("")}</span></td></tr>`).join("");
   $("#oplRate").innerHTML=h;
-  $("#oplAdd").innerHTML=`<option value="">Kies een opleiding of module…</option>`+Object.entries(OPL).map(([c,l])=>`<optgroup label="${esc(c)}">${l.filter(o=>!cur.includes(o)&&!extraOpl.includes(o)).map(o=>`<option>${esc(o)}</option>`).join("")}</optgroup>`).join("");
+  $("#oplAdd").innerHTML=Object.entries(OPL).map(([c,l])=>`<fieldset class="addcl"><legend>${dot(c)} ${esc(c)}</legend>${l.filter(o=>!cur.includes(o)).map(o=>`<label><input type="checkbox" value="${esc(o)}" ${extraOpl.includes(o)?"checked":""}> ${esc(o)}</label>`).join("")}</fieldset>`).join("");
+  $$("#oplAdd input").forEach(i=>i.onchange=()=>{extraOpl=i.checked?[...extraOpl,i.value]:extraOpl.filter(o=>o!==i.value);renderOpl()});
 }
-$("#oplAdd").onchange=e=>{if(e.target.value){extraOpl.push(e.target.value);renderOpl()}};
-$("#taakRate").innerHTML=TAKEN.map(t=>rateRow("t-"+t,esc(t),t==="Trajectbegeleider"?"oke":"niet")).join("");
+
+$("#taakRate").innerHTML=TAKEN.map(t=>rateRow("t-"+t,esc(t),t==="Trajectbegeleider"?"oke":"niet")).join("")+rateRow("t-andere",`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Andere: <input type="text" id="dTaakAndere" placeholder="vul zelf in" aria-label="Andere opdracht, vul zelf in" style="flex:1;min-width:160px"></span>`,"");
 $("#clusterBlock").innerHTML=`<div><span class="pill" style="background:var(--info-bg);color:var(--info)">enkel zichtbaar voor Diploma Secundair</span></div>
  <div class="f"><label for="dVerl">Wil je graag een verlengde module geven? <span class="hint">· extra geletterdheidsmodule voor pre-teaching en taalcoaching</span></label><select id="dVerl"><option>Ja</option><option selected>Nee</option></select></div>
  <div class="f"><label for="dGelet">Welke andere noden zie je bij cursisten die een geletterdheidsmodule kan opvangen?</label><input type="text" id="dGelet"></div>`;
 Object.assign(av,{"za-vm":"niet","ma-av":"graag","di-av":"graag","do-av":"graag","vr-av":"niet"});
-$("#dMin").value=20;$("#dMax").value=24;$("#dReden").value="Zaterdag: zorg voor kinderen. Vrijdagavond: andere job.";
+$("#dMin").value=80;$("#dMax").value=100;$("#dReden").value="Loondienst als vertaler, vrijdagavond en zaterdagvoormiddag";
+$("#dCombi").onchange=e=>{$("#combiWrap").hidden=e.target.value!=="Ja"};
 $("#desForm").addEventListener("submit",e=>{e.preventDefault();
   $("#formAside").innerHTML=`<div class="ok-box"><h3>Ingediend</h3><ul class="hex"><li>Bevestigingsmail met kopie van je antwoorden verstuurd.</li><li>Adjuncten van NT2, Talen en Diploma Secundair zien je desiderata.</li>${extraOpl.length?`<li>Signaal naar de adjunct van ${esc([...new Set(extraOpl.map(o=>OPL2CL[o]))].join(", "))} over je interesse.</li>`:""}<li>Aanpassen kan tot 31 maart.</li></ul><button class="primary" id="goOv">Bekijk als adjunct</button></div>`;
   $("#goOv").onclick=()=>location.hash="overzicht";toast("Desiderata ingediend")});
 
 // ---------- 3. overzicht ----------
 const P=[
- {n:"Leerkracht X",stand:"Mechelen",noemer:24,ok:true,opdr:{"NT2":8,"Talen":10,"Diploma Secundair":6},wens:{"NT2":"meer","Talen":"minder","Diploma Secundair":"oke"},nieuw:[],min:20,max:24,niet:["za-vm","vr-av"],graag:["ma-av","di-av","do-av"],taak:["Trajectbegeleider"],richt:"behouden",online:"Kan",verlof:"",opm:"Geen zaterdaglessen meer.",ideaal:"NT2 richtgraad 2 en 3"},
- {n:"Peeters Lien",stand:"Lier",noemer:20,ok:true,opdr:{"Diploma Secundair":10},wens:{"Diploma Secundair":"meer"},nieuw:["Techniek"],min:10,max:16,niet:["ma-vm","ma-nm"],graag:["wo-av"],taak:[],richt:"uitbreiden",online:"Graag",verlof:"",opm:"",ideaal:"AAV Wiskunde, Basis elektriciteit"},
- {n:"Janssens Marc",stand:"Mechelen",noemer:20,ok:true,opdr:{"Techniek":16},wens:{"Techniek":"oke"},nieuw:[],min:16,max:16,niet:["ma-vm","di-vm","wo-vm"],graag:["ma-av","di-av"],taak:["Opleidingscoördinator"],richt:"behouden",online:"Liever niet",verlof:"Loopbaanonderbreking 1/5 vanaf februari",opm:"Lasatelier Mechelen heeft nieuwe afzuiging nodig.",ideaal:"Constructielassen"},
- {n:"Claes Pieter",stand:"Lier",noemer:24,ok:true,opdr:{"Talen":12},wens:{"Talen":"meer"},nieuw:["NT2"],min:12,max:20,niet:["za-vm"],graag:["di-av","do-av"],taak:["Technisch-pedagogische begeleiding (TB)"],richt:"uitbreiden",online:"Graag",verlof:"",opm:"",ideaal:"Engels B2, NT2 richtgraad 3"},
- {n:"Ferreira Ana",stand:"Mechelen",noemer:24,ok:true,opdr:{"NT2":14},wens:{"NT2":"minder"},nieuw:[],min:8,max:12,niet:["ma-av","di-av","wo-av","do-av"],graag:["ma-vm","di-vm"],taak:[],richt:"verminderen",online:"Graag",verlof:"Ouderschapsverlof 1/2, sept–dec",opm:"Enkel overdag door gezinssituatie.",ideaal:"NT2 alfa"},
- {n:"De Smet Tom",stand:"Halle",noemer:20,ok:true,opdr:{"ICT":20},wens:{"ICT":"oke"},nieuw:["Diploma Secundair"],min:20,max:20,niet:[],graag:["ma-vm","di-vm","wo-vm"],taak:["Werken in een ander ondersteunend team"],richt:"behouden",online:"Kan",verlof:"",opm:"Interesse in module AI in administratieve beroepen.",ideaal:"Office, AI in administratie"},
+ {n:"Leerkracht X",stand:"Mechelen",noemer:24,ok:true,opdr:{"NT2":8,"Talen":10,"Diploma Secundair":4},wens:{"NT2":"meer","Talen":"minder","Diploma Secundair":"oke"},nieuw:[],min:20,max:24,niet:["za-vm","vr-av"],graag:["ma-av","di-av","do-av"],taak:["Trajectbegeleider"],richt:"behouden",online:"Oké",verlof:"",opm:"Geen zaterdaglessen meer.",combi:"Loondienst als vertaler, vrijdagavond en zaterdagvoormiddag",ideaal:"NT2 richtgraad 2 en 3"},
+ {n:"Peeters Lien",stand:"Lier",noemer:20,ok:true,opdr:{"Diploma Secundair":10},wens:{"Diploma Secundair":"meer"},nieuw:["Techniek"],min:10,max:16,niet:["ma-vm","ma-nm"],graag:["wo-av"],taak:[],richt:"uitbreiden",online:"Héél graag",verlof:"",opm:"",ideaal:"AAV, Basis elektriciteit"},
+ {n:"Janssens Marc",stand:"Mechelen",noemer:20,ok:true,opdr:{"Techniek":16},wens:{"Techniek":"oke"},nieuw:[],min:16,max:16,niet:["ma-vm","di-vm","wo-vm"],graag:["ma-av","di-av"],taak:["Opleidingscoördinator"],richt:"behouden",online:"Liever niet",verlof:"Loopbaanonderbreking 1/5 vanaf februari",opm:"Lasatelier Mechelen heeft nieuwe afzuiging nodig.",combi:"Zelfstandige, weekdagen overdag",ideaal:"Constructielassen"},
+ {n:"Claes Pieter",stand:"Lier",noemer:24,ok:true,opdr:{"Talen":12},wens:{"Talen":"meer"},nieuw:["NT2"],min:12,max:20,niet:["za-vm"],graag:["di-av","do-av"],taak:["Technisch-pedagogische begeleiding (TB)"],richt:"uitbreiden",online:"Héél graag",verlof:"Tijdskrediet 1/5 vanaf februari",opm:"Graag een vaste vrije maandag.",combi:"Zelfstandige vertaler, maandag overdag",ideaal:"Engels B2, NT2 richtgraad 3"},
+ {n:"Ferreira Ana",stand:"Mechelen",noemer:24,ok:true,opdr:{"NT2":14},wens:{"NT2":"minder"},nieuw:[],min:8,max:12,niet:["ma-av","di-av","wo-av","do-av"],graag:["ma-vm","di-vm"],taak:[],richt:"verminderen",online:"Héél graag",verlof:"Ouderschapsverlof 1/2, sept–dec",opm:"Enkel overdag door gezinssituatie.",ideaal:"School en ouders"},
+ {n:"De Smet Tom",stand:"Halle",noemer:20,ok:true,opdr:{"ICT":20},wens:{"ICT":"oke"},nieuw:["Diploma Secundair"],min:20,max:20,niet:[],graag:["ma-vm","di-vm","wo-vm"],taak:["Werken in een ander ondersteunend team"],richt:"behouden",online:"Oké",verlof:"",opm:"Interesse in module AI in administratieve beroepen.",ideaal:"Office, AI in administratie"},
  {n:"Hermans Nora",stand:"Mechelen",noemer:20,ok:false,opdr:{"Zorg & Welzijn":6},wens:{},nieuw:[],niet:[],graag:[],taak:[]},
  {n:"El Amrani Youssef",stand:"Halle",noemer:24,ok:false,opdr:{"NT2":6,"Talen":4},wens:{},nieuw:[],niet:[],graag:[],taak:[]}];
+P.forEach(p=>{if(p.min!=null){p.min=Math.round(p.min/p.noemer*100);p.max=Math.round(p.max/p.noemer*100)}});
 const CLS=["NT2","Talen","Diploma Secundair","Techniek","ICT","Zorg & Welzijn"];
-$("#oCluster").innerHTML=`<option value="">Alle clusters</option>`+CLS.map(c=>`<option ${c==="NT2"?"selected":""}>${c}</option>`).join("");
+$("#oCluster").innerHTML=CLS.map(c=>`<option value="${esc(c)}" ${c==="NT2"?"selected":""}>Adjunct ${esc(c)}</option>`).join("")+`<option value="">Directie (alle clusters)</option>`;
 $("#oMoment").innerHTML=`<option value="">Maakt niet uit</option>`+DAGEN.flatMap(d=>DEEL.filter(([k])=>!NA.has(d+"-"+k)).map(([k,l])=>`<option value="${d}-${k}">${d} ${l}</option>`)).join("");
 let selP=0;
 const WL={meer:["up","▲ meer"],minder:["down","▼ minder"],oke:["eq","= behouden"],niet:["down","✕ stoppen"]};
@@ -467,20 +511,21 @@ function filt(){
     if(q&&!(p.n+" "+(p.opm||"")+" "+(p.ideaal||"")).toLowerCase().includes(q))return false;
     return true});
 }
-const tot=p=>Object.values(p.opdr).reduce((a,b)=>a+b,0);
+const tot=p=>pctOf(Object.entries(p.opdr));
+const fullView=p=>{const c=$("#oCluster").value;return !c||p.opdr[c]!=null};
 function renderOv(){
   const c=$("#oCluster").value,list=filt();
   const scope=P.filter(p=>!c||p.opdr[c]!=null);
   $("#oStats").innerHTML=`<span><b>${scope.filter(p=>p.ok).length}/${scope.length}</b> ingediend${c?" in "+esc(c):""}</span><span><b>${c?P.filter(p=>p.nieuw.includes(c)).length:P.filter(p=>p.nieuw.length).length}</b> uit andere cluster wil${c?" hier":""} instappen</span><span><b>${list.length}</b> getoond</span>`;
-  $("#ovTbl").innerHTML=`<tr><th>Collega</th><th>Standplaats</th><th>Huidige opdracht</th><th>Wens per cluster</th><th>Min – max</th><th>Niet op</th><th>Andere taken</th><th>Status</th></tr>`+(list.length?list.map(([p,i])=>`<tr class="row ${i===selP?"sel":""}" tabindex="0" data-i="${i}">
+  $("#ovTbl").innerHTML=`<tr><th>Leerkracht</th><th>Standplaats</th><th>Huidige opdracht</th><th>Wens per cluster</th><th>Min – max</th><th>Niet op</th><th>Andere taken</th><th>Status</th></tr>`+(list.length?list.map(([p,i])=>`<tr class="row ${i===selP?"sel":""}" tabindex="0" data-i="${i}">
    <td><b>${esc(p.n)}</b>${c&&p.nieuw.includes(c)?`<div class="signal">uit andere cluster</div>`:""}</td>
    <td>${esc(p.stand)}</td>
-   <td>${Object.entries(p.opdr).map(([k,v])=>`<span class="tag">${dot(k)}${esc(k)} ${v}</span>`).join("")}<div class="hint">${tot(p)}/${p.noemer}</div></td>
+   <td>${Object.entries(p.opdr).map(([k,v])=>`<span class="tag">${dot(k)}${esc(k)}</span>`).join("")}</td>
    <td>${p.ok?Object.entries(p.wens).map(([k,v])=>`<span class="arrow ${WL[v][0]}">${esc(k)} ${WL[v][1]}</span>`).join("")+p.nieuw.map(k=>`<span class="arrow new">+ ${esc(k)}</span>`).join(""):"–"}</td>
-   <td style="font-variant-numeric:tabular-nums;white-space:nowrap">${p.ok?`${p.min} – ${p.max}`:"–"}</td>
+   <td style="font-variant-numeric:tabular-nums;white-space:nowrap">${p.ok?`${p.min} – ${p.max}%`:"–"}</td>
    <td>${p.ok?(p.niet.length?p.niet.map(x=>x.replace("-"," ")).join(", "):"geen"):"–"}</td>
    <td>${p.taak.map(esc).join(", ")||"–"}</td>
-   <td><span class="pill ${p.ok?"st-ok":"st-no"}">${p.ok?"ingediend":"nog niet"}</span></td></tr>`).join(""):`<tr><td colspan="8" style="padding:24px;text-align:center;color:var(--fg-soft)">Geen collega's voor deze filters.</td></tr>`);
+   <td><span class="pill ${p.ok?"st-ok":"st-no"}">${p.ok?"ingediend":"nog niet"}</span></td></tr>`).join(""):`<tr><td colspan="8" style="padding:24px;text-align:center;color:var(--fg-soft)">Geen leerkrachten voor deze filters.</td></tr>`);
   $$("#ovTbl tr.row").forEach(r=>{r.onclick=()=>{selP=+r.dataset.i;renderOv()};r.onkeydown=e=>{if(e.key==="Enter"){selP=+r.dataset.i;renderOv()}}});
   renderDetail();
 }
@@ -489,37 +534,44 @@ function renderDetail(){
   if(!p.ok){$("#ovDetail").innerHTML=`<h3>${esc(p.n)}</h3><p>Nog niet ingediend. Herinneringen gaan automatisch uit op 15 en 25 maart.</p>`;return}
   const all=[...new Set([...Object.keys(p.opdr),...p.nieuw])];
   const wish=k=>{const now=p.opdr[k]||0,w=p.wens[k];return w==="meer"?now+4:w==="minder"?Math.max(now-4,0):w==="niet"?0:p.nieuw.includes(k)?4:now};
-  const mx=Math.max(p.noemer,...all.map(wish));
-  $("#ovDetail").innerHTML=`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(p.n)}</h3><span class="hint">standplaats ${esc(p.stand)} · wil opdracht ${esc(p.richt)} · ${p.min}–${p.max}/${p.noemer}</span></div>
+  const F=fullView(p);
+  $("#ovDetail").innerHTML=`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(p.n)}</h3><span class="hint">standplaats ${esc(p.stand)} · wil opdracht ${esc(p.richt)} · min–max ${p.min}–${p.max}%</span><button class="small noprint" id="detPrint" type="button" style="margin-left:auto">Desiderata afdrukken</button></div>
+   ${F?"":`<p class="limited">Deze leerkracht wil instappen in jouw cluster. Je ziet het deel dat je nodig hebt om te plannen. Verlof, details over een andere opdracht en de toelichting ziet enkel de adjunct van een cluster waar deze leerkracht nu lesgeeft.</p>`}
    <div class="two">
-    <div class="cmpbars"><div class="hint">Grijs = huidige lestijden · groen = richting van de wens (indicatief, ±4)</div>
-     ${all.map(k=>`<div class="r"><span>${dot(k)} ${esc(k)}</span><div class="bars"><i class="now" style="width:${(p.opdr[k]||0)/mx*100}%"></i><i class="wish" style="width:${wish(k)/mx*100}%"></i></div><span>${p.opdr[k]||0}/${p.noemer} ${p.wens[k]?`<span class="arrow ${WL[p.wens[k]][0]}">${WL[p.wens[k]][1]}</span>`:`<span class="arrow new">nieuw</span>`}</span></div>`).join("")}
+    <div class="cmpbars"><div class="hint">Wens per cluster</div>
+     ${all.map(k=>`<div class="r"><span>${dot(k)} ${esc(k)}</span><span>${p.wens[k]?`<span class="arrow ${WL[p.wens[k]][0]}">${WL[p.wens[k]][1]}</span>`:`<span class="arrow new">nieuw</span>`}</span></div>`).join("")}
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
      <div class="scroll"><table class="mini"><tr><th></th>${DAGEN.map(d=>`<th>${d}</th>`).join("")}</tr>${DEEL.map(([k,l])=>`<tr><th>${l}</th>${DAGEN.map(d=>{const id=d+"-"+k;return NA.has(id)?`<td style="opacity:.3">–</td>`:p.niet.includes(id)?`<td class="x">✕</td>`:p.graag.includes(id)?`<td class="g">✓</td>`:`<td></td>`}).join("")}</tr>`).join("")}</table></div>
-     <dl class="kv"><dt>Ideale modules</dt><dd>${esc(p.ideaal)||"–"}</dd><dt>Online</dt><dd>${esc(p.online)}</dd><dt>Verlofstelsel</dt><dd>${esc(p.verlof)||"–"}</dd><dt>Andere taken</dt><dd>${p.taak.map(esc).join(", ")||"–"}</dd><dt>Toelichting</dt><dd>${esc(p.opm)||"–"}</dd></dl>
+     <dl class="kv"><dt>Ideale modules</dt><dd>${esc(p.ideaal)||"–"}</dd><dt>Andere opdracht</dt><dd>${F?esc(p.combi)||"Nee":p.combi?"Ja":"Nee"}</dd><dt>Online</dt><dd>${esc(p.online)}</dd>${F?`<dt>Verlofstelsel</dt><dd>${esc(p.verlof)||"–"}</dd>`:""}<dt>Andere taken</dt><dd>${p.taak.map(esc).join(", ")||"–"}</dd>${F?`<dt>Toelichting</dt><dd>${esc(p.opm)||"–"}</dd>`:""}</dl>
     </div>
    </div>`;
 }
-["#oCluster","#oWens","#oMoment"].forEach(s=>$(s).addEventListener("change",renderOv));$("#oQ").addEventListener("input",renderOv);
+["#oCluster","#oWens","#oMoment"].forEach(s=>$(s).addEventListener("change",renderOv));
+function doPrint(detail){document.body.classList.toggle("print-detail",!!detail);
+  const box=$("#addBox"),was=box&&box.open;if(box)box.open=true;
+  try{window.print()}catch(e){toast("Afdrukken lukt hier niet. Open de GitHub-pagina.")}
+  setTimeout(()=>{if(box)box.open=was;document.body.classList.remove("print-detail")},500)}
+$("#pagePrint").onclick=()=>doPrint(false);
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="detPrint")doPrint(true)});$("#oQ").addEventListener("input",renderOv);
 
 // ---------- 4. spec ----------
 const SPEC=[
  ["Naam, e-mail","Automatisch","Crescendo-account"],
  ["Standplaats","Automatisch","Personeelsdatabank"],
- ["Huidige opdracht per opleiding (lestijden, noemer)","Automatisch","Personeelsdatabank / onboarding (opleidingen en modules)"],
- ["Beschikbaarheid","Raster 6 dagen × VM/NM/AV (za alleen VM)","Per blok: graag · kan · niet"],
- ["Reden 'niet'","Tekst","Waarschuwing bij meer dan 3 blokken 'niet'"],
- ["Online lesgeven","Keuze","Graag · kan · liever niet"],
- ["Voorkeur uurrooster","Keuze","Geen voorkeur · geen 8 lesuren op één dag · 2 halve voorbereidingsdagen · zo weinig mogelijk dagen"],
- ["Campussen en lesplaatsen","Schaal per campus","Heel graag · oké · liever niet"],
+ ["Huidige opdracht per opleiding (lestijden, noemer van die opleiding)","Automatisch","Personeelsdatabank / onboarding (opleidingen en modules)"],
+ ["Beschikbaarheid","Raster 6 dagen × VM/NM/AV (za alleen VM)","Per blok: héél graag · oké · liever niet"],
+ ["Andere opdracht","Ja/nee + tekst","Waar en wanneer"],
+ ["Online lesgeven","Keuze","Héél graag · oké · liever niet"],
+ ["Voorkeur uurrooster","Keuze","Geen voorkeur · geen 2 lesblokken achter elkaar · geen lesblok 's avonds gevolgd door een lesblok 's morgens · zo weinig mogelijk dagen"],
+ ["Campussen en lesplaatsen","Schaal per campus","Héél graag · oké · liever niet; 9 campussen"],
  ["Richting opdracht","Keuze","Uitbreiden · behouden · verminderen"],
- ["Minimum, maximum","Getal","In lestijden van het eigen ambt"],
+ ["Minimum, maximum","Getal","In % van een voltijdse opdracht (elke opleiding heeft een eigen noemer)"],
  ["Verlofstelsel","Tekst","Stelsel, periode, uren"],
  ["Huidige opleidingen","Schaal per opleiding","Meer · behouden · minder · stoppen"],
- ["Andere opleidingen","Herhalend: opleiding + schaal","Heel graag · kan (diploma) · liever niet; zelfde lijst als onboarding"],
+ ["Andere opleidingen","Meerkeuze per cluster + schaal","Héél graag · kan (diploma) · liever niet; meerdere tegelijk aanvinken; zelfde lijst als onboarding"],
  ["Ideale modules","Tekst",""],
- ["Andere opdrachten","Schaal per taak","Opleidingscoördinator · trajectbegeleider · zorgcoach · TB · ander ondersteunend team"],
+ ["Andere opdrachten","Schaal per taak","Opleidingscoördinator · trajectbegeleider · zorgcoach · TB · ander ondersteunend team · andere (vrij veld)"],
  ["Clusterspecifieke vragen","Voorwaardelijk blok","Enkel zichtbaar als de collega een opdracht heeft in die cluster"],
  ["Toelichting","Tekst",""],
  ["Schooljaar, status, ingediend op","Automatisch","Status: nog niet · ingediend"]];
