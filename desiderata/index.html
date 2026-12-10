@@ -70,7 +70,7 @@ table.simple td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-ali
 .callout{border-left:4px solid var(--rood);background:var(--surface);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
 
 /* vergelijking */
-table.cmp{border-collapse:collapse;width:100%;min-width:860px;font-size:.88rem;background:var(--surface)}
+table.cmp{border-collapse:collapse;width:100%;min-width:1000px;font-size:.88rem;background:var(--surface)}
 table.cmp th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-soft);padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;background:var(--surface-2);vertical-align:bottom}
 table.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 table.cmp td.y{color:var(--fg)} table.cmp td.n{color:var(--fg-soft)}
@@ -213,7 +213,7 @@ table.ov tr.sel td{background:var(--info-bg)}
   <div class="intro">
     <span class="who">Basis voor de keuzes in het formulier</span>
     <h2>Van 7 formulieren naar 1</h2>
-    <p>Drie van de zeven bestaande formulieren naast elkaar (ICT, Diploma Secundair, Techniek), aangevuld met wat de directie op 29 oktober afsprak. De laatste kolom toont wat het uniforme formulier doet. De andere vier formulieren kunnen nog aangevuld worden.</p>
+    <p>Vier van de zeven bestaande formulieren naast elkaar (ICT, Diploma Secundair, Techniek, Zachte sector), aangevuld met wat de directie op 29 oktober afsprak. De laatste kolom toont wat het uniforme formulier doet. De andere drie formulieren kunnen nog aangevuld worden.</p>
   </div>
   <div class="scroll" style="border:1px solid var(--line);border-radius:var(--r)"><table class="cmp" id="cmpTbl"></table></div>
   <div class="two" style="margin-top:20px">
@@ -221,7 +221,7 @@ table.ov tr.sel td{background:var(--info-bg)}
       <h3>Wat we overnemen</h3>
       <ul class="hex">
         <li><b>Rooster dag × voormiddag/namiddag/avond</b> (ICT, Techniek). Eén raster met drie standen: héél graag, oké, liever niet.</li>
-        <li><b>Schaal heel graag / oké / liever niet</b> (Diploma Secundair, Techniek). Overal dezelfde schaal: voor campussen, opleidingen en andere opdrachten.</li>
+        <li><b>Schaal heel graag / oké / liever niet</b> (Diploma Secundair, Techniek, Zachte sector). Overal dezelfde schaal: voor campussen, opleidingen en andere opdrachten.</li>
         <li><b>Minimum en maximum</b> (ICT, Diploma Secundair). In % van een voltijdse opdracht, omdat elke opleiding haar eigen noemer heeft.</li>
         <li><b>Andere opdracht</b> (Diploma Secundair vroeg naar de reden bij "niet"). Nu een gerichte vraag: combineer je met een andere opdracht, en wanneer?</li>
         <li><b>Coördinatie en andere taken</b> (Diploma Secundair). Uitgebreid naar alle clusters.</li>
@@ -273,7 +273,7 @@ table.ov tr.sel td{background:var(--info-bg)}
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">2</span>Campussen en lesplaatsen</legend>
+        <legend><span class="n">2</span>Campussen</legend>
         <table class="rate" id="campRate"></table>
       </fieldset>
 
@@ -404,7 +404,7 @@ table.ov tr.sel td{background:var(--info-bg)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
-const CCOL={"NT2":"#ed6c71","Talen":"#e2d193","Diploma Secundair":"#40acb6","Techniek":"#5e91a5","ICT":"#85cee4","Zorg & Welzijn":"#c8b7cd","Administratie":"#bb9682"};
+const CCOL={"NT2":"#ed6c71","Talen":"#e2d193","Diploma Secundair":"#40acb6","Techniek":"#5e91a5","ICT":"#85cee4","Zorg & Welzijn":"#c8b7cd","Administratie":"#bb9682","Mode":"#b3cdc5","Koken":"#abb47c"};
 const dot=c=>`<span class="dot" style="background:${CCOL[c]||"#999"}"></span>`;
 const DAGEN=["ma","di","wo","do","vr","za"],DEEL=[["vm","VM"],["nm","NM"],["av","AV"]];
 const NA=new Set(["za-nm","za-av"]);
@@ -416,7 +416,9 @@ const OPL={
  "Diploma Secundair":["AAV","ASO","TaalXL","Studiebegeleiding","Administratief medewerker onthaal","Boekhoudkundig assistent","Winkelverkoper"],
  "Techniek":["Basis elektriciteit","Elektrotechnisch installateur","Constructielassen","Fietshersteller","Interieurbouwer","Meubelmaker"],
  "ICT":["Computervaardigheden","Office","Webdesign","Netwerkbeheer"],
- "Zorg & Welzijn":["Zorgkundige","Kinderbegeleider","EHBO"]};
+ "Zorg & Welzijn":["Zorgkundige","Kinderbegeleider","EHBO","Voetverzorger","Nagelstylist"],
+ "Koken":["Koken"],
+ "Mode":["Breien (en haken)","Marokijnbewerker","REA dameskleding","REA kinder- en tienerkleding","REA herenkleding","Retouches"]};
 const OPL2CL={};Object.entries(OPL).forEach(([c,l])=>l.forEach(o=>OPL2CL[o]=c));
 const TAKEN=["Opleidingscoördinator","Trajectbegeleider","Zorgcoach","Technisch-pedagogische begeleiding (TB)","Werken in een ander ondersteunend team"];
 const SCALE=[["graag","Héél graag"],["oke","Oké"],["niet","Liever niet"]];
@@ -440,7 +442,8 @@ const CMP=[
  ["Voorkeur uurrooster","–","Bij ≥ 10/20","–","Vanaf halftijdse opdracht",0],
  ["Clusterspecifiek","–","Verlengde module, geletterdheid","–","Apart blok, enkel voor die cluster",0],
  ["Opmerking / suggestie","Gevraagd","Gevraagd","Gevraagd","Gevraagd",0]];
-$("#cmpTbl").innerHTML=`<tr><th>Thema</th><th>ICT</th><th>Diploma Secundair</th><th>Techniek</th><th>Uniform formulier</th></tr>`+CMP.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${[1,2,3].map(i=>`<td class="${r[i]==="–"?"n":"y"}"><span class="mk ${r[i]==="–"?"n":"y"}">${r[i]==="–"?"–":"✓"}</span>${r[i]==="–"?"":esc(r[i])}</td>`).join("")}<td class="dec">${r[5]?`<span class="lbl-dir">afgesproken op directiedag</span>`:""}${esc(r[4])}</td></tr>`).join("");
+const ZS={"Officiële standplaats":"Gevraagd","Voorkeur campus / lesplaats":"Heel graag / oké voor mij / liever niet","Momenten waarop je niet kan":"Open vraag (verplicht)","Momenten waarop je graag wil":"Per dag: VM, NM, AV of een combinatie","Reden waarom niet":"In dezelfde open vraag (opleiding, andere beroepsactiviteit)","Verlofstelsel":"Gevraagd","Opleidingen / cursussen":"Schaal per opleiding","Opleidingen liever niet meer":"Via schaal","Ideale modules":"Open vraag: welke modules","Andere cluster":"Mode, Koken en Zorg in één lijst"};
+$("#cmpTbl").innerHTML=`<tr><th>Thema</th><th>ICT</th><th>Diploma Secundair</th><th>Techniek</th><th>Zachte sector</th><th>Uniform formulier</th></tr>`+CMP.map(r=>{const v=[r[1],r[2],r[3],ZS[r[0]]||"–"];return`<tr><td><b>${esc(r[0])}</b></td>${v.map(x=>`<td class="${x==="–"?"n":"y"}"><span class="mk ${x==="–"?"n":"y"}">${x==="–"?"–":"✓"}</span>${x==="–"?"":esc(x)}</td>`).join("")}<td class="dec">${r[5]?`<span class="lbl-dir">afgesproken op directiedag</span>`:""}${esc(r[4])}</td></tr>`}).join("");
 
 // ---------- 2. formulier ----------
 // noemer per opleiding (omzendbrief VWO/2010/01): voorbeeldwaarden per cluster
@@ -492,7 +495,7 @@ const P=[
  {n:"Hermans Nora",stand:"Mechelen",noemer:20,ok:false,opdr:{"Zorg & Welzijn":6},wens:{},nieuw:[],niet:[],graag:[],taak:[]},
  {n:"El Amrani Youssef",stand:"Halle",noemer:24,ok:false,opdr:{"NT2":6,"Talen":4},wens:{},nieuw:[],niet:[],graag:[],taak:[]}];
 P.forEach(p=>{if(p.min!=null){p.min=Math.round(p.min/p.noemer*100);p.max=Math.round(p.max/p.noemer*100)}});
-const CLS=["NT2","Talen","Diploma Secundair","Techniek","ICT","Zorg & Welzijn"];
+const CLS=["NT2","Talen","Diploma Secundair","Techniek","ICT","Zorg & Welzijn","Mode","Koken"];
 $("#oCluster").innerHTML=CLS.map(c=>`<option value="${esc(c)}" ${c==="NT2"?"selected":""}>Adjunct ${esc(c)}</option>`).join("")+`<option value="">Directie (alle clusters)</option>`;
 $("#oMoment").innerHTML=`<option value="">Maakt niet uit</option>`+DAGEN.flatMap(d=>DEEL.filter(([k])=>!NA.has(d+"-"+k)).map(([k,l])=>`<option value="${d}-${k}">${d} ${l}</option>`)).join("");
 let selP=0;
@@ -564,7 +567,7 @@ const SPEC=[
  ["Andere opdracht","Ja/nee + tekst","Waar en wanneer"],
  ["Online lesgeven","Keuze","Héél graag · oké · liever niet"],
  ["Voorkeur uurrooster","Keuze","Geen voorkeur · geen 2 lesblokken achter elkaar · geen lesblok 's avonds gevolgd door een lesblok 's morgens · zo weinig mogelijk dagen"],
- ["Campussen en lesplaatsen","Schaal per campus","Héél graag · oké · liever niet; 9 campussen"],
+ ["Campussen","Schaal per campus","Héél graag · oké · liever niet; 9 campussen"],
  ["Richting opdracht","Keuze","Uitbreiden · behouden · verminderen"],
  ["Minimum, maximum","Getal","In % van een voltijdse opdracht (elke opleiding heeft een eigen noemer)"],
  ["Verlofstelsel","Tekst","Stelsel, periode, uren"],
