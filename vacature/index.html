@@ -1,0 +1,450 @@
+<meta charset="utf-8">
+<title>Vacature opmaken Crescendo CVO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: intranet-app met tabbalk; per scherm één werkvlak, hexagon als merkteken en bullet. */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --surface-2:#eef0ed; --line:#dfe3df;
+  --fg:#1b1f1e; --fg-soft:#5b6362; --title:#4d5554;
+  --accent:#4d5554; --accent-fg:#ffffff;
+  --hex:#ced7d2; --roze:#dacfd3; --paars:#c8c6c7;
+  --rood:#b91818;
+  --ok:#2f7a4f; --ok-bg:#dff0e5; --warn:#8a5a00; --warn-bg:#fbefd1; --info:#245d86; --info-bg:#dcebf6; --neutral-bg:#ebedeb; --bad:#9b2c2c; --bad-bg:#f6dddd;
+  --font:'Calibri','Segoe UI','Open Sans',system-ui,sans-serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171a19; --surface:#202423; --surface-2:#2a2f2d; --line:#363c3a;
+  --fg:#eceeed; --fg-soft:#a8b0ae; --title:#d7dcda; --accent:#ced7d2; --accent-fg:#171a19;
+  --hex:#55635c; --roze:#5a4a50; --paars:#4c464a; --rood:#ff8a80;
+  --ok:#8fd6a8; --ok-bg:#1f3a2a; --warn:#f2c86b; --warn-bg:#3d3017; --info:#9ccbef; --info-bg:#1c3446; --neutral-bg:#2e3331; --bad:#f2a3a3; --bad-bg:#432222;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171a19; --surface:#202423; --surface-2:#2a2f2d; --line:#363c3a;
+  --fg:#eceeed; --fg-soft:#a8b0ae; --title:#d7dcda; --accent:#ced7d2; --accent-fg:#171a19;
+  --hex:#55635c; --roze:#5a4a50; --paars:#4c464a; --rood:#ff8a80;
+  --ok:#8fd6a8; --ok-bg:#1f3a2a; --warn:#f2c86b; --warn-bg:#3d3017; --info:#9ccbef; --info-bg:#1c3446; --neutral-bg:#2e3331; --bad:#f2a3a3; --bad-bg:#432222;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--title);text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.brand{display:flex;align-items:center;gap:8px 12px;padding-block:12px 4px;flex-wrap:wrap}
+.brand svg{width:30px;height:34px;flex:none}
+.brand b{font-size:1.05rem;color:var(--title);letter-spacing:.02em}
+.brand span{color:var(--fg-soft);font-size:.85rem}
+.demo{margin-left:auto;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;background:var(--roze);color:var(--fg);padding:3px 9px;border-radius:999px;white-space:nowrap}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{padding:10px 14px;text-decoration:none;color:var(--fg-soft);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav.tabs a[aria-current="page"]{color:var(--title);border-color:var(--rood)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+main{padding-block:24px 64px}
+.intro{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;max-width:75ch}
+.intro p{color:var(--fg-soft)}
+.who{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--fg-soft);font-weight:700}
+
+/* knoppen & velden */
+button,.btn{font:inherit;cursor:pointer;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;font-weight:600}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.ghost{background:transparent}
+button.small{padding:4px 10px;font-size:.85rem}
+label{font-weight:600;font-size:.92rem}
+.hint{font-weight:400;color:var(--fg-soft);font-size:.82rem}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=search],input[type=number],select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+textarea{min-height:80px;resize:vertical}
+
+/* meldingen */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+table.simple{border-collapse:collapse;width:100%;font-size:.88rem}
+table.simple th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-soft);padding:6px 8px;border-bottom:1px solid var(--line)}
+table.simple td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.simple input{padding:4px 8px;font-size:.85rem}
+.flowsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.flowsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding-bottom:14px;position:relative}
+.flowsteps li::after{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:var(--line)}
+.flowsteps li:last-child::after{display:none}
+.flowsteps .hx{width:34px;height:38px;display:grid;place-items:center;background:var(--hex);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-weight:700;font-size:.85rem}
+.flowsteps b{display:block}
+.flowsteps span{color:var(--fg-soft);font-size:.88rem}
+
+.spec{display:flex;flex-direction:column;gap:22px}
+.spec .panel h3{display:flex;gap:8px;align-items:center}
+code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.callout{border-left:4px solid var(--rood);background:var(--surface);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:999px;z-index:30;font-weight:600;max-width:calc(100% - 32px)}
+.logo{background:#fff;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;flex:none}
+.logo img{height:38px;width:auto;display:block}
+.ptitle{display:flex;flex-direction:column;line-height:1.25}
+.ptitle b{color:var(--title);font-size:1rem}
+ul.hex{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+ul.hex li{padding-left:20px;position:relative}
+ul.hex li::before{content:"";position:absolute;left:0;top:.38em;width:11px;height:12px;background:var(--hex);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.full{grid-column:1/-1}
+.scroll{overflow-x:auto}
+.vgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.vin{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
+@media (max-width:900px){.vin{position:static;max-height:none}}
+.vinhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+fieldset.opdr{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--title)}
+.orow{border-bottom:1px dashed var(--line);padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.orh{display:flex;justify-content:space-between;align-items:center}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media (max-width:420px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+.vout{display:flex;flex-direction:column;gap:12px;min-width:0}
+.progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;position:sticky;top:96px;z-index:3}
+@media (max-width:900px){.progress{top:88px}}
+.progress .bar{flex:1 1 160px;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--ok);transition:width .2s}
+#fields{display:flex;flex-direction:column;gap:12px}
+.vf{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.vf.isdone{border-color:var(--ok);background:linear-gradient(0deg,var(--surface),var(--surface)) padding-box}
+.vf.isdone .fn{background:var(--ok-bg);color:var(--ok)}
+.fh{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.fn{width:28px;height:32px;display:grid;place-items:center;background:var(--hex);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-weight:700;font-size:.82rem;flex:none}
+.prev{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);font-size:.92rem;overflow-wrap:anywhere}
+.prev p{margin:0 0 8px}.prev ul{margin:0 0 8px;padding-left:20px}.prev p:last-child{margin-bottom:0}
+.ph{background:var(--warn-bg);color:var(--warn);border-radius:3px;padding:0 3px;font-weight:600}
+.miss{font-size:.78rem;background:var(--warn-bg);color:var(--warn);padding:2px 8px;border-radius:999px;font-weight:600;align-self:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem}
+.btn{display:inline-block;text-decoration:none;align-self:flex-start}
+.sugg-tag,.src-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.sugg-tag{background:var(--info-bg);color:var(--info)}
+.src-tag{background:var(--neutral-bg);color:var(--fg-soft)}
+.std p{max-width:80ch}
+.prev a{color:var(--info)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO4AAABICAIAAAB+yV6GAAAMU2lDQ1BJQ0MgUHJvZmlsZQAAeJyVVwdYU2cXPndkkhBmBGSEvQSRGUBGCCuA7C0qIQkQCCGGBBU3WlrBukUER0WrIBatVkCKC7VopShu6ygOVJRarMWt/E8IoLX/eP7zPLnfed7zfu93zrk3uTkAjB6+TCZBtQAKpAp5fFgQKzUtnUV6DAhgQAU3oPEFRTJObGwUAMDo+nd7cQUQ1XrRSaX1z/h/NW2hqEgAgMQCQJawSFAAgPwAgLcJZHIFAFEGAJazFDKVvw4A9OSpaekAxDqVn6P221R+lto/P8xJjOcCEO8DkGl8vjwHQHMAAFjFghwFAEMLAFykQrEUgBEIAP4FBYVCAMYiALArFuTIABgqfXbWJzo5f9PMGtPk83PGfHUtw0YOFhfJJPw5/2c7/rcVSJSjZ9gCAC1XHh6vqhkAuZ9fGKnyaQDIK2lWdAwA6ACguFg4zFf5zFxleJKaj9oJirjpAMAEQCcXSRJ4I3i8kB8cCQDGAGi2VBIdNcIpzRaHqjhaAGiVWMFLBAADALROVBSSMMI5Ji+MHz33SracyxnBH/Hlwzmo9D8o85M4an1MJ1fEG9HHnEtyE1MAgAqABReLk6MBQBMAiy7KT4gc4WSU5HKjRzlyZbyqFisATC6ShgWp9bHKbHlo/Ah/d0HRaO3YsVwxL3rEv6DITQxX9wq7L+AP528AgA2IpJykUR1RUWrUaC1CUXCIunacLJImJahx3ECmCIpX78UdZJLYET4eJJKEqXALADyxqDhhdG+xQp44cr/wMpkiNlGdJ16dx4+IVeeD74Mo4EIwsEAJLMiCQsgDcVd/cz+wRiKhwAc55IAInEaQ0R0pwxEp8CEBSuB3kIIIisb2BQ1HRVAMUnj/GarCxGOY+uoE2SMxlUo+PAA5FEAkSEAEymEl6VgGyXAf5CD+R0Z8YIEACkEChcPxf4+Poh8RDnAhagRRjp7IYowyiSHEYGI4MZRojxvh/rgvHoX744G4P+6Ks3Hv0To+8gkPCN2Eu4TLhB7C9RniUvlnWU6BHlCO9FUEWZ/2B7fBXXEPPAj3w/1VyjgTNwIn3B1n4xw8APfFPXBv4I7kreoK6zPtv1XwyR0a4VFcKChlHCWQYvf5Tk0HTY8xFVWvP+2POtessX5zxyKfn8/9pPtCKITIz5nYV9gBrAM7jp3B2rBmYGFHsRasEzus8seeuPvDT9zoafHD+eSD5B/PzMc7q+pkkUuDS5/LO3VMIZqtUH0ZuYWyOXJxTq6CxZHJJCIWTypwnsBydXH1BFC9f9Q/b8/jht8rCLPzI7bkNwC/o0NDQz9+xCKOAnzvBUA99BGzYwNoawCcPiRQyovVGK66EIAKDNADQzAFS7ADJ3AFT/CFQAiBCIiBREiD6SCAXCgAOcyCebAYyqACVsF6qIatsB3q4DvYD83QBsfhJzgL5+Ey3IAe6IUnMAAv4C2CICSEjugihogZYo04Iq4IG/FHQpAoJB5JQzKRHESKKJF5yBKkAlmDVCPbkHrke+QQchw5g3Qj15E7SB/yJ/IGxVAaqoeaoDboRJSNctBINBGdhuagM9ESdCm6Aq1Ca9E9aBN6HD2LXkZ70CfoIAaYBsbEzDEnjI1xsRgsHcvG5NgCrByrxGqxRqwV68AuYj1YP/YaJ+K6OAt3wn3xcDwJF+Az8QX4crwar8Ob8JP4RfwOPoB/INAJxgRHgg+BR0gl5BBmEcoIlYSdhIOEU4TLhF7CCyKRyCTaEr2I4cQ0Yh5xLnE5cTNxL/EYsZt4jzhIIpEMSY4kP1IMiU9SkMpIG0l7SEdJF0i9pFdkDbIZ2ZUcSk4nS8ml5ErybvIR8gXyQ/JbihbFmuJDiaEIKXMoKyk7KK2Uc5ReyluqNtWW6kdNpOZRF1OrqI3UU9Sb1OcaGhoWGt4acRpijUUaVRr7NE5r3NF4TdOhOdC4tAyakraCtot2jHad9pxOp9vQA+npdAV9Bb2efoJ+m/5KU1fTWZOnKdRcqFmj2aR5QfMpg8KwZnAY0xkljErGAcY5Rr8WRctGi6vF11qgVaN1SOuq1qC2rvYk7RjtAu3l2ru1z2g/0iHp2OiE6Ah1lups1zmhc08X07XU5eoKdJfo7tA9pdurR9Sz1ePp5elV6H2n16U3oK+j766frD9bv0b/sH4PE2PaMHlMCXMlcz/zCvPNOJNxnHGiccvGNY67MO6lwXiDQAORQbnBXoPLBm8MWYYhhvmGqw2bDW8Z4UYORnFGs4y2GJ0y6h+vN953vGB8+fj94381Ro0djOON5xpvN+40HjQxNQkzkZlsNDlh0m/KNA00zTNdZ3rEtM9M18zfTGy2zuyo2WOWPovDkrCqWCdZA+bG5uHmSvNt5l3mby1sLZIsSi32WtyypFqyLbMt11m2Ww5YmVlNsZpn1WD1qzXFmm2da73BusP6pY2tTYrNlzbNNo9sDWx5tiW2DbY37eh2AXYz7WrtLtkT7dn2+fab7c87oA4eDrkONQ7nHFFHT0ex42bH7gmECd4TpBNqJ1x1ojlxnIqdGpzuODOdo5xLnZudn060mpg+cfXEjokfXDxcJC47XG5M0pkUMal0UuukP10dXAWuNa6X3OhuoW4L3Vrcnrk7uovct7hf89D1mOLxpUe7x3tPL0+5Z6Nnn5eVV6bXJq+rbD12LHs5+7Q3wTvIe6F3m/drH08fhc9+nz98nXzzfXf7PppsO1k0ecfke34Wfny/bX49/iz/TP9v/HsCzAP4AbUBdwMtA4WBOwMfcuw5eZw9nKdBLkHyoINBL7k+3PncY8FYcFhweXBXiE5IUkh1yO1Qi9Cc0IbQgTCPsLlhx8IJ4ZHhq8Ov8kx4Al49byDCK2J+xMlIWmRCZHXk3SiHKHlU6xR0SsSUtVNuRltHS6ObYyCGF7M25lasbezM2B/jiHGxcTVxD+Inxc+L70jQTZiRsDvhRWJQ4srEG0l2Scqk9mRGckZyffLLlOCUNSk9qRNT56eeTTNKE6e1pJPSk9N3pg9ODZm6fmpvhkdGWcaVabbTZk87M91oumT64RmMGfwZBzIJmSmZuzPf8WP4tfzBLF7WpqwBAVewQfBEGChcJ+wT+YnWiB5m+2WvyX6U45ezNqcvNyC3MrdfzBVXi5/lhedtzXuZH5O/K39IkiLZW0AuyCw4JNWR5ktPFpoWzi7sljnKymQ9M31mrp85II+U7yxCiqYVtSj0FDJFp9JO+YXyTrF/cU3xq1nJsw7M1p4tnd05x2HOsjkPS0JLvp2LzxXMbZ9nPm/xvDvzOfO3LUAWZC1oX2i5cOnC3kVhi+oWUxfnL/6l1KV0TelfS1KWtC41Wbpo6b0vwr5oKNMsk5dd/dL3y61f4V+Jv+pa5rZs47IP5cLynytcKior3i0XLP/560lfV309tCJ7RddKz5VbVhFXSVddWR2wum6N9pqSNffWTlnbtI61rnzdX+tnrD9T6V65dQN1g3JDT1VUVctGq42rNr6rzq2+XBNUs3eT8aZlm15uFm6+sCVwS+NWk60VW998I/7m2rawbU21NrWV24nbi7c/2JG8o+Nb9rf1O412Vux8v0u6q6cuvu5kvVd9/W7j3Ssb0AZlQ9+ejD3nvwv+rqXRqXHbXubein2wT7nv8feZ31/ZH7m//QD7QOMP1j9sOqh7sLwJaZrTNNCc29zTktbSfSjiUHurb+vBH51/3NVm3lZzWP/wyiPUI0uPDB0tOTp4THas/3jO8XvtM9pvnEg9celk3MmuU5GnTv8U+tOJDk7H0dN+p9vO+Jw59DP75+aznmebOj06D/7i8cvBLs+upnNe51rOe59v7Z7cfeRCwIXjF4Mv/nSJd+ns5ejL3VeSrly7mnG155rw2qPrkuvPfi3+9e2NRTcJN8tvad2qvG18u/Y3+9/29nj2HL4TfKfzbsLdG/cE957cL7r/rnfpA/qDyodmD+sfuT5q6wvtO/946uPeJ7Inb/vLftf+fdNTu6c//BH4R+dA6kDvM/mzoT+XPzd8vusv97/aB2MHb78oePH2Zfkrw1d1r9mvO96kvHn4dtY70ruq9/bvWz9Efrg5VDA0JOPL+cN/BTBQjTbZAH/uAqCnAeieB6BOVc+Hw4aoZ9phD/6Tr54hh80ToFEPIK4fgHsVYN8OAJtsAEYGQCwdINEbUDe3sc/oLDc8d6qMqAXwTfj7rIKsfzfzqWfST/L+fAWVqjt8vv4LflOC+yfcpu8AACbsSURBVHja7X15eFzVlee7b6/3al9UpaW0S9ZqWbaFN7BZnIANJiuQ4CwkaRo6M4ShJ8s33T0Zvq+h0wn50pBAgE5nQqeBwSTujiFgMNhgS5Zs4022LFmLZS2lKtW+v3r7nT+eVSlJJansQDrp1O/TP6p6W9177rnn/M7yAIQQKaKIP32gxSEooijKRRRRFOUiivgvL8oQQlVVk6mUKIqyorz86qunz55VVbU4VUUsD/DH4PZJkgQAUBRlyuNxlpTQND06Nma1Wh12ezKZZBgGxzAMw4qzVcQfo1aGEEaiUUEQItFo//nzaY7Dcdxhs+lomiSIhrq6mZmZdCplMZspkjw3MCBKUnG2ivjP18qqqqoQ4hiW5rhAMFheWhqORoPBYEN9vY6mFx+sqCrHcSajUfsklU73nz+/ZePG4oQV8Z8jyul0WhBFq8UyGwgIglBRXp5IJERJcthsKJp/Q+B5fmRsrLW5ebFFwQsCRZIAgOK0FbEY+EdhOQSCQY7jqquqEqkURZIIgpiNRhRFMRS1mM0r2s0lDkdey9jr89EUVVZaWpy2Iv4Qoqyoqt/rN7KsoiilTqf2Ib3Iisi7BvyBgNViMRgMeQ9wOZ2iKBbnrIiP3O2DEE7PzHDpdG1tNc9lhs6cD80GREEo8PRYPO4PBEiSXOoARqczGY2BYLA4bUV8tFqZ5/lYLOaw2xVRwjBs3OMBKBqPxMw2i8VuRZdm0yRZTqfTepbtaG9f8S4TU1MAAIfdXpy8Ij4St09RFEVRCIIAAGTSnOfyhChIkiSRJIkAhCDI8ppKhmXynntxZARD0Yb6+sJjKEWauYiPxMAQRPHYBx9okQ4EQQCKQggAABiGKYqCQEQSxYnhsdnpmUyay108iqKkOa6hrq5AOUYQBACgqGowFCqGAIv4kEVZFEUEws7Vq1mWvXLROaINQhgMhVDsyr/hQMhzedI/45NEUfv23IULoiRdrYoFCOIPBjmOK85fER+agTEbCExPT69dsyZXHCVRujwyJosSgiAQQQAASO5dAIIgSKm7wmQ1i5JEU9S12TMoihY55iI+HK0sy7KOpheHMwAKskIGEERVlEwmk2PtIgABo4MXL5w5pwjStdkJGIZxHDcwOFg0M4r4fUXZNzt76fJlk9HIMMxicxYFv7syimGJZDKr/gEACAC8IGAoNjU+4Zv0pFOpa9gcWJZFUVQomOwromhgLEEhezwOu12n0+X5VlUvj1ziuUzu8SiKQqgiCEgkEizL4jiu3RpCiOG4yWouKXVhOHa1j6GoKla0NIq4Nq2c5rhEMlnpdueVY43BQObLFoqi4XBEUVVJkgRRxDAsV0mrihINhofPDSSiMUWWr2IhAjAzMzN26VJxIou4FlG+ND6+/LYuiGIgFhZkMassIYQms3Fqaoqi6ZKSkqUkc3p80nN5Kh6NFW4BV7rdRY65iKs2MERJwjFMkiRqadoBQugN+i8ODomi6DLbaYKEEAIAwpEIjmEmk0k7ZpnTcRwnaarUXU4zugIfLJVOUyRJEERxRotaeWXwgnDi5MlEMkktS59xmUwoEkZRFKowmIiIioQARFFVh91uMpmCoVAymVwhAqIoPJe5NDQSnPUrklLIs+E4fvzkyWIjhKJWRgrh3SCEvCAY9Hpk2RT7kYlLGZ6PhaOZNAcRSBGknqBFXrDb7doBXCajnwumICsl7NM0bXU6jGYjvpLGjcVier0ex/HipBa18nIZ9O91dxMEsbwcIwji9c9yPA8AQDEUQSBAgCiJoVTMZDZl/T89y4qiWAjngKKoKIp+j3didDyVSC6/6sxm8+T0tHw1XmMRf36izHE33XDDioclUqlQLAqucMkoggBB4NNpDkWxQCKizgkiiqIej6dwYwBCKAnixMilieFLkrBcvjLLMCdOnSpOatHAQPLWdMz4fFWVlSuqUEmWJ2emk+mUZu+mk6lYOCqIAkkQKIpBBDIkXWKyXsk3AoDjOIZhrta6RVHU7nLoTSZalz+XX4UQgXCpaqsikD/bfOVAKEQQRCHhh0gsmkynALiyNjKZTCaTYRidlnIBEMCJvC8WKrM4NEVL03Q8HjfOFaIiBZe7znp8dCRmspptDvviHGgUgPHJSZPRaLNakWvtZJBIJnmeN5lMLMPkGkIQQp7nlRyiECAIQRBaamvuFYR81S4oALmRUUmS4olEOp2mKMpkNNI0vdjoEiUpmUyKomg0GhmdbsEBqXQ6708gSZIkCO10RZYXXxlCmOa4LOcDIRREcR6jDwBFkks5HtqTi6JoNptpiipEcUiyHIlGMxxns9lYhsmekslkcIIgFt1IVVVeEHIvLkpSLBYTRdFqsSwOMC+nlbWyZxzDCjFqFVXtHxpAATobDGiMWzAcYnSMjqK4FMen07IkAwxFAYphaKW9VKPnQuEwTdHsEknMhaC2qYHSLZynSDQajkTqa2uvIQR4ur//yWeeicZi2hOuWb36u9/5Tpbjm/X7f/Dkk6PzIzIoAJ+/++67P/UpbdAhhG8eOPDcz3+++OKlTuc//+QnyFyK9v95/HEuk4EQavvUV3bv/tSdd+Yy8Ud6en783HOiJF15mPb27/z1X2c95nQ6/YX771/sG6Ao+tlPfOKLn/88hPClPXt+vW/fL559dkFJ5Wwg8ODDD+++++67PvUpzYD88bPP9h4/vsBae+CrX71p69YFa+CDU6cee+IJCKEWwd2yYcNf3X+/cYkaNg3Do6N///3vK4oCABBEccO6df/tL/9Sy6N88plnaIp68C/+YsEpY+Pjv3jxxW8+9JDFYlEhPNzT808/+YlOp0NRlOf5zRs3PvTAAwuq7PClzNOx8XGWYcrLypClczvDkYjDbpdk+fjZUzpah6JomdMFACIrSrnTBQAQJcliswC7FQAgSzLP85IgxIW0w2wFCHC5XLIkXTODBgAYvTBssVutJTYmhxKxWiwWs5nn+aWCkUvh/e7up59/fmNX1x07dhAEcfzkyYPvvffQt77193/3d1rRCoqiqqp2tLXtvO02bZgEQTh/4cLeffumPZ6Hv/51ck7oTUbj/ffdR8wv7mLmhr6nr+97P/xhR3v77bfd1tTYOO3xHHz//f3vvFNXW6vV0UAI33z77Zd/9asbtmy5bft2DMN6+vr6jh//hx/+8Jvf+IbVYtF+vyRJazs6dnz843D+sFTkzBrP83///e8/+jd/kyttKABSTl8RbS91l5d//q67tLuHwuH+8+effv75yampL3z+8ziGacr4N2+88cqvf71h/fqbtm4tdTrf7+7uPXHiB08++Z1HHslLCaiqeuDgwX9/7bW/+/a3mxobEQRJplIvv/rqP/7oR99+5BGDXr/1+ut/+NRTX9q9m5k/Wcc/+GBVQ4PRaFQU5fU33zx6/PiPvve9+ro6BEEyPP/0c8/95Lnn/ur++3OpMDyvuanIcpXbnZc/9gcCUzMzne3tkiynOc6mqiRJlrtc6UwGQqioyu9sVhXGk0njHEEGUKBjdAzLAACAnqpwuERBFAXx2MkP1nes4VIcz3Fa8j6KopoeWtEdxDA0HolyqTRjYEtKXST1O9EZGBxsb20tpDwWmcuO+vFzz22+7roHvvY1bVbqamrWdnR897HH3jxwYPfdd2d32xKHY/N112VP3HbDDRaLZd8bb1waH29etUr7UEfT161bl3ctcZnMO4cOuSsqvvXwwxaLBUEQm9Xa1tIy5fHUVldfOYbjXtm79+Zt2+7bvVuLZTbU1XWtXfvDH//4aF/frp07s1dzlZRsynkYJF9B5MWRkT179/7Fl7+8/JCaTaYbNm/O/rvj4x9/ac+eX/3mN2s7O1e3tmpDtP/AgY/ddNP9992nPVV1VVVHe/uTP/3pb/fv15bBAsz4fG+9++53HnmkrrZW+8Sg1+++554nnnrqzbffvuczn2ltaqJpeuDChevWr8+d2VNnz97zmc9gGBaNxfpOnPjKF7+oybE2tg987Ws/fvbZk6dP35jDRqCL5eO1N95AUTQrxxBCRVF6jx9/6913IYQ2q7W9uRnDMJZh6mtrSZLUDAcE5smQZxfZNFo5UzyRGJ+ZZg16q8PmrnQrKFJZV1Xf1tS8pq2+dZWjzEUzOkVRCmHWAACyJCUisfGhkUgglP2wo709w/OFq+TzFy7wPL/1+utztUtTY+PWLVuGhoej8fiSnigAmzdskCRpxust5EbJZDKeSKzr7NTkOBviycqx9jAQwuvWrcuNydfX1a1bs6a7t/eqtpqmxsZP3nHH+93dZ8+fv6oTdTR9x44dqqqenCOFfH5/MpXatWNH9qkAAKvb2upqat4+eDDvRTwzMzarNSvHGvQsu/PjH+/p65NkmaKo6zdtOt3fP88gGRlJc1xzYyOCIFMej16vr6yoyD3AaDC0NjcfPXZsOQNDEMVbt28PRyJaCmXvsWNmk2ldZ+fmDRuyg77YG9BRVDKVJ4ZHkaQKoSzLi0/J8Jkpr6eitKy9tVWWZUVVNZMUJwhap3O4Sq64WRk+GYunkylJlFAMVRVFkRUtQ2OBjlFV1TvlCQdCZdVunY4mSRLDsFQ6vcB1WwrhaBQA4FqUH/LfH3hgxXP9gQAKAFVYDQFNUSRJhiMRQRCWOiUQCrEsq5+/ZdMU9dCDDy5UDcjKtWpfuvfe02fP/sdrr9XX1BiWNWoXwOlw6Gg6Eo1mnRCLybTgmXEct1osJ0+fzj/LmYwpn2e/Yf36DXNq+JYbb/znX/wiHIlkPfV3Dx9ub2nRKIFQKMTodNSiOnyT0ZhIJJYU5cPdPS3NTSzD+Pz+0pKSkpKSW268scDpUVU1rycLVTg+OVlfU7P422gijqKou7Q8mUr5A4HG+voFxwAAdIxON5eJoSiKkOH5DC9JEgKhJIqZdEYUhGzVKoqikihOjFwymow2lwMniOHR0fqaGi3xA1kpnAkQhFi6dUEuP5C17yGEF0dG9u7bx7KsZgtmHzUSjdI5BQcEQehZFkVRo9G4Yf36//tv/6bT6dqam9taWkocjgWLTRJFHMMKiVzyPB+ORBZYFIsNm/vvu+/Jn/700JEjn7j99qvyRliWFURRm1xJknAcX6wXSJKUFSWvKKuquuIKdzocNEX5Zmc1UU6mUqdOn/6f3/hGli3BMGyx8OA4LivKkqJc4a6IRqJjI6NGoxGqUJKkAhN0SIJcynvDMay2qjo3qzPX2AhFI4qqVpaWF1LdhGEYo2cZ/RVLX1UURVFVVUEgIgpiPBpLxhKCwGMYlojFuXSa0umaGhoKVJZayRZagP4+ePjwyTNnckOhkiQ9/t3v5vYzCASD/+vRR3N/0aqGhge/9jWrxQIAuOO228rLyp546qnD3d16vZ4kSY0uaGlqytW1hfAvR48dO3fhQu4nn/3kJ3ft2LHgsI729hs2b/7lyy83NTSsyllyKwJDUZAzXwCAxdOkfbKUAKw4rQRB1FRVjY2PtzY3AwCGhodpms56HRpPkvemC+44T5TrqqsFQXC7K4aHhicnp0ZHx2RZpijSYrE4Shw6nQ4gAMVQHMcxFMsdaYIgc8tG5u+AEMcxVVFUFebNrI/EojiGl5Vc6TxEFVzqh2IYimEIQiAIQulog9mY1a+peDIRjaVT6elLE6WVFbKqXDPNvBg2q1VzgzKZTHdf36d37br3nnvw+Qy3zWb71sMP55Yt6nS6LIdAUdTGrq69L77IcdyFoaHuvr7BoaFv/+///bff/OamOUOuQKzv7Lzr058G82+dN93qzp07T50586NnnnnyH//xKoj8Qggm7ZBrrX7AMKyxvv7g4cO7du4EEJ4bGNiyaVOuOQ7zrRO4YogkFA4Hw+GOzo5IJBrw+yPhCIqi8Xg8FospsgJQVKejWb2epigAAEmSDMswDEPiOIZhKlwyyVhW1EQyYbNYF6saAEA4GsExDCrq5PR017p12O8Xq8Nx3GyzCIoUzaRqa6ozaW5gaPDmlSwlDMMgghTiaLa3tHz9/vuzZx0/efK2j32sxOGYv00RdTU1K7KBDMN0rVvXtW5dIpH4p6ef/ucXXljd3s4yDIaiKoSFJG2bTKaGOdd+ebiczr/8ylcee+KJ/3j99a3XX48U3KYnGwDSWkEslipZUTTeKW8RRiFD6na7o7FYLBYDAMx4vV/83OdyafK8N1UVZcEdF96+1OWqrKgAANhs1oaGhrbVbThOKIoKAMAJHMNQURSjkYh3xuvxzExOTo6OjJ0/P3Cu//zMzEw8FpdlGcOwxRYVQeBmk2kpK0KF6mwogOJ4U2Pj71na1NPb+86hQxzHsSxb6nJRJGmz27YVkECiBZASixJQPzh16qU9e+I5HoaaM6x37NiRTKWullVYDKPR2NjYmE6ng6EQgiAGg0EQhAUMjKqqPb29//rSSwv6KBSOdZ2du3bseH3//tnZWaSwLPBUOm3Q67VJYVk2lU4rysK022QqxTIMmc8WJQkib0gyHIns2btXmpPyEru91Ok8cvRoIBjECSK3OMNoNIqiuHg9ZDKZBe2M0cWxIqvFIoiiJEk4gZtMps61a8rKShfEBQEKUBRACCVJFHhekWWBF0OhyOTE5OCFoYtDwzMz3mQypSgqCgACNQ4YC0cjqVRqyWLBWY+syMlkssDsNgghl8nIsqwoyouvvnq4p0dRlM0bN26/6SaGYfQsS1PU8VOnFEUppMykrqYGQjh48WKuLpQk6aU9e2Z8PmIJD8xdXr5h/fqXXn218GpZCOFigVAUxefzYRimTU9rS0ssHp/xenPHPJ5I/PattxJLDGCB+PSdd5aVlv7sl79ccUy0wJ5GaWuflLlcXCYzMT09L3Do93u93raWlrw6yGq1+gOBBU0rIYRvvfPO2Ph4dlQxDFvX2fnWO++MjI25y8tzowE1VVXhcDg2nwxVVXXa46mfz/GhS0XyBgYHteFGUbS6prpjzWqL1ZrXe7tS+nFlaFAcJwBAMxwf8AfHL40PD49OTk4FAsFYLEYR5IzXJwqiqqooQBcoaQzFZvyzl6cm/f7A8rzsyNhYmuMyPH/y9OnZQADDsN133bXt+us1V1e7pizLFEVtWL+eLICUQBCkraVlw/r1b7799ntHjvCCoNXh/vyXv/T4fFu3bMkb9Nes3hs2b6Yp6l9eeGGBicllMmmOy/3TOigEQ6FHH3/8//3610PDw1rILRQO/+b114+fPLmus1NTSE6HY8uGDXv37evu7RUEAUI4NT29Z+/eGZ/v1ltuWdhub/5dOI6Tln5DgNlk+uSuXZFweLFyVSHkBYHneV4QQuHw4Z6el199tba6Ohu8KHW5Nqxf/8zzz3f39iZTKRXC8YmJl3/1q0gs9rnPfjZ/ZkF1tbu8/Nmf/zxLsyiKcurMmaPHjt396U8vcEzDkUjvsWONdXW5jofZZHJXVBw4dCh3PfT09U1OT3/s5ptXDlzrWbaxoSFXzmiabmioT6VSPq8vGAwRBL7AQsAxTJDEBTseimIIgsiykkqmU8kUhBBHcb/fj2EohADHMYqmGIbROOArzeBwDMz3DrXFMzI6mkqnW5qbMRzXsyyOYRRFbd2yJa+bfHliQlXVBcz8isTT//j613/5yis/e+GFdw4dIkgyGAyGwuGHHnxwXWfnMiRu86pVnR0dR3p7t99886qGhqzL8Q9PPAHmG3MOu/07jzzCMMyt27c/87OfvXPoUFlpKUkQsXh8cnp6+403fuGee8Dc3vile+/9lxde+Mnzz7954ABBEIFgMBaLPfTggzVVVbnXPHHq1PTMzIJ99ZZt227dvn2pX9rV2Xn9pk0HDh1aMMiXxse/+9hjWRPZ6/OtaW//8u7dWW/VaDB8+d57f/bCCz96+um6mhqapmf9fgjhA1/9auMSfdJ0NP2Fz33uN7/97WM/+EGl221g2RmfL5PJ3PeFLyww8U1G44b16yenp6tzQkWasvjcXXe98OKLj37ve06Hg6KoYCiUSCZ33323c34QYLkkz3MDA3m7z6dT6QsXBlVV+Z0AQSTOpRJLJGotcvLCRoMRx/CsmEKoIADR0YzJZGT1LE7g8Ui8q3MtTVHafDc3NRXuC2r5a1RhGVt535By+OjRQCCwuq1t7Zo1uSwEz/MDQ0NGg2HBzCVTqQ9On3aXl2vT4/P78xaBMzpddlXIsnx5aurUmTPhSKS2qmpDV5fFbF6cvxaNx98/fDgUiazt6Fjd1pa7wyiK0nfixOLpAwC4y8urKisRBBmfmIjF4x1tbQsmUZblnmPHaquqKt1u7d+h4WF/4HeboUGvb2xoMBmNi8cQQhiORLp7eyPR6LrOzpZVqwrZ98KRSO/x47N+f2dHR0dbW16SNxqLeb3e1paWvPMSTyTeO3Iknkhs3rChtrp6MYe9nCgHgsFQOJwlOxeMhXfGG43GOC6t/VqO58OJeGH6D4kn4maTWVVhvmdGIFQcNvua9tUrtshH8qVSaFshUgRSzFeeQ4nDYc3JE1hAeFVWVZY4SwL+gH/Wr0IVvQqtiZiMpgzPUySVR85RxGawGiiG0V1L8qcgCPZ8xGoRyJ95QRSO4+cvXJj1+/N+S9N0ZWXlmrVrGIa5qlYsECIEgYej4ZxY0hWFbdYbWFqnInCxX7I8MplMmuOqq6r0KxUgFvFnWttX6Xar6tJBH4AQBNHW3tba1sowV5EfjALUbDLNuyyAeoYx6FgEQQBE1KsRZQjhxdFRqfhuv6IoLwOT0VjqcmXTo5Zy5kwmo9td4XQ6aB0FYSG9hQCOEbFE/IpHAhATazAzhis8AUBkpVA1H4/HZUVZ3dpqLiBt6L82Jqemcr23P0Kk02mP1/tR9F9FCySq+s+fD68gzShBEHqDvry8rMRZoqrqimE7CCFFkMFQAADEpNcbdGwulVegig2GQucGBjAU/UO224onk7F4/I9QUIaGhycmJ/+YRTmeSIyMjV2VKIui+ORPfwohPHrs2KmcRK4FwB599NFCLldVWSmKom7pogwIYSKZEEQRAEDTtMVq5jO8qqpa905k6awolmF0FGVmjfNEHyBGg1Fv0K+YIUDTdFVVFfZhlFhLsjwxORmLx/UsCxFk1u8PhEIoABqByguCz+/HMIzA8aN9fZcnJ50OBwAgGAoFg0GWZZOplJYLFQyFWJb1zs6mUqlIJMLodFMeD5fJMDqd5hzHEwkIIYHjXCaTSqVwHJ/xeoPhsKqqDMMoqjo5NRWJRFRV1el0oiQFg8FAMGjQ6zEMSyaTGZ6naVqW5VA4TFKUb3Y2EAxKkqRn2ZGxMZqmTUajlhQRiUZJgkBRdMbnQxBkxueLxWIkQZAk6Q8E/IEAAEBH016fLxAK0RSF43g4GvXNzvI8bzAYkqlUJpPx+nyiJGlVFOFIxOf3C4KgZ9nU3LeSLLMsq6pqMBSa9fvT6TTLMKqqhsLhcCQSTyS0JNtINOqdnQ2GQlwmU1NVJYrilMcTTySMBoNWGuz1+URRlBWFpChRFBPJpE6n4zIZWVFWNTTo9Xqb1Wq32TAMm5iaSiSTWtLsVYsyAABD0WAopJubj8WynEgleVHItgcwmow0TSEIwvMZsETeHAIgS+sQBWIomssUAgSwev3y9djRWGzw4sVSp5P4kDoS/fu+fbN+fyAYtFqtXq/3TH9/NBYbGBqqcrv/9eWXBUGY8XrHL1+ura5+v7s7GotVlJUFI5HX9+8XJclhtx89dqyupgYiyIuvvNK1du2jjz+u1+sHL168PDkZjkQGL160WiyaCTQwODh48WJDXV1PXx8vCNMzMwODg7F4/HR/f0VZ2emzZ8fGxyPRaP/AQENt7dT09G/feksQhEq3myTJWb//lb17N3Z1XRwZ6R8YkGX59Nmz8Xj84siI2WwOBAI0TU9NT6sQWszmp59/vrqyUlHV3+7fb7VYRsbGpmdmgqGQy+V66dVXZVkmCYKiqNfefDPDcVarVZSkg++9F08kxsbHGYYZHRvr6evjOO7U2bOrGhvj8bjG7F4aH2cYZnh0tPf48TTHnTx9uq2lxR8IvN/dHU8mxycnBUFgGeapZ5+lafpMf7+OpnEcP9zTE45Epj0egCCrGhr27tsXi8enPZ5gKERS1Ov796eSSVGSLo6MVFZUDFy48N6RI+2trd1HjyII8ta7765fu3ZwaCgUDs94vecGBjKZTFlZWW7iB3pVGWc+v3+pjRWgAJtfng0hpHW0o8ReVV1FkkQeAxogBh1rMZgokhIleWHd1EpuH0WSbS0tBcalC+kZ0Hf8+Kd27brz9tsdNtuxEydEUSRxfGpqamJqiheEm7Zu/cTtt0eiUZIkN3Z1bejqqqmuBgjS3Ni4a8cOiqKuUC7wCvciK8rN27Zt3rgxnU7ffuutDXV1kVhMu9fq1tbX3nhDkuV4IlFbU3Pk6NE7d+68c+fOVQ0N5y5cGBoe/uQdd+zasaOirOz84CBAkFX19Xfu3KmVZFa63YIgRGOxnr6+m7duHRoe3rJx466dO9etWXO2v1+L9tms1mAoND4xIcryjM/X3de3Yf36+rq6tR0dRqMxFA4jEPr9/sqKiqbGRookw+FwR3u7y+m8PDkZCAYJHAcAnDh5UhTF2urqO3bsKHE4QuHw5YmJcDhM4risKKfPnhW0b2+7zWa1BoLBKY+nob5+144dN2za5Jud1V4Ifestt2zs6jp99uy0x2O3Wu+47bZt11/PMEwsHj/T308ShE6ne2nPHlmWLWbzrp07N3Z1RWMxQRAmpqYsZnMymezu7a2vrdWsTVVVVVUlCMIfDG687roF5XboVbVT6Whrs5jNeQ0dFKAYhudV5yRJVFa67Q4bhoFc3o2haCOrRxBEr2cNelaW5ZzSeSRvah8yl7E1Nj6uGScflg0ny7IWP9fMboCiDXV1tTU19959d1NjI4RQp7WhmHumbIR5QROM7OBgGKZ9RZGklm6S/YokyZu2bXv73Xe1ig+e57UdiaZpURS1XqYAABzHtYJ7MucWAIDt27YdePfdUqeTZVlZUbTIGYZh2QYd7oqKGa+399ixGzZtSqXTR3p6mlet2vf662fPnbOazdrP/NtvfWt8YuLNt98mSfKrX/rS2wcPnjxzRpblSre7rrZ2/dq1d+zYobUrAQDgGKY1k3C73bW1tZu6unZ87GMQQh1Na+8Bu1L2hmHak6AoikCo2TYEjsuKoigKAgACgNbXnRcEu91eX1e3qr7+Hx59VBsTzShqbGjQtjKCIEbGxhrq6xeEBjs7Oj6xc+e/vfLKAgcXvdrmQBBBBgYH8woZhqFgCbMYItBisbjdbpPJiOMYgkAdRVkMRjSnAGH00nhOyghcRpTT6bRBr/9wW9DqdDq73f5ed/d73d3+YLCupmbK44lEo1MeT27B7JUUKwwbHhubnJ7W2kFoRr+iKN29ve93d2siqxHtcC6kCREE5qiAW7dv7z9/3mazkQShJYUdOXr0bH//mvZ2m822/8CBI0ePTkxOtre2QgjV+ePQ0tx8cXS0rKwMRdGK0tKe3t6evr4z5861t7ZqT6jlNk5OT69ds2Z0bGxjV5csyyiGafaJJEmRaLSnr49lGFlRfLOz/QMDNqs1Eo26y8uTyWQ4HPb6fFq+q/Z7VQhVCMtKS+PxeDgS8c7Oagl62ZIkVVVdTueFoaGjx471nThhMZsJgtAeW1tgLqdzxus9duLE8Q8+4NLpErudIkmvz+cPBv2BAIS/CyM01de/c+hQU2NjTVXVgYMHtSLwXO156uxZ7+ysyWjkcl9wU7itnFtgnOF5VVWZRXnlGZ5PcqnlVwLDMgyjM+gYEuALKi8Mej1AUWzuzWgURVmt1gV2eTKVmvZ43OXlH0UcpK25Oc1xLMOUuVzlZWUAQQRBsFmtDrvd5XJp9U42m81qsehZFgBgNpttVqvVYmEZBscwq8XCC0JlRUVDfb3FbHa5XKVOJ0mSJQ6H0WhkGMZqtWb9ZpqiSl2u6qoqkiTLy8oURUEBWNfZWVZaWltdLUgSgiBr2tsddjtF01aLhc1p+IBhWHVVVUV5OUVRzpISgKKKojSvWlXldhuNRmdJCaPTuUpKmhobS51Oq9W6urWVZVmrxcJlMnabrbG+3mw2ZzIZkqJWt7XpWTaZSllMprUdHSaz2Wg0JlMphmFKnU6b1eqw2RiGMRoMdqtVe/14MpXSM4zL5bJZLCUOB6PTGY1Gu9Vqs1oNen0mk3FXVLQ2N1MUpUWLaYpyuVxlpaUmozGVTldVVtbX1Rn0+vq6ulQqhaJoeWmp1Wy222wGg0HjDOw22+r2dqfD4XQ6G+vqAAB2m81qsWjZS6UuVzqdrq6srKmqyqWtrvFdJNoqWSBn0UR82utRVuJZ9AxbXVHJZzKXRi/xgpBLXEAIFUXFcQxCaDKZ6hvmbS6yLJ/p729uaiqwp20R/8Uo80NHjmzdsqWupubDfK1ONBab8fnampvnmbBc+tLkxDJlURBCPctWllZo6WayLPv9gUg4nEqltQi2LCv+QMDpdOIYqtfrGxobsl4dLwipVMpmtRbfoPPniVg8LgjC4ur03/dlZ2aTaXF/AxzDELDcmxn0DFtV5s6mTeI4Xl5e1tjYWFnl1joS4Thmt9k0klhR1KyFpKrq0b6+vJXrRfyZwGwyOUtKlhGA3+ttqppbmg1PSLJ88dJo3oAzhJDR6eqravElYnKiKI5fGo+EIxiO8byQyWSczpJVTau0xrWwsLL+IpBiDsY1irKqnjp9OhthxlB0QaZbTjWBrrK0Al86tkySZFNzU0tri8Fg1OvZYDgsSZKqQkVVB4aGYnOMbBFFXGN/ZWSFTi5E01zrDc0LxDAMWZQ7QeBEVVkFU0BfTbPFzOrZeCxOUXQqmUQQCBCkzOW6hhz8Iopa+epgNBhmA4EsKYjPj5JABCFwvKm2nim4PyxBEHaHvaW1GSeJ1954U4tdFU3kIj5yUdakue/ECWQumJz7FU2SNRVVK/Y+09oAxOJxCOFsINA/MAAAaFzVuOv2ncUZKuIPYWAgcwnNWoNrBEFoksq2RsYxzF1avkxsWZZlfyAgyXJFWVkwFMJQ1GQ0GvR6s9EIADBeTc/JIor4cHLKDHq9Z2ZGUVWzxaT11QQANFTX0fkawKXS6eHRUYNeX+V2IwCUl5biOF5RVqa1sPgQ0yqKKIryNelmk2nW7wcIiiAIieNVFZWaHAuiyHGcQa+PxeMTk5MV5eUmk6mxvl7ryF1eWpoNxhYnowjkD/aO6xVN3mg87g8HykpcfIYPRyL1dXXxeDwWj1eUlWkJU8W3nRbxJyDKCIKcu3Bh1u+/Zdu2NMehADAsW3yLXhF/kqJcRBHIny4ZV0QRRVEuooiiKBdRxHz8f9Gvc38YRGm8AAAAAElFTkSuQmCC" alt="Crescendo CVO, centrum voor volwassenenonderwijs"></span>
+      <div class="ptitle"><b>Personeelsdatabank</b><span>Vacature opmaken</span></div>
+      <span class="demo">Prototype · voorbeelddata</span>
+    </div>
+    <nav class="tabs" aria-label="Schermen">
+      <a href="#opmaken">1 · Vacature opmaken</a>
+      <a href="#stappen">2 · Stappenplan</a>
+      <a href="#teksten">3 · Standaardteksten</a>
+      <a href="#specificatie">4 · Specificatie en open vragen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 1. OPMAKEN ============ -->
+<section id="v-opmaken" hidden>
+  <div class="intro">
+    <span class="who">Voor de adjunct · tijdlijn stap 1 · aanwerving en selectie</span>
+    <h2>Vacature opmaken voor de VDAB</h2>
+    <p>Vul links enkel in wat specifiek is voor deze vacature. Rechts staat elk VDAB-veld in de volgorde van de VDAB-site, met onze standaardtekst al ingevuld. Kopieer veld per veld en plak het in de VDAB-omgeving.</p>
+  </div>
+  <div class="vgrid">
+    <form class="panel vin" id="vin" novalidate>
+      <div class="vinhead"><h3>Gegevens van deze vacature</h3><button type="button" class="small ghost" id="vFill">Vul voorbeeld in</button></div>
+      <div class="f"><label for="vType">Functie</label>
+        <select id="vType"><option value="lkr">Lesgever</option><option value="adm">Administratief medewerker</option><option value="ict">ICT-medewerker</option></select>
+        <span class="hint" id="vTypeNote"></span></div>
+      <div class="f"><label for="vCluster">Cluster</label><select id="vCluster"></select></div>
+      <div class="f"><label for="vOpl">Opleiding</label><input type="text" id="vOpl" placeholder="bv. Nederlands voor anderstaligen"></div>
+      <div class="f"><label for="vVak">Vakgebied</label><input type="text" id="vVak" placeholder="bv. taalonderwijs, boekhouden"></div>
+      <div class="f"><label for="vTitel">Functietitel <span class="hint">· voorstel, mag je aanpassen</span></label><input type="text" id="vTitel"></div>
+      <div class="f"><label for="vSoort">Soort opdracht</label>
+        <select id="vSoort"><option value="vac">Vacante uren</option><option value="verv">Tijdelijke vervanging</option></select></div>
+
+      <fieldset class="opdr"><legend>Opdracht(en)</legend>
+        <div id="opdrList"></div>
+        <button type="button" class="small" id="opdrAdd">+ Opdracht toevoegen</button>
+      </fieldset>
+
+      <div class="f"><label for="vDiploma">Gevraagd diploma</label><input type="text" id="vDiploma" placeholder="bv. bachelor of master taal- en letterkunde"></div>
+      <div class="f"><label for="vProfiel">Link opleidingsprofiel</label><input type="text" id="vProfiel" placeholder="https://…"></div>
+      <div class="f"><label for="vContact">Contactpersoon voor vragen</label><input type="text" id="vContact" placeholder="bv. Anja Welkenhuysen, adjunct-directeur"></div>
+      <div class="f"><label for="vMail">E-mail voor vragen <span class="hint">· liefst een gedeelde mailbox</span></label><input type="text" id="vMail" placeholder="bv. nt2@crescendo-cvo.be"></div>
+    </form>
+
+    <div class="vout">
+      <div class="progress" id="progress"></div>
+      <div id="fields"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. STAPPENPLAN ============ -->
+<section id="v-stappen" hidden>
+  <div class="intro">
+    <span class="who">Draaiboek · voor iedereen die een vacature plaatst</span>
+    <h2>Van vraag naar vacature in acht stappen</h2>
+    <p>Zo plaatst elke adjunct een vacature op dezelfde manier. Afgesproken op de directiedagen van 29 oktober en 24 november.</p>
+  </div>
+  <div class="two">
+    <div class="panel"><ol class="flowsteps" id="steps"></ol></div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="panel">
+        <h3>Wie doet wat?</h3>
+        <div class="scroll"><table class="simple">
+          <tr><th>Wie</th><th>Taak</th></tr>
+          <tr><td>Adjunct</td><td>Maakt de vacature op de VDAB-site met deze tool, publiceert en stuurt de link door.</td></tr>
+          <tr><td>Team Communicatie</td><td>Plaatst de vacature op de website (rechtstreekse link) en eventueel op sociale media en LinkedIn. Beheert de standaardteksten.</td></tr>
+          <tr><td>Cathy</td><td>Beheert de toegangen tot de VDAB-site.</td></tr>
+          <tr><td>Marijke</td><td>Werkt de teksten uit voor administratieve en ICT-profielen.</td></tr>
+          <tr><td>Adjunct</td><td>Volgt de sollicitaties op in de wervingsreserve en haalt de vacature offline zodra ze ingevuld is.</td></tr>
+        </table></div>
+      </div>
+      <div class="panel">
+        <h3>Waar komt de sollicitatie terecht?</h3>
+        <p>Kandidaten solliciteren via het formulier van de wervingsreserve. De vacature staat al ingevuld en ze laden meteen hun cv en motivatiebrief op. De sollicitatie komt als één item in de personeelsdatabank, en de adjunct van de cluster krijgt een melding.</p>
+        <p class="hint">Zo verdwijnt geen enkele kandidaat in een persoonlijke mailbox, en blijft wie nu niet gekozen wordt in de wervingsreserve voor een volgende opdracht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. TEKSTEN ============ -->
+<section id="v-teksten" hidden>
+  <div class="intro">
+    <span class="who">Beheer door Team Communicatie</span>
+    <h2>Onze standaardteksten</h2>
+    <p>Deze teksten staan in elke vacature van het centrum. Op basis van het draaiboek van Ariane (Team Communicatie). Wat gemarkeerd is als <span class="sugg-tag">voorstel</span>, is een aanvulling vanuit de afspraken op de directiedag: vertrekken vanuit de zes bouwstenen en Levensecht meer in de verf zetten.</p>
+  </div>
+  <div id="stdTexts" style="display:flex;flex-direction:column;gap:16px"></div>
+</section>
+
+<!-- ============ 4. SPEC ============ -->
+<section id="v-specificatie" hidden>
+  <div class="intro">
+    <span class="who">Voor de collega ICT en de directie</span>
+    <h2>Specificatie en open vragen</h2>
+    <p>De tool zelf bewaart niets: hij zet de standaardteksten en de gegevens van de vacature samen, zodat je ze kan kopiëren. De VDAB-site blijft de plek waar de vacature echt aangemaakt wordt.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="two">
+      <div class="panel">
+        <h3>Uitbouw</h3>
+        <ul class="hex">
+          <li>Een tegel "Vacature opmaken" onder stap 1 van de tijdlijn in de personeelsdatabank.</li>
+          <li>Standaardteksten in een aparte lijst (titel, tekst, laatst aangepast, door wie). Team Communicatie werkt ze daar bij; de tool leest altijd de laatste versie.</li>
+          <li>Kopiëren gebeurt met opmaak (vet, opsommingen) én als platte tekst, zodat het in het tekstvak van de VDAB goed overkomt.</li>
+          <li><b>Sollicitatielink:</b> de link naar het formulier van de wervingsreserve krijgt de vacature en de cluster mee, bv. <code>…/wervingsreserve/?vac=…&amp;cl=NT2</code>. Het formulier vult die zelf in, en de melding gaat naar de juiste adjunct.</li>
+          <li>Optioneel later: de vacature ook bewaren in de personeelsdatabank (titel, cluster, VDAB-link, datum online, status), zodat je ziet welke vacatures nog openstaan.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Wat opvalt in de huidige vacatures</h3>
+        <ul class="hex">
+          <li><b>Oude vacatures blijven online.</b> De vacature Boekhouden en communicatie staat sinds 1 februari 2023 online. "Geen tijdsbeperking instellen" vraagt dus een vaste afspraak om ze offline te halen.</li>
+          <li><b>Persoonlijke mailadressen</b> als sollicitatieadres. Is die collega afwezig of vertrokken, dan komt de sollicitatie nergens aan.</li>
+          <li><b>De campuslijst is verouderd:</b> zeven campussen, met Sint-Genesius-Rode. Berlaar en Diploma Secundair Mechelen ontbreken.</li>
+          <li><b>De gevraagde vaardigheden verschillen per vacature</b>, en het zijn er veel (tot tien). Dat schrikt af. Met een vaste selectie is elke vacature gelijk.</li>
+          <li><b>Contractvelden spreken de tekst tegen:</b> "vaste job, contract van onbepaalde duur" bij een opdracht van februari tot juni.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Open vragen</h3>
+      <ul class="hex">
+        <li><b>VDAB-velden.</b> De volgorde en namen van de velden in deze tool komen uit het verslag van 29 oktober en de schermafbeeldingen. Graag nakijken met iemand die toegang heeft tot de VDAB-site: kloppen ze, en laat het vrije tekstveld opmaak toe?</li>
+        <li><b>Solliciteren via.</b> Kan de knop "Solliciteer nu" op de VDAB naar een website (ons formulier) leiden, of enkel naar een e-mailadres? Zo niet: de link in het vrije veld "Sollicitatieprocedure" zetten, en als e-mail een gedeelde mailbox per cluster gebruiken.</li>
+        <li><b>Einddatum.</b> Geen tijdsbeperking, zoals afgesproken, of toch een einddatum? Voorstel: geen einddatum, maar de adjunct haalt de vacature offline zodra de opdracht ingevuld is.</li>
+        <li><b>Cijfers in "Over Crescendo CVO"</b> (meer dan 300 collega's, bijna 10.000 cursisten): nagaan of ze kloppen, en jaarlijks bijwerken.</li>
+        <li><b>Teksten voor administratieve en ICT-profielen</b>: in opmaak door Marijke.</li>
+        <li><b>Gedeelde mailbox per cluster</b> voor vragen van kandidaten: bestaat die al, of maken we er een?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+<textarea id="clipFallback" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;opacity:0"></textarea>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2400)}
+
+const CLUSTERS=["NT2","Talen","Diploma Secundair","Administratie","ICT","Zorg & Welzijn","Koken","Techniek","Ambachten","Mode","Ecologie & Groen","Verkoop & Logistiek","Toerisme","Fotografie & Grafisch","Politie"];
+const CAMPUS=["Mechelen","Diploma Secundair Mechelen","Halle","Rode","Lier","Tervuren","Zaventem","Keerbergen","Berlaar"];
+const WR="https://inefierens1.github.io/HR/wervingsreserve/";
+
+// ---------- standaardteksten (draaiboek Ariane + voorstel) ----------
+const STD={
+ over:{t:"Over Crescendo CVO",src:"Ariane",p:[
+  "Bij Crescendo CVO krijgen volwassenen de kans om zich levenslang te ontwikkelen. Samen met meer dan 300 collega's werk je mee aan kwaliteitsvol volwassenenonderwijs voor bijna 10.000 cursisten, verspreid over negen campussen in Mechelen, Lier, Berlaar, Keerbergen, Zaventem, Tervuren, Halle en Rode.",
+  "De cursist staat daarbij centraal. We geloven in samenwerking, vertrouwen en professionele ruimte, zodat elke collega vanuit zijn of haar expertise kan bijdragen aan sterk volwassenenonderwijs. Herken jij jezelf hierin? Dan kijken we ernaar uit om jou te leren kennen."]},
+ visie:{t:"Zo werken wij",src:"voorstel",p:[
+  "Ons motto is Leer en beleef. Cursisten leren bij ons niet alleen, ze passen het meteen toe in hun werk en hun leven. Daarvoor bouwen we samen aan zes bouwstenen: we werken kwaliteitsvol, zorgzaam, levensecht, betrokken, samen en innovatief."]},
+ verwacht:{t:"Naast je lesopdracht",src:"Ariane",intro:"Naast je lesopdracht verwachten we dat je:",li:[
+  "samenwerkt met collega's en expertise deelt;","deelneemt aan overleg- en professionaliseringsmomenten;","bijdraagt aan de kwaliteitsvolle uitbouw van de opleiding;","openstaat voor vernieuwing en levenslang leren;","mee bouwt aan een positieve leeromgeving voor cursisten."]},
+ pedag:{t:"Pedagogisch diploma",src:"voorstel",p:["Heb je nog geen pedagogisch diploma? Geen probleem: je bent bereid het te behalen, en wij ondersteunen je daarbij."]},
+ aanbod:{t:"Wat mag je van ons verwachten?",src:"Ariane",li:[
+  "Een warme en professionele werkomgeving waar samenwerking centraal staat.","Een enthousiast team van collega's waarop je kunt rekenen.","Begeleiding en ondersteuning bij je opstart, met aandacht voor een sterke aanvangsbegeleiding voor nieuwe lesgevers.","Professionele ruimte om vanuit je eigen expertise mee vorm te geven aan kwaliteitsvol volwassenenonderwijs.","Gemotiveerde cursisten die bewust kiezen voor levenslang leren.","Verloning volgens de geldende loonbarema's van het Departement Onderwijs van de Vlaamse Gemeenschap.","Fietsvergoeding en volledige terugbetaling van het woon-werkverkeer met het openbaar vervoer.","Je geniet van de voordelen die verbonden zijn aan de Lerarenkaart."]},
+ sol:{t:"Hoe solliciteren?",src:"voorstel",p:["Solliciteer via ons online formulier. Daar laad je meteen je cv en motivatiebrief op. Je sollicitatie komt rechtstreeks bij de adjunct-directeur van de opleiding, die de kandidaten uitnodigt voor een gesprek.","Ook als je nu niet gekozen wordt, bewaren we je gegevens (met jouw toestemming) in onze wervingsreserve. Zo kunnen we je contacteren voor een volgende opdracht."]}
+};
+const VAARD=["Coachen","Digitaal denken","Inleving","Samenwerken","Klantgericht","Plannen en organiseren"];
+const COMP=["Leermiddelen uitwerken","Lessen voorbereiden","Leerprocessen differentiëren","Leerresultaten evalueren","Werkadministratie bijhouden"];
+
+// ---------- invoer ----------
+$("#vCluster").innerHTML=CLUSTERS.map(c=>`<option>${esc(c)}</option>`).join("");
+let opdr=[{mod:"",campus:"",wanneer:"",omvang:"",periode:""}];
+function renderOpdr(){
+  $("#opdrList").innerHTML=opdr.map((o,i)=>`<div class="orow" data-i="${i}">
+   <div class="orh"><b>Opdracht ${i+1}</b>${opdr.length>1?`<button type="button" class="small ghost" data-del="${i}" aria-label="Opdracht ${i+1} verwijderen">Verwijder</button>`:""}</div>
+   <div class="ogrid">
+    <div class="f"><label for="om${i}">Module(s) of niveau</label><input type="text" id="om${i}" data-k="mod" value="${esc(o.mod)}" placeholder="bv. 1.2 Waystage"></div>
+    <div class="f"><label for="oc${i}">Campus</label><select id="oc${i}" data-k="campus"><option value="">Kies…</option>${CAMPUS.map(c=>`<option ${c===o.campus?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+    <div class="f"><label for="ow${i}">Dag(en) en uren</label><input type="text" id="ow${i}" data-k="wanneer" value="${esc(o.wanneer)}" placeholder="bv. dinsdag- en vrijdagvoormiddag, 8.45 – 12 u."></div>
+    <div class="f"><label for="oo${i}">Omvang <span class="hint">· niet verplicht</span></label><input type="text" id="oo${i}" data-k="omvang" value="${esc(o.omvang)}" placeholder="bv. 7/20"></div>
+    <div class="f full"><label for="op${i}">Periode</label><input type="text" id="op${i}" data-k="periode" value="${esc(o.periode)}" placeholder="bv. 30 november tot 18 december 2026, met kans op verlenging"></div>
+   </div></div>`).join("");
+  $$("#opdrList [data-k]").forEach(el=>el.addEventListener("input",e=>{const i=+e.target.closest(".orow").dataset.i;opdr[i][e.target.dataset.k]=e.target.value;render()}));
+  $$("#opdrList [data-del]").forEach(b=>b.onclick=()=>{opdr.splice(+b.dataset.del,1);renderOpdr();render()});
+}
+$("#opdrAdd").onclick=()=>{opdr.push({mod:"",campus:"",wanneer:"",omvang:"",periode:""});renderOpdr();render();$(`#om${opdr.length-1}`).focus()};
+let titelTouched=false;
+$("#vTitel").addEventListener("input",()=>{titelTouched=true;render()});
+["#vType","#vCluster","#vOpl","#vVak","#vSoort","#vDiploma","#vProfiel","#vContact","#vMail"].forEach(s=>$(s).addEventListener("input",render));
+
+$("#vFill").onclick=()=>{
+  $("#vType").value="lkr";$("#vCluster").value="NT2";$("#vOpl").value="Nederlands voor anderstaligen (NT2)";$("#vVak").value="taalonderwijs";$("#vSoort").value="verv";
+  opdr=[{mod:"1.2 Waystage, mondeling en schriftelijk",campus:"Rode",wanneer:"dinsdag- en vrijdagvoormiddag, 8.45 – 12 u.",omvang:"",periode:"30 november tot en met 18 december 2026, met kans op verlenging"},
+        {mod:"1.2 Waystage, mondeling en schriftelijk",campus:"Halle",wanneer:"maandag- en woensdagavond, 18.45 – 22 u.",omvang:"",periode:"30 november tot en met 18 december 2026, met kans op verlenging"}];
+  $("#vDiploma").value="bachelor of master, bij voorkeur in talen";$("#vProfiel").value="https://www.crescendo-cvo.be/opleidingen/nt2";
+  $("#vContact").value="de adjunct-directeur NT2";$("#vMail").value="nt2@crescendo-cvo.be";titelTouched=false;renderOpdr();render();
+};
+
+// ---------- tekstbouwers ----------
+const PH=s=>({ph:true,s});
+function val(v,label){return v&&String(v).trim()?String(v).trim():PH(label)}
+function seg(parts){ // array of strings / PH → {html,text,missing}
+  let html="",text="",missing=0;
+  parts.forEach(p=>{if(typeof p==="string"){html+=esc(p);text+=p}else if(p.a){html+=`<a href="${esc(p.a)}">${esc(p.label)}</a>`;text+=p.a}else{missing++;html+=`<span class="ph">[${esc(p.s)}]</span>`;text+=`[${p.s}]`}});
+  return{html,text,missing};
+}
+function block(items){ // items: {p:[parts]} | {h:"..."} | {li:[[parts],...]}
+  let html="",text="",missing=0;
+  items.forEach(it=>{
+    if(it.h){html+=`<p><b>${esc(it.h)}</b></p>`;text+=it.h+"\n"}
+    if(it.p){const s=seg(it.p);html+=`<p>${s.html}</p>`;text+=s.text+"\n\n";missing+=s.missing}
+    if(it.li){html+="<ul>"+it.li.map(l=>{const s=seg(l);missing+=s.missing;text+="• "+s.text+"\n";return`<li>${s.html}</li>`}).join("")+"</ul>";text+="\n"}
+  });
+  return{html,text:text.replace(/\n{3,}/g,"\n\n").trim(),missing};
+}
+const S=k=>STD[k];
+
+function data(){
+  return{type:$("#vType").value,cl:$("#vCluster").value,opl:$("#vOpl").value.trim(),vak:$("#vVak").value.trim(),soort:$("#vSoort").value,
+    dip:$("#vDiploma").value.trim(),prof:$("#vProfiel").value.trim(),contact:$("#vContact").value.trim(),mail:$("#vMail").value.trim()};
+}
+function titelVoorstel(d){
+  const camp=[...new Set(opdr.map(o=>o.campus).filter(Boolean))];
+  const rol=d.type==="lkr"?"Lesgever":d.type==="adm"?"Administratief medewerker":"ICT-medewerker";
+  return `${rol} ${d.opl||d.cl}${camp.length?" – campus "+camp.join(" / "):""}`;
+}
+function solLink(d,titel){return `${WR}?vac=${encodeURIComponent(titel)}&cl=${encodeURIComponent(d.cl)}#formulier`}
+
+function fields(){
+  const d=data();
+  if(!titelTouched)$("#vTitel").value=titelVoorstel(d);
+  const titel=$("#vTitel").value.trim();
+  const camps=[...new Set(opdr.map(o=>o.campus).filter(Boolean))];
+  const opdrItems=opdr.flatMap((o,i)=>[
+    ...(opdr.length>1?[{h:`Opdracht ${i+1}${o.campus?" – "+o.campus:""}`}]:[]),
+    {li:[["Module(s): ",val(o.mod,"module of niveau")],["Campus: ",val(o.campus,"campus")],["Wanneer: ",val(o.wanneer,"dagen en uren")],...(o.omvang?[["Omvang: ",o.omvang]]:[]),["Periode: ",val(o.periode,"periode")]]}]);
+  const F=[];
+  F.push({id:"titel",n:"Functietitel",kind:"copy",tip:"Kort en herkenbaar: functie, opleiding, campus. Geen afkortingen die een kandidaat niet kent (zoals GLTT).",
+    out:block([{p:[val(titel,"functietitel")]}])});
+  F.push({id:"basis",n:"Contract en vereisten",kind:"set",tip:"Keuzevelden bovenaan de vacature. Laat ze kloppen met de tekst.",
+    list:[`Type contract: ${d.soort==="verv"?"tijdelijk, contract van bepaalde duur":"volgens de opdracht; vast enkel als het om vacante uren gaat"}`,"Deeltijds of voltijds, en het aantal uren per week, zoals in de opdracht","Dagwerk of avondwerk, zoals in de opdracht",`Vereiste studies: ${d.dip||"[diploma]"}, of gelijkwaardig door ervaring`,"Talenkennis: Nederlands (zeer goed). Andere talen enkel als ze echt nodig zijn.","Werkervaring: geen ervaring vereist, tenzij echt nodig"]});
+  F.push({id:"omschr",n:"Functieomschrijving",kind:"copy",tip:"Vrij veld. Standaardtekst + jouw opdracht.",
+    out:block([{h:"Over Crescendo CVO"},{p:[S("over").p[0]]},{p:[S("over").p[1]]},{p:[S("visie").p[0]]},
+      {h:"Jouw uitdaging"},{p:["Voor onze opleiding ",val(d.opl,"opleiding"),camps.length?` op campus ${camps.join(" en ")}`:"",` zoeken we een enthousiaste ${d.type==="lkr"?"lesgever":d.type==="adm"?"administratieve collega":"ICT-collega"}${d.soort==="verv"?" voor een tijdelijke vervanging":""}.`]},
+      {p:["Heb jij affiniteit met ",val(d.vak,"vakgebied")," en zet je die kennis graag in om anderen te laten groeien? Dan ben jij misschien de collega die we zoeken."]},
+      {h:"Wat neem je op?"},...opdrItems])});
+  F.push({id:"profiel",n:"Profiel",kind:"copy",tip:"Vrij veld. Wat we verwachten naast de lesopdracht, met de link naar het opleidingsprofiel.",
+    out:block([{p:["Je hebt een diploma ",val(d.dip,"diploma"),", of gelijkwaardige ervaring. Je hebt een zeer goede kennis van het Nederlands."]},{p:[S("pedag").p[0]]},
+      {p:[S("verwacht").intro]},{li:S("verwacht").li.map(x=>[x])},
+      {p:["Meer informatie over de inhoud en doelen van deze opleiding vind je in het opleidingsprofiel: ",val(d.prof,"link opleidingsprofiel")]}])});
+  F.push({id:"vaard",n:"Persoonlijke vaardigheden",kind:"pick",tip:"Keuzelijst op de VDAB-site. Vink altijd deze zes aan, niet meer.",list:VAARD});
+  F.push({id:"comp",n:"Competenties (jobgerelateerd)",kind:"pick",tip:"Keuzelijst op de VDAB-site. Vink deze vijf aan.",list:COMP});
+  F.push({id:"aanbod",n:"Aanbod",kind:"copy",tip:"Vrij veld. Altijd dezelfde tekst.",out:block([{h:S("aanbod").t},{li:S("aanbod").li.map(x=>[x])}])});
+  const link=solLink(d,titel||"vacature");
+  F.push({id:"sol",n:"Sollicitatieprocedure",kind:"copy",tip:"Vrij veld. Met de link naar ons formulier: de vacature staat daar al ingevuld.",
+    out:block([{h:"Hoe solliciteren?"},{p:[S("sol").p[0]]},{p:["Solliciteer via deze link: ",{a:link,label:"naar het sollicitatieformulier"}]},
+      {p:["Vragen over de opdracht? Neem contact op met ",val(d.contact,"contactpersoon")," via ",val(d.mail,"e-mail"),"."]},{p:[S("sol").p[1]]}]),link});
+  F.push({id:"inst",n:"Instellingen en publiceren",kind:"set",tip:"Laatste stap op de VDAB-site.",
+    list:["Solliciteren via: website, met de link hierboven (kan dat niet, dan een gedeelde mailbox, geen persoonlijk adres)","Contactpersonen: lijst opruimen, enkel wie de vacature opvolgt","Beroepsprofiel: volwassenenonderwijs, jobdomein onderwijs","Publiceren zonder einddatum. Haal de vacature offline zodra de opdracht ingevuld is.","Nakijken, bewaren en de link naar de vacature kopiëren"]});
+  F.push({id:"deel",n:"Na het publiceren",kind:"mail",tip:"Stuur de VDAB-link door naar Team Communicatie, voor de website en eventueel sociale media.",titel});
+  return F;
+}
+
+// ---------- render ----------
+const done=new Set();
+function render(){
+  const d=data();
+  $("#vTypeNote").textContent=d.type==="lkr"?"":"Teksten voor dit profiel zijn in opmaak (Marijke). Je ziet nu de algemene teksten.";
+  const F=fields();
+  $("#fields").innerHTML=F.map((f,i)=>{
+    const head=`<div class="fh"><span class="fn">${i+1}</span><div style="flex:1;min-width:0"><b>${esc(f.n)}</b><div class="hint">${esc(f.tip)}</div></div>
+      ${f.kind==="copy"?`${f.out.missing?`<span class="miss">${f.out.missing} nog in te vullen</span>`:""}<button type="button" class="small ${done.has(f.id)?"":"primary"}" data-copy="${f.id}">${done.has(f.id)?"✓ Gekopieerd":"Kopieer"}</button>`:
+        `<button type="button" class="small" data-done="${f.id}" aria-pressed="${done.has(f.id)}">${done.has(f.id)?"✓ Gedaan":"Markeer als gedaan"}</button>`}</div>`;
+    let body="";
+    if(f.kind==="copy")body=`<div class="prev">${f.out.html}</div>`;
+    if(f.kind==="pick")body=`<div class="chips">${f.list.map(x=>`<span class="chip">✓ ${esc(x)}</span>`).join("")}</div>`;
+    if(f.kind==="set")body=`<ul class="hex">${f.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    if(f.kind==="mail"){const sub=`Nieuwe vacature: ${f.titel}`,bodyTxt=`Dag Team Communicatie,\n\nDeze vacature staat online op de VDAB-site:\n[plak hier de link]\n\nWillen jullie ze op de website zetten, met een rechtstreekse link? Sociale media en LinkedIn mogen ook.\n\nDank je!`;
+      body=`<ul class="hex"><li>Mail de link naar <b>communicatie@crescendo-cvo.be</b> (gedeelde mailbox, ook als Ariane afwezig is).</li><li>Team Communicatie plaatst de vacature op de website, en eventueel op sociale media en LinkedIn.</li><li>Intern: pushbericht op SharePoint.</li></ul>
+       <a class="btn" href="mailto:communicatie@crescendo-cvo.be?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(bodyTxt)}">Mail opstellen</a>`}
+    return`<article class="vf ${done.has(f.id)?"isdone":""}" id="f-${f.id}">${head}${body}</article>`}).join("");
+  $$("[data-copy]").forEach(b=>b.onclick=()=>{const f=F.find(x=>x.id===b.dataset.copy);copyRich(f.out.html,f.out.text).then(ok=>{if(ok){done.add(f.id);render();toast(f.out.missing?"Gekopieerd. Let op: er staan nog [velden] in.":"Gekopieerd. Plak het in de VDAB.")}else toast("Kopiëren lukt hier niet. Selecteer de tekst en kopieer met Ctrl+C.")})});
+  $$("[data-done]").forEach(b=>b.onclick=()=>{const id=b.dataset.done;done.has(id)?done.delete(id):done.add(id);render()});
+  $("#progress").innerHTML=`<div class="bar"><i style="width:${done.size/F.length*100}%"></i></div><span><b>${done.size}/${F.length}</b> velden klaar</span><button type="button" class="small ghost" id="reset">Opnieuw beginnen</button>`;
+  $("#reset").onclick=()=>{done.clear();render()};
+}
+async function copyRich(html,text){
+  try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);return true}}catch(e){}
+  try{const div=document.createElement("div");div.contentEditable="true";div.style.cssText="position:fixed;left:-9999px;top:0";div.innerHTML=html;document.body.appendChild(div);
+    const r=document.createRange();r.selectNodeContents(div);const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand("copy");s.removeAllRanges();div.remove();if(ok)return true}catch(e){}
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  try{const t=$("#clipFallback");t.value=text;t.select();return document.execCommand("copy")}catch(e){return false}
+}
+
+// ---------- stappenplan ----------
+const STEPS=[
+ ["Opdracht helder","Welke modules, campus, dagen en uren, periode? Kijk eerst in de wervingsreserve: is er al een geschikte kandidaat?"],
+ ["Toegang tot de VDAB-site","Geen toegang? Vraag het aan Cathy."],
+ ["Gegevens invullen in deze tool","Enkel wat specifiek is voor de vacature. De rest staat er al."],
+ ["Veld per veld kopiëren en plakken","In de volgorde van de VDAB-site. Vink de vaste persoonlijke vaardigheden en competenties aan, niet meer."],
+ ["Sollicitatielink","Het formulier van de wervingsreserve, met de vacature al ingevuld. Kandidaten laden er hun cv en motivatiebrief op."],
+ ["Publiceren","Zonder einddatum. Nakijken, bewaren en de link kopiëren."],
+ ["Doorsturen","Link naar communicatie@crescendo-cvo.be: website, eventueel sociale media en LinkedIn. Intern een pushbericht op SharePoint."],
+ ["Opvolgen en afsluiten","Sollicitaties komen binnen in de wervingsreserve. Opdracht ingevuld? Haal de vacature offline en laat het Team Communicatie weten."]];
+$("#steps").innerHTML=STEPS.map((s,i)=>`<li><span class="hx">${i+1}</span><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("");
+
+// ---------- standaardteksten ----------
+$("#stdTexts").innerHTML=Object.values(STD).map(s=>`<div class="panel std"><div class="fh" style="padding:0"><b style="flex:1">${esc(s.t)}</b><span class="${s.src==="voorstel"?"sugg-tag":"src-tag"}">${s.src==="voorstel"?"voorstel":"draaiboek Ariane"}</span></div>
+ ${(s.p||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${s.intro?`<p>${esc(s.intro)}</p>`:""}${s.li?`<ul class="hex">${s.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}</div>`).join("")+
+ `<div class="panel std"><b>Vaste selectie persoonlijke vaardigheden</b><div class="chips">${VAARD.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><b>Vaste selectie competenties</b><div class="chips">${COMP.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`;
+
+// ---------- routing ----------
+const V=["opmaken","stappen","teksten","specificatie"];
+function route(){const h=(location.hash||"#opmaken").slice(1),v=V.includes(h)?h:"opmaken";
+  V.forEach(x=>$("#v-"+x).hidden=x!==v);
+  $$("nav.tabs a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
+renderOpdr();render();
+window.addEventListener("hashchange",route);route();
+})();
+</script>
