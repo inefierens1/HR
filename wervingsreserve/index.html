@@ -308,7 +308,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <li>Kort: 5 blokken, ongeveer 4 minuten. Een vacature mag niet afschrikken, het formulier ook niet.</li>
         <li>Beschikbaarheid zit vooraan in het proces, zodat niemand op gesprek komt die niet kan.</li>
         <li>Campus is één keuzelijst met meerdere opties, in plaats van de kolommen Campus, Campus_2 en Campus_3.</li>
-        <li>Het opleidingsdomein bepaalt automatisch naar welke adjunct de melding gaat.</li>
+        <li>Het opleidingsdomein (intern: de cluster) bepaalt automatisch naar welke adjunct de melding gaat.</li>
         <li>Toestemming voor bewaartermijn is verplicht (GDPR).</li>
       </ul>
     </aside>
@@ -320,7 +320,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
   <div class="intro">
     <span class="who">Wat de adjunct ziet · personeelsdatabank</span>
     <h2>Zoeken in de wervingsreserve</h2>
-    <p>Zoek vrij op naam, vak of opmerking, of filter op domein, campus, moment en status. Met <b>Kandidaat zoeken voor een opdracht</b> rangschikt de databank wie het best past. Klik op een rij voor het volledige profiel.</p>
+    <p>Zoek vrij op naam, vak of opmerking, of filter op cluster, campus, moment en status. Met <b>Kandidaat zoeken voor een opdracht</b> rangschikt de databank wie het best past. Klik op een rij voor het volledige profiel.</p>
   </div>
 
   <div class="views" id="views" role="group" aria-label="Opgeslagen weergaven"></div>
@@ -335,8 +335,8 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
   </div>
 
   <div class="matchbox" id="matchBox" hidden>
-    <p>Geef de opdracht in. Domein is verplicht; de rest verhoogt de score. Kandidaten met status Aangeworven, Niet weerhouden of Gearchiveerd vallen weg.</p>
-    <div class="f"><label for="mCluster">Domein</label><select id="mCluster"></select></div>
+    <p>Geef de opdracht in. Cluster is verplicht; de rest verhoogt de score. Kandidaten met status Aangeworven, Niet weerhouden of Gearchiveerd vallen weg.</p>
+    <div class="f"><label for="mCluster">Cluster</label><select id="mCluster"></select></div>
     <div class="f"><label for="mCampus">Campus</label><select id="mCampus"></select></div>
     <div class="f"><label for="mMoment">Moment</label><select id="mMoment"></select></div>
     <div class="f"><label for="mStart">Start opdracht</label><input type="date" id="mStart"></div>
@@ -357,13 +357,13 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
   <div class="intro">
     <span class="who">Wat er automatisch gebeurt</span>
     <h2>Meldingen en opvolging</h2>
-    <p>Per domein ligt vast welke adjunct de melding krijgt. Zo komt geen sollicitatie meer in een algemene mailbox terecht. De adressen hieronder zijn invulvelden: vul de echte verdeling in voor je dit doorgeeft.</p>
+    <p>Per cluster ligt vast welke adjunct de melding krijgt. Zo komt geen sollicitatie meer in een algemene mailbox terecht. De adressen hieronder zijn invulvelden: vul de echte verdeling in voor je dit doorgeeft.</p>
   </div>
   <div class="two">
     <div class="panel">
-      <h3>Routering per opleidingsdomein</h3>
+      <h3>Routering per cluster</h3>
       <div style="overflow-x:auto"><table class="simple" id="routing"></table></div>
-      <p class="hint">Kiest een kandidaat meerdere domeinen, dan krijgt elke betrokken adjunct een melding en ziet iedereen hetzelfde item.</p>
+      <p class="hint">Kiest een kandidaat meerdere clusters, dan krijgt elke betrokken adjunct een melding en ziet iedereen hetzelfde item.</p>
     </div>
     <div class="panel">
       <h3>Wat er gebeurt na een inzending</h3>
@@ -373,7 +373,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <li><span class="hx">3</span><div><b>Melding naar de adjunct(en)</b><span>Mail en Teams-bericht met kernprofiel en rechtstreekse link naar het item.</span></div></li>
         <li><span class="hx">4</span><div><b>Herinnering na 10 werkdagen</b><span>Staat het item nog op <i>Nieuw</i>? Dan volgt één herinnering naar de adjunct.</span></div></li>
         <li><span class="hx">5</span><div><b>Bewaartermijn bijna om</b><span>30 dagen voor het einde vraagt een mail aan de kandidaat of die in de reserve wil blijven. Geen reactie: gegevens en bijlagen worden verwijderd.</span></div></li>
-        <li><span class="hx">6</span><div><b>Status Aangeworven</b><span>Start het onboardingformulier, al ingevuld met naam, mail, functie, domeinen, CV en motivatiebrief.</span></div></li>
+        <li><span class="hx">6</span><div><b>Status Aangeworven</b><span>Start het onboardingformulier, al ingevuld met naam, mail, functie, clusters, CV en motivatiebrief.</span></div></li>
       </ol>
     </div>
     <div class="panel" style="grid-column:1/-1">
@@ -408,7 +408,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
     </div>
 
     <div class="panel">
-      <h3>Velden in de lijst <span class="hint">· één lijst voor alle domeinen, vervangt de aparte NT2-databank</span></h3>
+      <h3>Velden in de lijst <span class="hint">· één lijst voor alle clusters, vervangt de aparte NT2-databank</span></h3>
       <div style="overflow-x:auto"><table class="simple" id="fieldsTbl"></table></div>
     </div>
 
@@ -420,13 +420,13 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
       <div class="panel">
         <h3>Weergaven voor adjuncten</h3>
         <ul class="hex">
-          <li><b>Mijn nieuwe sollicitaties</b>: domein = mijn domein(en), status = Nieuw, nieuwste eerst.</li>
-          <li><b>Mijn werfreserve</b>: domein = mijn domein(en), status = Werfreserve.</li>
+          <li><b>Mijn nieuwe sollicitaties</b>: cluster = mijn cluster(s), status = Nieuw, nieuwste eerst.</li>
+          <li><b>Mijn werfreserve</b>: cluster = mijn cluster(s), status = Werfreserve.</li>
           <li><b>Nu beschikbaar</b>: beschikbaar vanaf ≤ vandaag, status Nieuw of Werfreserve.</li>
           <li><b>Bewaartermijn verloopt</b>: bewaren tot binnen 60 dagen.</li>
           <li><b>Alles</b>: voor directie en Team Personeel.</li>
         </ul>
-        <p class="hint">"Mijn domein" kan via een aparte lijst <code>Routering</code> (domein → adjunct) die zowel de meldingen als de weergaven voedt. Eén plek om te wijzigen als een adjunct van domein wisselt.</p>
+        <p class="hint">"Mijn cluster" kan via een aparte lijst <code>Routering</code> (cluster → adjunct) die zowel de meldingen als de weergaven voedt. Eén plek om te wijzigen als een adjunct van cluster wisselt.</p>
       </div>
     </div>
 
@@ -457,7 +457,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
       <h3>Wat verandert ten opzichte van de huidige NT2-lijst</h3>
       <div style="overflow-x:auto"><table class="simple">
         <tr><th>Nu (Werfreserve NT2)</th><th>Voorstel</th></tr>
-        <tr><td>Aparte lijst per domein, manueel aangevuld</td><td>Eén lijst voor alle domeinen, gevuld door het formulier</td></tr>
+        <tr><td>Aparte lijst per cluster, manueel aangevuld</td><td>Eén lijst voor alle clusters, gevuld door het formulier</td></tr>
         <tr><td>Campus, Campus_2, Campus_3</td><td>Eén keuzekolom met meerdere waarden</td></tr>
         <tr><td>NT2 ervaring / NT2 potentieel</td><td>Algemeen: ervaring onderwijs, ervaring volwassenen, potentieel (inschatting adjunct)</td></tr>
         <tr><td>Beschikbaar vanaf als tekst ("sept 26")</td><td>Datumveld, zodat je kan filteren en sorteren</td></tr>
@@ -470,12 +470,12 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
     <div class="panel">
       <h3>Open vragen voor directie</h3>
       <ul class="hex">
-        <li>Welke adjunct hoort bij welk domein (tabel op scherm 3)?</li>
+        <li>Welke adjunct hoort bij welke cluster (tabel op scherm 3)?</li>
         <li>Welk algemeen adres gebruiken we als afzender en voor antwoorden (bv. jobs@ of een no-reply)?</li>
         <li>Komen administratieve en ICT-profielen in dezelfde lijst, met Team Personeel als ontvanger?</li>
         <li>Bewaartermijn: 2 jaar zoals in het voorstel, of korter?</li>
         <li>Taal: we vragen niet naar de moedertaal, wel naar de taal van het diploma en een attest Nederlands. Welk niveau is vereist per functie? Na te vragen bij Team Personeel.</li>
-        <li>Mogen collega's elkaars kandidaten zien over domeinen heen? (Aanbevolen: ja, zo benut je talent breder.)</li>
+        <li>Mogen collega's elkaars kandidaten zien over clusters heen? (Aanbevolen: ja, zo benut je talent breder.)</li>
       </ul>
     </div>
   </div>
@@ -596,7 +596,7 @@ function applyView(list,v){
   return list.filter(c=>v==="alle"||(v==="nieuw"&&c.status==="Nieuw")||(v==="reserve"&&c.status==="Werfreserve")||
    (v==="nu"&&ACTIVE.includes(c.status)&&new Date(c.vanaf)<=TODAY)||(v==="termijn"&&new Date(c.tot)<=in60&&c.status!=="Gearchiveerd"));
 }
-const FGROUPS=[["cluster","Domein",CLUSTERS.map(c=>c[0]),true],["campus","Campus",CAMPUS_F],["status","Status",STATUS.map(s=>s[0])],["functie","Functie",FUNCTIE],["ped","Pedagogisch diploma",["Ja","Bezig","Nee"]],["dag","Kan lesgeven op",["Overdag","Avond","Zaterdag"]]];
+const FGROUPS=[["cluster","Cluster",CLUSTERS.map(c=>c[0]),true],["campus","Campus",CAMPUS_F],["status","Status",STATUS.map(s=>s[0])],["functie","Functie",FUNCTIE],["ped","Pedagogisch diploma",["Ja","Bezig","Nee"]],["dag","Kan lesgeven op",["Overdag","Avond","Zaterdag"]]];
 function renderFilters(){
   $("#filters").innerHTML=FGROUPS.map(([k,l,items,col])=>{
     const shown=k==="cluster"?items.filter(it=>data.some(c=>c.clusters.includes(it))):items;
@@ -637,7 +637,7 @@ function render(full=true){
   const list=filtered();
   const all=data.length,act=data.filter(c=>ACTIVE.includes(c.status)).length,nw=data.filter(c=>c.status==="Nieuw").length;
   $("#stats").innerHTML=`<span><b>${list.length}</b> getoond</span><span><b>${act}</b> actief in de reserve</span><span><b>${nw}</b> nieuw, nog te bekijken</span><span><b>${all}</b> in totaal</span>`;
-  const head=`<tr>${state.match?"<th>Match</th>":""}<th>Kandidaat</th><th>Domein</th><th>Campus</th><th>Ped. dipl.</th><th>Beschikbaar</th><th>Status</th><th>Ingediend</th></tr>`;
+  const head=`<tr>${state.match?"<th>Match</th>":""}<th>Kandidaat</th><th>Cluster</th><th>Campus</th><th>Ped. dipl.</th><th>Beschikbaar</th><th>Status</th><th>Ingediend</th></tr>`;
   $("#tbl").innerHTML=head+(list.length?list.map(c=>{
     const exp=new Date(c.tot)<=new Date(TODAY.getTime()+60*864e5)&&c.status!=="Gearchiveerd";
     return `<tr class="row" tabindex="0" data-id="${c.id}">
@@ -674,7 +674,7 @@ function openDrawer(id){
     <dl class="kv">
       <dt>E-mail</dt><dd>${esc(c.email)}</dd>
       <dt>Woonplaats</dt><dd>${esc(c.woon)||"–"}</dd>
-      <dt>Domein(en)</dt><dd>${c.clusters.map(k=>`<span class="tag"><span class="dot" style="background:${CCOL[k]}"></span>${esc(k)}</span>`).join("")}</dd>
+      <dt>Cluster(s)</dt><dd>${c.clusters.map(k=>`<span class="tag"><span class="dot" style="background:${CCOL[k]}"></span>${esc(k)}</span>`).join("")}</dd>
       <dt>Vakken / modules</dt><dd>${esc(c.vakken)||"–"}</dd>
       <dt>Diploma</dt><dd>${esc(c.diploma)}</dd>
       <dt>Pedagogisch diploma</dt><dd><span class="yn ${c.ped.toLowerCase()}">${esc(c.ped)}</span></dd>
@@ -707,7 +707,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 
 // ---------- meldingen ----------
 function renderRouting(){
-  $("#routing").innerHTML=`<tr><th>Domein</th><th>Melding naar</th></tr>`+CLUSTERS.map(([k,col],i)=>`<tr><td><span class="tag"><span class="dot" style="background:${col}"></span>${esc(k)}</span></td><td><input type="text" id="r${i}" value="${esc(ROUTE[k])}" placeholder="mailadres adjunct" aria-label="Adjunct voor ${esc(k)}"></td></tr>`).join("");
+  $("#routing").innerHTML=`<tr><th>Cluster</th><th>Melding naar</th></tr>`+CLUSTERS.map(([k,col],i)=>`<tr><td><span class="tag"><span class="dot" style="background:${col}"></span>${esc(k)}</span></td><td><input type="text" id="r${i}" value="${esc(ROUTE[k])}" placeholder="mailadres adjunct" aria-label="Adjunct voor ${esc(k)}"></td></tr>`).join("");
   CLUSTERS.forEach(([k],i)=>$("#r"+i).addEventListener("change",e=>{ROUTE[k]=e.target.value;data.forEach(c=>{if(c.status==="Nieuw")c.adj=c.clusters.map(x=>ROUTE[x]||"(nog toe te wijzen)").join(", ")})}));
 }
 function renderMail(c){
@@ -725,7 +725,7 @@ const FIELDS=[
  ["Bron","Keuze","Formulier","ja","Spontaan · Vacature"],
  ["Vacature","Tekst","Formulier / URL","","Vooraf ingevuld via parameter in de vacaturelink"],
  ["Functie(s) met interesse","Meerkeuze","Formulier","ja",FUNCTIE.join(" · ")],
- ["Opleidingsdomein(en)","Keuze, meerdere","Formulier","ja","15 domeinen, = clusters"],
+ ["Cluster(s)","Keuze, meerdere","Formulier","ja","15 clusters; op het formulier heet dit opleidingsdomein"],
  ["Vakken / modules","Tekst (meerdere regels)","Formulier","",""],
  ["Hoogste diploma","Tekst","Formulier","ja",""],
  ["Pedagogisch diploma","Keuze","Formulier","ja","Ja · Bezig · Nee"],
