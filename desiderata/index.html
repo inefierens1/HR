@@ -70,7 +70,7 @@ table.simple td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-ali
 .callout{border-left:4px solid var(--rood);background:var(--surface);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
 
 /* vergelijking */
-table.cmp{border-collapse:collapse;width:100%;min-width:1000px;font-size:.88rem;background:var(--surface)}
+table.cmp{border-collapse:collapse;width:100%;min-width:1140px;font-size:.88rem;background:var(--surface)}
 table.cmp th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-soft);padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;background:var(--surface-2);vertical-align:bottom}
 table.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 table.cmp td.y{color:var(--fg)} table.cmp td.n{color:var(--fg-soft)}
@@ -213,7 +213,7 @@ table.ov tr.sel td{background:var(--info-bg)}
   <div class="intro">
     <span class="who">Basis voor de keuzes in het formulier</span>
     <h2>Van 7 formulieren naar 1</h2>
-    <p>Vier van de zeven bestaande formulieren naast elkaar (ICT, Diploma Secundair, Techniek, Zachte sector), aangevuld met wat de directie op 29 oktober afsprak. De laatste kolom toont wat het uniforme formulier doet. De andere drie formulieren kunnen nog aangevuld worden.</p>
+    <p>Vijf van de zeven bestaande formulieren naast elkaar (ICT, Diploma Secundair, Techniek, Zachte sector, NT2), aangevuld met wat de directie op 29 oktober afsprak. De laatste kolom toont wat het uniforme formulier doet. De andere twee formulieren kunnen nog aangevuld worden.</p>
   </div>
   <div class="scroll" style="border:1px solid var(--line);border-radius:var(--r)"><table class="cmp" id="cmpTbl"></table></div>
   <div class="two" style="margin-top:20px">
@@ -221,8 +221,8 @@ table.ov tr.sel td{background:var(--info-bg)}
       <h3>Wat we overnemen</h3>
       <ul class="hex">
         <li><b>Rooster dag × voormiddag/namiddag/avond</b> (ICT, Techniek). Eén raster met drie standen: héél graag, oké, liever niet.</li>
-        <li><b>Schaal heel graag / oké / liever niet</b> (Diploma Secundair, Techniek, Zachte sector). Overal dezelfde schaal: voor campussen, opleidingen en andere opdrachten.</li>
-        <li><b>Minimum en maximum</b> (ICT, Diploma Secundair). In % van een voltijdse opdracht, omdat elke opleiding haar eigen noemer heeft.</li>
+        <li><b>Schaal heel graag / oké / liever niet</b> (Diploma Secundair, Techniek, Zachte sector, NT2). Overal dezelfde schaal: voor campussen, opleidingen en andere opdrachten.</li>
+        <li><b>Minimum en maximum</b> (ICT, Diploma Secundair, NT2). In % van een voltijdse opdracht, omdat elke opleiding haar eigen noemer heeft.</li>
         <li><b>Andere opdracht</b> (Diploma Secundair vroeg naar de reden bij "niet"). Nu een gerichte vraag: combineer je met een andere opdracht, en wanneer?</li>
         <li><b>Coördinatie en andere taken</b> (Diploma Secundair). Uitgebreid naar alle clusters.</li>
         <li><b>Voorkeur uurrooster</b> bij 10/20 of meer (Diploma Secundair). Algemeen gemaakt.</li>
@@ -237,6 +237,7 @@ table.ov tr.sel td{background:var(--info-bg)}
         <li><b>Verlofstelsel als vaste vraag.</b> Nu drie verschillende formuleringen; verwijzing naar Team Personeel.</li>
         <li><b>Clusterspecifieke vragen</b> staan in een apart blok dat enkel verschijnt voor collega's van die cluster.</li>
         <li><b>Groei en ontwikkeling</b> hoort in het POP, niet in de desiderata.</li>
+        <li><b>Eén bevraging in plaats van twee.</b> NT2 vraagt nu eerst beschikbaarheid en na de paasvakantie apart de modules. Het uniforme formulier vraagt alles in één keer, tegen 31 maart.</li>
       </ul>
     </div>
   </div>
@@ -442,8 +443,9 @@ const CMP=[
  ["Voorkeur uurrooster","–","Bij ≥ 10/20","–","Vanaf halftijdse opdracht",0],
  ["Clusterspecifiek","–","Verlengde module, geletterdheid","–","Apart blok, enkel voor die cluster",0],
  ["Opmerking / suggestie","Gevraagd","Gevraagd","Gevraagd","Gevraagd",0]];
+const NT={"Naam en e-mail":"Voornaam en familienaam","Voorkeur campus / lesplaats":"Heel graag / oké voor mij / liever niet, per lesplaats (Noord, Tervuren/Hoeilaart, Halle/Rode)","Momenten waarop je niet kan":"Aankruisen per dagdeel (ma VM … za VM)","Reden waarom niet":"In de vraag (hobby, andere beroepsactiviteit, opleiding)","Volume":"Min/max in twintigsten, op jaarbasis","Verlofstelsel":"Correcte benaming en aantal uren","Opleidingen / cursussen":"Aparte bevraging na de paasvakantie","Andere cluster":"Open vraag","Clusterspecifiek":"Kandidaat voor woensdagnamiddag en zaterdagvoormiddag (ja/nee)","Opmerking / suggestie":"Gevraagd"};
 const ZS={"Officiële standplaats":"Gevraagd","Voorkeur campus / lesplaats":"Heel graag / oké voor mij / liever niet","Momenten waarop je niet kan":"Open vraag (verplicht)","Momenten waarop je graag wil":"Per dag: VM, NM, AV of een combinatie","Reden waarom niet":"In dezelfde open vraag (opleiding, andere beroepsactiviteit)","Verlofstelsel":"Gevraagd","Opleidingen / cursussen":"Schaal per opleiding","Opleidingen liever niet meer":"Via schaal","Ideale modules":"Open vraag: welke modules","Andere cluster":"Mode, Koken en Zorg in één lijst"};
-$("#cmpTbl").innerHTML=`<tr><th>Thema</th><th>ICT</th><th>Diploma Secundair</th><th>Techniek</th><th>Zachte sector</th><th>Uniform formulier</th></tr>`+CMP.map(r=>{const v=[r[1],r[2],r[3],ZS[r[0]]||"–"];return`<tr><td><b>${esc(r[0])}</b></td>${v.map(x=>`<td class="${x==="–"?"n":"y"}"><span class="mk ${x==="–"?"n":"y"}">${x==="–"?"–":"✓"}</span>${x==="–"?"":esc(x)}</td>`).join("")}<td class="dec">${r[5]?`<span class="lbl-dir">afgesproken op directiedag</span>`:""}${esc(r[4])}</td></tr>`}).join("");
+$("#cmpTbl").innerHTML=`<tr><th>Thema</th><th>ICT</th><th>Diploma Secundair</th><th>Techniek</th><th>Zachte sector</th><th>NT2</th><th>Uniform formulier</th></tr>`+CMP.map(r=>{const v=[r[1],r[2],r[3],ZS[r[0]]||"–",NT[r[0]]||"–"];return`<tr><td><b>${esc(r[0])}</b></td>${v.map(x=>`<td class="${x==="–"?"n":"y"}"><span class="mk ${x==="–"?"n":"y"}">${x==="–"?"–":"✓"}</span>${x==="–"?"":esc(x)}</td>`).join("")}<td class="dec">${r[5]?`<span class="lbl-dir">afgesproken op directiedag</span>`:""}${esc(r[4])}</td></tr>`}).join("");
 
 // ---------- 2. formulier ----------
 // noemer per opleiding (omzendbrief VWO/2010/01): voorbeeldwaarden per cluster
