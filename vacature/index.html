@@ -126,6 +126,11 @@ fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--
 .src-tag{background:var(--neutral-bg);color:var(--fg-soft)}
 .std p{max-width:80ch}
 .prev a{color:var(--info)}
+.webgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.web .prev{font-size:.95rem;line-height:1.55}
+.bsrow{display:flex;flex-wrap:wrap;gap:6px}
+.bsdot{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--fg-soft)}
+.bsdot::before{content:"";width:10px;height:11px;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 </style>
 <header class="top">
   <div class="wrap">
@@ -138,7 +143,8 @@ fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--
       <a href="#opmaken">1 · Vacature opmaken</a>
       <a href="#stappen">2 · Stappenplan</a>
       <a href="#teksten">3 · Standaardteksten</a>
-      <a href="#specificatie">4 · Specificatie en open vragen</a>
+      <a href="#website">4 · Website</a>
+      <a href="#specificatie">5 · Specificatie en open vragen</a>
     </nav>
   </div>
 </header>
@@ -156,7 +162,7 @@ fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--
     <form class="panel vin" id="vin" novalidate>
       <div class="vinhead"><h3>Gegevens van deze vacature</h3><button type="button" class="small ghost" id="vFill">Vul voorbeeld in</button></div>
       <div class="f"><label for="vType">Functie</label>
-        <select id="vType"><option value="lkr">Lesgever</option><option value="adm">Administratief medewerker</option><option value="ict">ICT-medewerker</option></select>
+        <select id="vType"><option value="lkr">Leerkracht</option><option value="adm">Administratief medewerker</option><option value="ict">ICT-medewerker</option></select>
         <span class="hint" id="vTypeNote"></span></div>
       <div class="f"><label for="vCluster">Cluster</label><select id="vCluster"></select></div>
       <div class="f"><label for="vOpl">Opleiding</label><input type="text" id="vOpl" placeholder="bv. Nederlands voor anderstaligen"></div>
@@ -170,6 +176,9 @@ fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--
         <button type="button" class="small" id="opdrAdd">+ Opdracht toevoegen</button>
       </fieldset>
 
+      <div class="f"><label for="vDigi">Digitaal en online lesgeven</label>
+        <select id="vDigi"><option value="">Niet vermelden</option><option value="digi">Digitale vaardigheden zijn belangrijk</option><option value="online">Lessen (deels) online of gecombineerd</option></select>
+        <span class="hint">Enkel als het voor deze opleiding geldt.</span></div>
       <div class="f"><label for="vDiploma">Gevraagd diploma</label><input type="text" id="vDiploma" placeholder="bv. bachelor of master taal- en letterkunde"></div>
       <div class="f"><label for="vProfiel">Link opleidingsprofiel</label><input type="text" id="vProfiel" placeholder="https://…"></div>
       <div class="f"><label for="vContact">Contactpersoon voor vragen</label><input type="text" id="vContact" placeholder="bv. Anja Welkenhuysen, adjunct-directeur"></div>
@@ -224,6 +233,15 @@ fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--
 </section>
 
 <!-- ============ 4. SPEC ============ -->
+<section id="v-website" hidden>
+  <div class="intro">
+    <span class="who">Voor de website · af te stemmen met Team Communicatie</span>
+    <h2>Twee teksten over ons onderwijs</h2>
+    <p>Een voorstel voor twee korte teksten over onze visie en de zes bouwstenen: een voor wie bij ons wil lesgeven, een voor cursisten. Kopieer ze en pas ze gerust aan.</p>
+  </div>
+  <div class="webgrid" id="webTexts"></div>
+</section>
+
 <section id="v-specificatie" hidden>
   <div class="intro">
     <span class="who">Voor de collega ICT en de directie</span>
@@ -289,10 +307,12 @@ const STD={
   "Ons motto is Leer en beleef. Cursisten leren bij ons niet alleen, ze passen het meteen toe in hun werk en hun leven. Daarvoor bouwen we samen aan zes bouwstenen: we werken kwaliteitsvol, zorgzaam, levensecht, betrokken, samen en innovatief."]},
  verwacht:{t:"Naast je lesopdracht",src:"Ariane",intro:"Naast je lesopdracht verwachten we dat je:",li:[
   "samenwerkt met collega's en expertise deelt;","deelneemt aan overleg- en professionaliseringsmomenten;","bijdraagt aan de kwaliteitsvolle uitbouw van de opleiding;","openstaat voor vernieuwing en levenslang leren;","mee bouwt aan een positieve leeromgeving voor cursisten."]},
- pedag:{t:"Pedagogisch diploma",src:"voorstel",p:["Heb je nog geen pedagogisch diploma? Geen probleem: je bent bereid het te behalen, en wij ondersteunen je daarbij."]},
+ pedag:{t:"Pedagogisch diploma",src:"voorstel",p:["Heb je nog geen pedagogisch diploma? Dan ben je bereid om dat tijdens je opdracht te behalen."]},
+ digi:{t:"Digitale vaardigheden (enkel als het van toepassing is)",src:"voorstel",p:["Je werkt vlot met digitale tools en zet ze in om je cursisten te laten leren, bijvoorbeeld in Teams."]},
+ online:{t:"Online of gecombineerd lesgeven (enkel als het van toepassing is)",src:"voorstel",p:["In deze opleiding geef je (deels) online of gecombineerd les. Je bent bereid om online les te geven en werkt vlot met digitale tools zoals Teams."]},
  aanbod:{t:"Wat mag je van ons verwachten?",src:"Ariane",li:[
-  "Een warme en professionele werkomgeving waar samenwerking centraal staat.","Een enthousiast team van collega's waarop je kunt rekenen.","Begeleiding en ondersteuning bij je opstart, met aandacht voor een sterke aanvangsbegeleiding voor nieuwe lesgevers.","Professionele ruimte om vanuit je eigen expertise mee vorm te geven aan kwaliteitsvol volwassenenonderwijs.","Gemotiveerde cursisten die bewust kiezen voor levenslang leren.","Verloning volgens de geldende loonbarema's van het Departement Onderwijs van de Vlaamse Gemeenschap.","Fietsvergoeding en volledige terugbetaling van het woon-werkverkeer met het openbaar vervoer.","Je geniet van de voordelen die verbonden zijn aan de Lerarenkaart."]},
- sol:{t:"Hoe solliciteren?",src:"voorstel",p:["Solliciteer via ons online formulier. Daar laad je meteen je cv en motivatiebrief op. Je sollicitatie komt rechtstreeks bij de adjunct-directeur van de opleiding, die de kandidaten uitnodigt voor een gesprek.","Ook als je nu niet gekozen wordt, bewaren we je gegevens (met jouw toestemming) in onze wervingsreserve. Zo kunnen we je contacteren voor een volgende opdracht."]}
+  "Een warme en professionele werkomgeving waar samenwerking centraal staat.","Een enthousiast team van collega's waarop je kunt rekenen.","Begeleiding en ondersteuning bij je opstart, met aandacht voor een sterke aanvangsbegeleiding voor nieuwe leerkrachten.","Professionele ruimte om vanuit je eigen expertise mee vorm te geven aan kwaliteitsvol volwassenenonderwijs.","Gemotiveerde cursisten die bewust kiezen voor levenslang leren.","Verloning volgens de geldende loonbarema's van het Departement Onderwijs van de Vlaamse Gemeenschap.","Fietsvergoeding en volledige terugbetaling van het woon-werkverkeer met het openbaar vervoer.","Je geniet van de voordelen die verbonden zijn aan de Lerarenkaart."]},
+ sol:{t:"Hoe solliciteren?",src:"voorstel",p:["Solliciteer via ons online formulier. Daar laad je meteen je cv en motivatiebrief op. Je sollicitatie komt rechtstreeks bij de adjunct-directeur van de opleiding, die de kandidaten uitnodigt voor een gesprek.","Wil je ook in aanmerking komen voor andere opdrachten bij Crescendo CVO? Dan kan je in het formulier aanvinken dat we je gegevens bewaren in onze wervingsreserve."]}
 };
 const VAARD=["Coachen","Digitaal denken","Inleving","Samenwerken","Klantgericht","Plannen en organiseren"];
 const COMP=["Leermiddelen uitwerken","Lessen voorbereiden","Leerprocessen differentiëren","Leerresultaten evalueren","Werkadministratie bijhouden"];
@@ -316,7 +336,7 @@ function renderOpdr(){
 $("#opdrAdd").onclick=()=>{opdr.push({mod:"",campus:"",wanneer:"",omvang:"",periode:""});renderOpdr();render();$(`#om${opdr.length-1}`).focus()};
 let titelTouched=false;
 $("#vTitel").addEventListener("input",()=>{titelTouched=true;render()});
-["#vType","#vCluster","#vOpl","#vVak","#vSoort","#vDiploma","#vProfiel","#vContact","#vMail"].forEach(s=>$(s).addEventListener("input",render));
+["#vType","#vCluster","#vOpl","#vVak","#vSoort","#vDigi","#vDiploma","#vProfiel","#vContact","#vMail"].forEach(s=>$(s).addEventListener("input",render));
 
 $("#vFill").onclick=()=>{
   $("#vType").value="lkr";$("#vCluster").value="NT2";$("#vOpl").value="Nederlands voor anderstaligen (NT2)";$("#vVak").value="taalonderwijs";$("#vSoort").value="verv";
@@ -347,11 +367,11 @@ const S=k=>STD[k];
 
 function data(){
   return{type:$("#vType").value,cl:$("#vCluster").value,opl:$("#vOpl").value.trim(),vak:$("#vVak").value.trim(),soort:$("#vSoort").value,
-    dip:$("#vDiploma").value.trim(),prof:$("#vProfiel").value.trim(),contact:$("#vContact").value.trim(),mail:$("#vMail").value.trim()};
+    dip:$("#vDiploma").value.trim(),digi:$("#vDigi").value,prof:$("#vProfiel").value.trim(),contact:$("#vContact").value.trim(),mail:$("#vMail").value.trim()};
 }
 function titelVoorstel(d){
   const camp=[...new Set(opdr.map(o=>o.campus).filter(Boolean))];
-  const rol=d.type==="lkr"?"Lesgever":d.type==="adm"?"Administratief medewerker":"ICT-medewerker";
+  const rol=d.type==="lkr"?"Leerkracht":d.type==="adm"?"Administratief medewerker":"ICT-medewerker";
   return `${rol} ${d.opl||d.cl}${camp.length?" – campus "+camp.join(" / "):""}`;
 }
 function solLink(d,titel){return `${WR}?vac=${encodeURIComponent(titel)}&cl=${encodeURIComponent(d.cl)}#formulier`}
@@ -371,11 +391,11 @@ function fields(){
     list:[`Type contract: ${d.soort==="verv"?"tijdelijk, contract van bepaalde duur":"volgens de opdracht; vast enkel als het om vacante uren gaat"}`,"Deeltijds of voltijds, en het aantal uren per week, zoals in de opdracht","Dagwerk of avondwerk, zoals in de opdracht",`Vereiste studies: ${d.dip||"[diploma]"}, of gelijkwaardig door ervaring`,"Talenkennis: Nederlands (zeer goed). Andere talen enkel als ze echt nodig zijn.","Werkervaring: geen ervaring vereist, tenzij echt nodig"]});
   F.push({id:"omschr",n:"Functieomschrijving",kind:"copy",tip:"Vrij veld. Standaardtekst + jouw opdracht.",
     out:block([{h:"Over Crescendo CVO"},{p:[S("over").p[0]]},{p:[S("over").p[1]]},{p:[S("visie").p[0]]},
-      {h:"Jouw uitdaging"},{p:["Voor onze opleiding ",val(d.opl,"opleiding"),camps.length?` op campus ${camps.join(" en ")}`:"",` zoeken we een enthousiaste ${d.type==="lkr"?"lesgever":d.type==="adm"?"administratieve collega":"ICT-collega"}${d.soort==="verv"?" voor een tijdelijke vervanging":""}.`]},
+      {h:"Jouw uitdaging"},{p:["Voor onze opleiding ",val(d.opl,"opleiding"),camps.length?` op campus ${camps.join(" en ")}`:"",` zoeken we een enthousiaste ${d.type==="lkr"?"leerkracht":d.type==="adm"?"administratieve collega":"ICT-collega"}${d.soort==="verv"?" voor een tijdelijke vervanging":""}.`]},
       {p:["Heb jij affiniteit met ",val(d.vak,"vakgebied")," en zet je die kennis graag in om anderen te laten groeien? Dan ben jij misschien de collega die we zoeken."]},
       {h:"Wat neem je op?"},...opdrItems])});
   F.push({id:"profiel",n:"Profiel",kind:"copy",tip:"Vrij veld. Wat we verwachten naast de lesopdracht, met de link naar het opleidingsprofiel.",
-    out:block([{p:["Je hebt een diploma ",val(d.dip,"diploma"),", of gelijkwaardige ervaring. Je hebt een zeer goede kennis van het Nederlands."]},{p:[S("pedag").p[0]]},
+    out:block([{p:["Je hebt een diploma ",val(d.dip,"diploma"),", of gelijkwaardige ervaring. Je hebt een zeer goede kennis van het Nederlands."]},{p:[S("pedag").p[0]]},...(d.digi?[{p:[S(d.digi==="online"?"online":"digi").p[0]]}]:[]),
       {p:[S("verwacht").intro]},{li:S("verwacht").li.map(x=>[x])},
       {p:["Meer informatie over de inhoud en doelen van deze opleiding vind je in het opleidingsprofiel: ",val(d.prof,"link opleidingsprofiel")]}])});
   F.push({id:"vaard",n:"Persoonlijke vaardigheden",kind:"pick",tip:"Keuzelijst op de VDAB-site. Vink altijd deze zes aan, niet meer.",list:VAARD});
@@ -440,7 +460,25 @@ $("#stdTexts").innerHTML=Object.values(STD).map(s=>`<div class="panel std"><div 
  `<div class="panel std"><b>Vaste selectie persoonlijke vaardigheden</b><div class="chips">${VAARD.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><b>Vaste selectie competenties</b><div class="chips">${COMP.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`;
 
 // ---------- routing ----------
-const V=["opmaken","stappen","teksten","specificatie"];
+const BC={Kwaliteitsvol:"#97b4ae",Zorgzaam:"#738fb2",Levensecht:"#d27875",Betrokken:"#cec884",Samen:"#93a46a",Innovatief:"#a77864"};
+const WEB=[
+ {id:"lkr",doel:"Voor kandidaat-leerkrachten",titel:"Lesgeven bij Crescendo CVO",
+  intro:["Bij Crescendo CVO leren volwassenen voor hun job, voor een diploma of gewoon omdat ze graag bijleren. Als leerkracht maak je dat verschil, elke les opnieuw. Je cursisten komen met hun eigen verhaal, ervaring en tempo. Je vertrekt van wat ze al kunnen en helpt hen verder.","We werken vanuit zes bouwstenen. Je ziet ze terug in je lessen en in ons team:"],
+  bs:[["Kwaliteitsvol","je werkt doelgericht. Cursisten weten waar ze naartoe werken en krijgen onderweg feedback."],["Zorgzaam","je houdt rekening met verschillen en zorgt dat iedereen kan meedoen."],["Levensecht","wat cursisten leren, passen ze meteen toe in hun werk en hun leven."],["Betrokken","je helpt cursisten om hun eigen leren in handen te nemen."],["Samen","je werkt samen met collega's in je vakgroep en deelt wat werkt."],["Innovatief","je durft nieuwe dingen te proberen, ook digitaal."]],
+  slot:["Je staat er niet alleen voor. Als nieuwe leerkracht krijg je begeleiding bij je start.","Zin om mee te bouwen aan sterk volwassenenonderwijs? Bekijk onze vacatures of stel je kandidaat voor onze wervingsreserve."]},
+ {id:"cur",doel:"Voor cursisten · eenvoudige taal",titel:"Zo leer je bij Crescendo CVO",
+  intro:["Bij ons leer je als volwassene. Je leert voor je werk, voor een diploma of voor jezelf.","Wat mag je van ons verwachten?"],
+  bs:[["Kwaliteitsvol","Duidelijke lessen. Je weet altijd wat je leert en waarom. Je krijgt tips om beter te worden."],["Zorgzaam","Aandacht voor jou. Iedereen leert anders. Je leerkracht houdt daar rekening mee. Heb je hulp nodig? Vraag het gerust."],["Levensecht","Leren voor het echte leven. Wat je leert, kan je meteen gebruiken: thuis, op je werk of in je buurt."],["Betrokken","Zelf aan de slag. Je leert je eigen leren plannen. Je leerkracht helpt je daarbij."],["Samen","Samen leren. Je leert met en van andere cursisten."],["Innovatief","Nieuwe manieren van leren. Je leert in de klas, online of allebei."]],
+  slot:["Ons motto is Leer en beleef. Je leert niet alleen met je hoofd, maar ook door te doen."]}];
+function webOut(w){const cur=w.id==="cur";
+  const li=w.bs.map(([b,t])=>cur?{h:b,t}:{h:b,t:": "+t});
+  const html=`<p><b>${esc(w.titel)}</b></p>`+w.intro.map(p=>`<p>${esc(p)}</p>`).join("")+"<ul>"+li.map(x=>cur?`<li><b>${esc(x.t.split(". ")[0])}.</b> ${esc(x.t.split(". ").slice(1).join(". "))}</li>`:`<li><b>${esc(x.h)}</b>${esc(x.t)}</li>`).join("")+"</ul>"+w.slot.map(p=>`<p>${esc(p)}</p>`).join("");
+  const text=[w.titel,"",...w.intro.flatMap(p=>[p,""]),...li.map(x=>"• "+(cur?x.t:x.h+x.t)),"",...w.slot.flatMap(p=>[p,""])].join("\n").trim();
+  return{html,text}}
+$("#webTexts").innerHTML=WEB.map(w=>{const o=webOut(w);return`<article class="vf web"><div class="fh"><div style="flex:1;min-width:0"><span class="sugg-tag">voorstel</span><div class="hint" style="margin-top:4px">${esc(w.doel)}</div></div><button type="button" class="small primary" data-web="${w.id}">Kopieer</button></div>
+  <div class="prev">${o.html}</div><div class="bsrow">${w.bs.map(([b])=>`<span class="bsdot" style="--c:${BC[b]}">${b}</span>`).join("")}</div></article>`}).join("");
+$$("[data-web]").forEach(b=>b.onclick=()=>{const o=webOut(WEB.find(w=>w.id===b.dataset.web));copyRich(o.html,o.text).then(ok=>{toast(ok?"Gekopieerd":"Kopiëren lukt hier niet. Selecteer de tekst en kopieer met Ctrl+C.");if(ok){b.textContent="✓ Gekopieerd";b.classList.remove("primary")}})});
+const V=["opmaken","stappen","teksten","website","specificatie"];
 function route(){const h=(location.hash||"#opmaken").slice(1),v=V.includes(h)?h:"opmaken";
   V.forEach(x=>$("#v-"+x).hidden=x!==v);
   $$("nav.tabs a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
