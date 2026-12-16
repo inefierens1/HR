@@ -186,7 +186,6 @@ fieldset.opdr legend{font-weight:700;font-size:.92rem;padding:0 4px;color:var(--
     </form>
 
     <div class="vout">
-      <div class="progress" id="progress"></div>
       <div id="fields"></div>
     </div>
   </div>
@@ -420,7 +419,7 @@ function render(){
   $("#fields").innerHTML=F.map((f,i)=>{
     const head=`<div class="fh"><span class="fn">${i+1}</span><div style="flex:1;min-width:0"><b>${esc(f.n)}</b><div class="hint">${esc(f.tip)}</div></div>
       ${f.kind==="copy"?`${f.out.missing?`<span class="miss">${f.out.missing} nog in te vullen</span>`:""}<button type="button" class="small ${done.has(f.id)?"":"primary"}" data-copy="${f.id}">${done.has(f.id)?"✓ Gekopieerd":"Kopieer"}</button>`:
-        `<button type="button" class="small" data-done="${f.id}" aria-pressed="${done.has(f.id)}">${done.has(f.id)?"✓ Gedaan":"Markeer als gedaan"}</button>`}</div>`;
+        ""}</div>`;
     let body="";
     if(f.kind==="copy")body=`<div class="prev">${f.out.html}</div>`;
     if(f.kind==="pick")body=`<div class="chips">${f.list.map(x=>`<span class="chip">✓ ${esc(x)}</span>`).join("")}</div>`;
@@ -428,11 +427,8 @@ function render(){
     if(f.kind==="mail"){const sub=`Nieuwe vacature: ${f.titel}`,bodyTxt=`Dag Team Communicatie,\n\nDeze vacature staat online op de VDAB-site:\n[plak hier de link]\n\nWillen jullie ze op de website zetten, met een rechtstreekse link? Sociale media en LinkedIn mogen ook.\n\nDank je!`;
       body=`<ul class="hex"><li>Mail de link naar <b>communicatie@crescendo-cvo.be</b> (gedeelde mailbox, ook als Ariane afwezig is).</li><li>Team Communicatie plaatst de vacature op de website, en eventueel op sociale media en LinkedIn.</li><li>Intern: pushbericht op SharePoint.</li></ul>
        <a class="btn" href="mailto:communicatie@crescendo-cvo.be?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(bodyTxt)}">Mail opstellen</a>`}
-    return`<article class="vf ${done.has(f.id)?"isdone":""}" id="f-${f.id}">${head}${body}</article>`}).join("");
+    return`<article class="vf" id="f-${f.id}">${head}${body}</article>`}).join("");
   $$("[data-copy]").forEach(b=>b.onclick=()=>{const f=F.find(x=>x.id===b.dataset.copy);copyRich(f.out.html,f.out.text).then(ok=>{if(ok){done.add(f.id);render();toast(f.out.missing?"Gekopieerd. Let op: er staan nog [velden] in.":"Gekopieerd. Plak het in de VDAB.")}else toast("Kopiëren lukt hier niet. Selecteer de tekst en kopieer met Ctrl+C.")})});
-  $$("[data-done]").forEach(b=>b.onclick=()=>{const id=b.dataset.done;done.has(id)?done.delete(id):done.add(id);render()});
-  $("#progress").innerHTML=`<div class="bar"><i style="width:${done.size/F.length*100}%"></i></div><span><b>${done.size}/${F.length}</b> velden klaar</span><button type="button" class="small ghost" id="reset">Opnieuw beginnen</button>`;
-  $("#reset").onclick=()=>{done.clear();render()};
 }
 async function copyRich(html,text){
   try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);return true}}catch(e){}
