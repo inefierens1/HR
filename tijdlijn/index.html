@@ -329,6 +329,17 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
 .qph b{display:block;color:var(--title);margin-bottom:2px}
 .qph small{display:block;color:var(--fg-soft);margin-bottom:8px}
 .qph ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+
+.kader{border-left:4px solid var(--hex);background:var(--surface-2);padding:10px 14px;border-radius:4px}
+.sporen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.spoor{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.spoor p{margin:0;font-size:.9rem}
+.sn{align-self:flex-start;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2);padding:2px 8px;border-radius:999px;color:var(--fg-soft)}
+.blokken{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.blok{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
+.blok p{margin:0 0 8px;font-size:.92rem}.blok p:last-child{margin-bottom:0}
+.bronnen ul{margin:0 0 6px;padding-left:18px;font-size:.9rem}
+.bronnen a{overflow-wrap:anywhere}
 </style>
 
 <header class="top">
@@ -404,7 +415,7 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
         <p>Je volgt het POP in vier stappen hieronder: zelfreflectie, coachingsgesprek, aan de slag en terugblik.</p>
         <ul class="hex"><li>Je kolom van het kompas hangt af van je functie</li><li>1 of 2 groeidoelen, niet meer</li><li>Je plant het gesprek zelf in de agenda van je coach</li></ul></div>
     </div>
-    <details class="budget"><summary><b>Tijdsbudget: hoeveel tijd vraagt dit van een lesgever per jaar?</b></summary>
+    <details class="budget"><summary><b>Tijdsbudget: hoeveel tijd vraagt dit van een leerkracht per jaar?</b></summary>
       <div class="scroll"><table class="simple"><tr><th>Wat</th><th>Wanneer</th><th>Starter, zij-instromer</th><th>Vanaf jaar 2</th></tr>
         <tr><td>POP: zelfreflectie</td><td>sept – okt</td><td>–</td><td>20 min</td></tr>
         <tr><td>Coachingsgesprek plannen en voeren</td><td>okt</td><td>–</td><td>35 min</td></tr>
@@ -432,7 +443,7 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
   </div>
   <p class="hint" style="margin:-6px 0 18px">* Voorstel, te beslissen op de directiedag van 5 januari (P4). Klik op stap 1 of 2 om te zien wat jij of je coach invult. Coaches vinden de rubriek en coachende vragen in het tabblad <a href="#coaches">Coaches</a>.</p>
   <div class="tlbar">
-    <div class="f" style="min-width:240px"><label for="pFunc">Mijn functie</label><select id="pFunc"><option value="lk">Lesgever</option><option value="oc">Opleidingscoördinator (geeft ook les)</option><option value="ad">Adjunct-directeur</option></select></div>
+    <div class="f" style="min-width:240px"><label for="pFunc">Mijn functie</label><select id="pFunc"><option value="lk">Leerkracht</option><option value="oc">Opleidingscoördinator (geeft ook les)</option><option value="ad">Adjunct-directeur</option></select></div>
     <div class="seg" role="group" aria-label="Welke scores">
       <button data-pbron="zelf" aria-pressed="true">Stap 1 · mijn zelfreflectie</button>
       <button data-pbron="gesprek" aria-pressed="false">Stap 2 · na het coachingsgesprek</button>
@@ -473,7 +484,7 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
     <div class="intro" style="margin-top:36px">
       <span class="who">Om samen te beslissen</span>
       <h2 id="vizTitle">Welke weergave kiezen we voor het POP?</h2>
-      <p>Vier manieren om dezelfde zelfreflectie te tonen, onder elkaar. Ze gebruiken allemaal dezelfde fictieve scores van één lesgever op de zes bouwstenen, alsof alle kompassen al klaar zijn. Zo vergelijk je de weergave, niet de cijfers.</p>
+      <p>Vier manieren om dezelfde zelfreflectie te tonen, onder elkaar. Ze gebruiken allemaal dezelfde fictieve scores van één leerkracht op de zes bouwstenen, alsof alle kompassen al klaar zijn. Zo vergelijk je de weergave, niet de cijfers.</p>
     </div>
     <div id="vizList" style="display:flex;flex-direction:column;gap:20px"></div>
   </section>
@@ -493,7 +504,7 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
   <div class="kpis" id="tKpi"></div>
   <div class="panel" style="margin-top:16px">
     <h3>Noden per bouwsteen en kompasvraag</h3>
-    <p class="hint">Percentage lesgevers op "nog niet" of "soms" in de kolom "In de klas". Hoe donkerder, hoe groter de nood.</p>
+    <p class="hint">Percentage leerkrachten op "nog niet" of "soms" in de kolom "In de klas". Hoe donkerder, hoe groter de nood.</p>
     <div class="scroll"><div class="hm" id="tHeat"></div></div>
   </div>
   <div class="two" style="margin-top:20px">
@@ -529,7 +540,7 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
     </div>
     <div class="panel">
       <h3>Kalibratie-oefening: scoren jullie hetzelfde?</h3>
-      <p class="hint" style="margin:0">Fictieve uitspraken van lesgevers. Kies eerst zelf een niveau, dan zie je het voorstel volgens de rubriek. In de vorming doet iedereen dit eerst alleen en vergelijkt dan.</p>
+      <p class="hint" style="margin:0">Fictieve uitspraken van leerkrachten. Kies eerst zelf een niveau, dan zie je het voorstel volgens de rubriek. In de vorming doet iedereen dit eerst alleen en vergelijkt dan.</p>
       <div class="cases" id="cases"></div>
     </div>
     <div class="two">
@@ -586,10 +597,10 @@ table.rub td:first-child{font-weight:700;white-space:nowrap}
         <h3>POP: gegevens</h3>
         <ul class="hex">
           <li>Per medewerker per schooljaar één POP-item.</li>
-          <li>Per kompasvraag een niveau (nog niet, soms, vast in mijn praktijk, ik help anderen), enkel voor de kolom(men) van de eigen functie: lesgever = in de klas, coördinator = in de klas en in de opleiding, adjunct = in het centrum. Telkens twee keer: zelfreflectie en na het gesprek.</li><li>Voor leidinggevenden ook een niveau per uitspraak uit de visietekst personeelsbeleid.</li>
+          <li>Per kompasvraag een niveau (nog niet, soms, vast in mijn praktijk, ik help anderen), enkel voor de kolom(men) van de eigen functie: leerkracht = in de klas, coördinator = in de klas en in de opleiding, adjunct = in het centrum. Telkens twee keer: zelfreflectie en na het gesprek.</li><li>Voor leidinggevenden ook een niveau per uitspraak uit de visietekst personeelsbeleid.</li>
           <li>Per groeidoel: as, doel, acties met leervorm (leerpad van de bouwsteen, vakgroep-intervisie, externe nascholing, collegiaal leren), timing.</li>
           <li>Overzicht als kompasrij: per bouwsteen één zeshoek per kompasvraag, ingekleurd volgens niveau, in de kleur van de bouwsteen. Geen spinnenweb.</li>
-          <li><b>Toegang:</b> de medewerker en zijn leidinggevende of coach. De adjunct ziet in Teamnoden de POP's van de lesgevers van zijn eigen cluster(s). Andere adjuncten zien die niet.</li>
+          <li><b>Toegang:</b> de medewerker en zijn leidinggevende of coach. De adjunct ziet in Teamnoden de POP's van de leerkrachten van zijn eigen cluster(s). Andere adjuncten zien die niet.</li>
           <li><b>Teamnoden op centrumniveau:</b> enkel gemiddelden en verdelingen, nooit namen. Een groep van minder dan 5 ingevulde POP's wordt niet apart getoond.</li>
           <li>De kompassen (vraag × kolom) en de visieteksten in een aparte lijst, zodat bouwsteenteams en directie ze zelf bijwerken. Een bouwsteen zonder kompas toont "kompas in opmaak".</li>
           <li><b>Verslag coachingsgesprek:</b> wordt automatisch opgebouwd uit het POP (zelfreflectie, inschatting na het gesprek, groeidoelen) en aangevuld met gespreksnotities van de coach. Download als Word-bestand. Naar de HR-tool: manueel opladen als bijlage, of automatisch via Power Automate als de HR-tool dat toelaat. Na te vragen bij ICT.</li>
@@ -625,50 +636,63 @@ const ST={ok:["s-ok","bestaat"],proto:["s-proto","prototype klaar"],dev:["s-dev"
 // ---------------- tijdlijn ----------------
 const STAGES=[
  {n:"Werving en selectie",pr:"Praktijk 1 · P1",why:"Een transparant en objectief aanwervingsbeleid. We omarmen talent en diversiteit en hebben duidelijke criteria voor diploma, ervaring, motivatie en competenties.",
-  f:[{t:"Vacature via VDAB",st:"dev",w:"VDAB + website",who:"Adjunct, Team Communicatie",d:"Draaiboek met standaardteksten vanuit de 6 bouwstenen.",own:"Ariane",me:["na","Kwam via spontane sollicitatie"]},
+  f:[{t:"Vacature opmaken (VDAB)",st:"proto",w:"VDAB + website",who:"Adjunct, Team Communicatie",d:"Standaardteksten vanuit de 6 bouwstenen, veld per veld kopiëren naar de VDAB, met link naar het sollicitatieformulier.",own:"Ariane",link:"vacature/",me:["na","Kwam via spontane sollicitatie"]},
      {t:"Formulier wervingsreserve",st:"proto",w:"Personeelsdatabank",who:"Kandidaat, adjunct",d:"Spontane sollicitatie of reactie op vacature, met CV en motivatiebrief en melding aan de juiste adjunct.",own:"Ine & Marijke",link:"wervingsreserve/",me:["done","Ingediend 17 aug 2026"]},
-     {t:"Leidraad sollicitatiegesprek lesgevers",st:"dev",w:"SharePoint",who:"Twee adjuncten",d:"Minstens één vraag per bouwsteen, heldere criteria.",own:"Anja & Nathalie",me:["done","Gesprek 4 sept 2026"]},
+     {t:"Leidraad sollicitatiegesprek leerkrachten",st:"dev",w:"SharePoint",who:"Twee adjuncten",d:"Minstens één vraag per bouwsteen, heldere criteria.",own:"Anja & Nathalie",me:["done","Gesprek 4 sept 2026"]},
      {t:"Leidraad andere profielen",st:"dev",w:"SharePoint",who:"Adjunct",d:"Voor administratieve en ICT-profielen en zij-instromers.",own:"Marijke",me:["na","Niet van toepassing"]}]},
  {n:"Onthaal en start",pr:"Praktijk 2 · P1 + P3",why:"Elke nieuwe medewerker wordt aangeworven voor een bepaalde opdracht en krijgt een warm onthaal en begeleiding.",
   f:[{t:"Nieuwe onboarding (startformulier)",st:"proto",w:"Personeelsdatabank",who:"Adjunct",d:"Met opdracht over meerdere opleidingen, CV en motivatiebrief.",own:"Ine & Marijke",link:"onboarding/",me:["done","Gestart 10 sept 2026"]},
      {t:"Welkom-link persoonlijke gegevens",st:"ok",w:"Personeelsdatabank",who:"Nieuwe medewerker, Team Personeel",d:"Personeelsdossier, daarna review door Team Personeel.",me:["done","Goedgekeurd 18 sept 2026"]},
      {t:"Aanvangsbegeleiding",st:"ok",w:"Team Aanvangsbegeleiding",who:"Starter, coach",d:"P3 staat volgens de verwachting.",me:["plan","Loopt tot juni 2027"]}]},
  {n:"Opdracht",pr:"Praktijk 2 · P1",why:"Elk schooljaar de desiderata opvragen. De juiste mensen op de juiste plaats, met oog voor sterke punten en talenten.",
-  f:[{t:"Desiderata",st:"proto",w:"Personeelsdatabank",who:"Lesgever, adjunct",d:"Eén formulier voor alle clusters, elk jaar in maart.",own:"Ine & Marijke",link:"desiderata/",me:["plan","Open in maart 2027"]},
-     {t:"Aanbodbevraging NT2",st:"ok",w:"Forms",who:"Lesgevers NT2",d:"Extra bevraging in april, enkel voor NT2.",me:["plan","April 2027"]},
-     {t:"Functiebeschrijving",st:"dev",w:"SharePoint",who:"Directie",d:"Bestaande actualiseren, ontbrekende (ICT-profielen) aanvullen.",own:"Martine",me:["done","Functiebeschrijving lesgever"]}]},
+  f:[{t:"Desiderata",st:"proto",w:"Personeelsdatabank",who:"Leerkracht, adjunct",d:"Eén formulier voor alle clusters, elk jaar in maart.",own:"Ine & Marijke",link:"desiderata/",me:["plan","Open in maart 2027"]},
+     {t:"Aanbodbevraging NT2",st:"ok",w:"Forms",who:"Leerkrachten NT2",d:"Extra bevraging in april, enkel voor NT2.",me:["plan","April 2027"]},
+     {t:"Functiebeschrijving",st:"dev",w:"SharePoint",who:"Directie",d:"Bestaande actualiseren, ontbrekende (ICT-profielen) aanvullen.",own:"Martine",me:["done","Functiebeschrijving leerkracht"]}]},
  {n:"Afwezigheid en vervanging",pr:"Praktijk 2 · P1",whyLbl:"Uit de P1-schaal",why:"Bij afwezigheden en vervangingen communiceren we transparant, zodat cursisten kwaliteitsvol onderwijs blijven krijgen. Iedereen weet wat hij moet doen en van wie hij wat hoort.",
-  flow:[["Lesgever meldt","Zo snel mogelijk, via één kanaal: welke lessen, verwachte duur, is er een taak voor de cursisten?"],
-        ["Automatische melding","Adjunct, opleidingscoördinator en secretariaat van de campus krijgen tegelijk bericht."],
-        ["Adjunct beslist","Kort (1 of 2 lessen): verplaatsen, inhalen of een opdracht op afstand. Langer: een vervanger zoeken.",1],
-        ["Cursisten verwittigd","Door één vaste persoon, via één vast kanaal, met een standaardbericht: wat gebeurt er met de les?"],
-        ["Vervanging en overdracht","Een collega die wil uitbreiden (desiderata) of iemand uit de wervingsreserve. Krijgt planning, materiaal en cursistenlijst."],
-        ["Terugkeer","Overdracht terug naar de lesgever. Na een langdurige afwezigheid volgt een terugkeergesprek (zie hieronder)."]],
-  sub:{t:"Terugkeer na langdurige afwezigheid",intro:"Een warm en praktisch gesprek om de draad weer op te nemen. Het gaat over het werk, niet over de reden van de afwezigheid: medische informatie blijft bij de medewerker en de arbeidsarts. Een formeel re-integratietraject is iets anders en loopt via Team Personeel en de arbeidsarts (stap 7).",
-   flow:[["Contact tijdens de afwezigheid","Vooraf afgesproken en licht: wie houdt contact (bv. de adjunct) en hoe vaak. De medewerker kiest of en hoe. Geen werkvragen."],
-         ["Terugkeer aangekondigd","Team Personeel meldt de datum aan de adjunct. Coördinator en vervanger weten het ook."],
-         ["Terugkeergesprek","Vóór of in de eerste week, 30 minuten, met de adjunct of een vertrouwde collega naar keuze. Samen beslissen over een geleidelijke opstart of een aangepaste opdracht.",1],
+  kader:{t:"Afsprakenkader afwezigheden",by:"Voorstel van Nick · bespreekversie, nog niet juridisch gevalideerd",doel:"Crescendo CVO gaat duidelijk, consequent en zorgzaam om met afwezigheden. Het kader regelt de melding en registratie, de communicatie naar cursisten, de continuïteit van opleidingen en diensten, vervangingen, gemiste lessen, het contact met afwezige collega's en re-integratie."},
+  flow:[["Melden","Het personeelslid belt zo snel mogelijk het secretariaat van de eigen campus (Halle en Rode: ziekentelefoon; onbereikbaar: campus Mechelen). Deelt de vermoedelijke duur mee en meldt een verlenging opnieuw."],
+        ["Registreren","Het secretariaat noteert de afwezigheid in het Excelbestand, met de getroffen lessen of diensten. Geen diagnose of medische details."],
+        ["Doorgeven","Het secretariaat verwittigt Team Personeel, de adjunct-directeur en de betrokken coördinator."],
+        ["Cursisten verwittigen","Team Cursistenadministratie, via Athenasoft-sms, e-mail of telefoon, eventueel meertalig. De communicatie wordt geregistreerd."],
+        ["Oplossing en beslissing","De coördinator onderzoekt een oplossing. De adjunct-directeur beslist over vervanging en annulering; bij NT2 of DS de coördinator, enkel met een expliciet mandaat.",1],
+        ["Na werkhervatting","Bekijken of de leerplandoelen en evaluaties nog haalbaar zijn. De leerkracht moet gemiste lessen niet inhalen."]],
+  sporen:[["Acute afwezigheid","Het secretariaat brengt de getroffen lessen en de gekende duur in kaart. Adjunct en coördinator zoeken een onmiddellijke oplossing: een beschikbare collega, een bestaande vervangtaak, een andere organisatie of uitzonderlijk een annulering."],
+          ["Minder dan 10 werkdagen","De adjunct of gemandateerde coördinator brengt de impact in kaart en onderzoekt met Team Personeel een vervanging, onder meer via de aanvullende leraarsuren voor niet-reguliere vervangingen. Eerst een vervanging onderzoeken, dan pas annuleren. Niet elke afwezigheid leidt tot vervanging."],
+          ["Minstens 10 werkdagen","De adjunct onderzoekt met Team Personeel de reguliere vervanging en bespreekt met de coördinator de continuïteit van de opleiding. De reguliere regeling vraagt in principe 10 opeenvolgende werkdagen en kent beperkingen volgens het aanvangsmoment; uitzonderingen zijn mogelijk."]],
+  rollen:[["Secretariaat","Registratie, informatie doorgeven, cursisten verwittigen"],["Coördinator","Pedagogische en organisatorische oplossingen onderzoeken"],["Adjunct-directeur","Beslissing over vervanging en lesannulering"],["Coördinator NT2 / DS","Beslissing binnen een expliciet toegekend mandaat"],["Team Personeel","Personeelsadministratie en aanstellingsmogelijkheden"]],
+  gemist:[["Doelen en evaluaties blijven haalbaar","Geen bijkomende maatregel"],["Doelen of evaluaties komen in het gedrang","De coördinator onderzoekt een aangepaste planning of bijkomende lestijden"],["Correct evalueren lukt niet binnen de voorziene periode","Overleg met Marleen over bijkomende lestijden en eventueel een uitgestelde evaluatiebeslissing, rekening houdend met volgtijdelijkheid"]],
+  blokken:[
+   {t:"Continuïteit van lessen en lesmateriaal",p:["Elke leerkracht houdt de digitale leeromgeving het hele jaar actueel en toegankelijk voor bevoegde collega's en vervangers. Minimaal terug te vinden: de moduleplanning, behandelde leerinhouden en competenties, uitgevoerde en geplande evaluaties, en het lesmateriaal.","Dit is een vaste afspraak over de klaspraktijk, geen extra werk tijdens ziekte. Van een arbeidsongeschikte leerkracht wordt geen overdracht, voorbereiding of aanvulling verwacht."]},
+   {t:"Administratieve en ondersteunende medewerkers",p:["Dezelfde meldingsprocedure geldt. Bij acute afwezigheid bepaalt de leidinggevende welke dringende taken worden overgenomen en welke kunnen wachten. Bij langere afwezigheid worden essentiële taken herverdeeld en onderzoekt Team Personeel zo nodig een vervanging. Voor leidinggevende functies wordt vooraf een plaatsvervanger afgesproken."]},
+   {t:"Contact met langdurig afwezige medewerkers",p:["Katrien T. is het aanspreekpunt voor technische en administratieve vragen, in afstemming met Team Personeel. De adjunct-directeur of de coördinator NT2 onderhoudt het menselijke contact.","Dat contact is zorgzaam, vrijwillig en afgestemd op de wensen van de medewerker. Er wordt geen diagnose gevraagd en geen antwoordplicht opgelegd. Het contact kan ondersteuning bieden en, als het past, een terugkeer bespreekbaar maken."]},
+   {t:"Re-integratie na langdurige ziekte",p:["Crescendo CVO volgt de regelgeving en het kader van de scholengroep, dat nog moet komen. Het personeelslid kan zelf een informeel of formeel traject aanvragen. Vanaf 8 weken arbeidsongeschiktheid kan een inschatting van het arbeidspotentieel aan bod komen; na 6 maanden kunnen verplichtingen voor een formeel traject gelden."],
+    li:["Team Personeel volgt de administratie op en stemt tijdig af met de scholengroep.","De leidinggevende onderhoudt passend menselijk contact.","De preventieadviseur-arbeidsarts beoordeelt de medische mogelijkheden; de directie doet geen medische beoordeling.","Afspraken over aangepast werk of geleidelijke hervatting worden volgens de geldende procedure vastgelegd."],
+    na:"Nog te ontvangen van de scholengroep: uniforme procedure, rolverdeling, termijnen, richtlijnen voor gesprekken, sjabloon voor plannen en regels voor vertrouwelijke gegevens."},
+   {t:"Zorgzame aandacht bij belangrijke gebeurtenissen",p:["Het directieteam werkt een eenvoudige, consequente regeling uit voor langdurige ziekte, overlijden, geboorte of adoptie en andere ingrijpende gebeurtenissen. Rekening houdend met de wensen van de medewerker, de aard van de gebeurtenis en een haalbaar budget. Het initiatief blijft persoonlijk en niet louter automatisch."]}],
+  sub:{t:"Aanvulling: terugkeergesprek",intro:"Niet in het afsprakenkader van Nick, wel eerder voorgesteld in de tijdlijn. Een warm en praktisch gesprek om de draad weer op te nemen na een langdurige afwezigheid. Het gaat over het werk, niet over de reden van de afwezigheid. Een formeel re-integratietraject staat hierboven.",
+   flow:[["Terugkeer aangekondigd","Team Personeel meldt de datum aan de adjunct. Coördinator en vervanger weten het ook."],
+         ["Terugkeergesprek","Vóór of in de eerste week, 30 minuten, met de adjunct of de coördinator NT2. Samen beslissen over een geleidelijke opstart of een aangepaste opdracht.",1],
          ["Overdracht door de vervanger","Waar staan de cursisten, wat is er gebeurd in de lessen, waar staat het materiaal? Liefst samen, 15 minuten."],
-         ["Opvolgmoment","Na vier tot zes weken kort: hoe gaat het? Zijn de afspraken nog goed?"],
-         ["Indien nodig: re-integratie","Lukt de hervatting niet zoals gehoopt, dan start een formeel traject via de arbeidsarts en Team Personeel."]],
+         ["Opvolgmoment","Na vier tot zes weken kort: hoe gaat het? Zijn de afspraken nog goed?"]],
    onderwerpen:["Welkom terug: zeggen dat je blij bent dat de collega er weer is.","Wat is er veranderd? Collega's, cursisten, afspraken, systemen, lokalen.","Opdracht en tempo: geleidelijke opstart, tijdelijk minder taken, een vaste collega als aanspreekpunt.","Wat heb je nodig om goed te herstarten?","Wat vertellen we aan collega's en cursisten? De medewerker beslist.","Afspraken noteren en een opvolgmoment vastleggen."],
    niet:["Doorvragen naar de reden of de diagnose.","Meteen alle gemiste taken inhalen.","Beslissen over de medewerker zonder hem."],
-   vragen:["Vanaf hoeveel weken afwezigheid is een terugkeergesprek standaard (voorstel: 4 weken)?","Wie voert het gesprek, en mag de medewerker iemand anders kiezen?","Wat wordt vastgelegd, en waar? Voorstel: enkel de afspraken, in de HR-tool, nooit medische informatie.","Hoe en hoe vaak houden we contact tijdens de afwezigheid, en wie beslist dat?"]},
-
-  vragen:["Via welk kanaal meldt een lesgever een afwezigheid, en tot wanneer (bv. 2 uur voor de les)?","Wie verwittigt de cursisten: secretariaat, opleidingscoördinator of adjunct? En via Teams, sms of Athenasoft?","Vanaf hoeveel lessen zoeken we een vervanger in plaats van te verplaatsen of in te halen?","Wie zoekt de vervanger, en in welke volgorde: eigen vakgroep, collega's die willen uitbreiden, wervingsreserve?","Wanneer mag een les online doorgaan of vervangen worden door een opdracht?","Welke overdracht krijgt een vervanger minimaal, en waar staat die?"],
-  f:[{t:"Afwezigheid melden",st:"todo",w:"Personeelsdatabank (voorstel)",who:"Lesgever",d:"Eén meldformulier in plaats van losse mails en telefoons. Verwittigt automatisch de juiste mensen.",me:["done","1 melding (ziekte, 6 okt)"]},
-     {t:"Cursisten verwittigen",st:"todo",w:"Nog te bepalen",who:"Secretariaat of opleidingscoördinator",d:"Standaardbericht: les vervalt, wordt vervangen, verplaatst of gaat online.",me:["done","Cursisten verwittigd op 6 okt"]},
-     {t:"Vervanging zoeken",st:"proto",w:"Personeelsdatabank",who:"Adjunct",d:"Zoeken bij collega's die willen uitbreiden (desiderata) en in de wervingsreserve.",link:"wervingsreserve/",me:["na","Niet nodig: les ingehaald"]},
-     {t:"Overdracht aan vervanger",st:"todo",w:"Teams of opleidingssite",who:"Lesgever of coördinator, vervanger",d:"Planning, lesmateriaal en cursistenlijst op één vaste plek.",me:["na","–"]},
-     {t:"Terugkeergesprek",st:"todo",w:"HR-tool (enkel de afspraken)",who:"Medewerker, adjunct",d:"Na een langdurige afwezigheid: welkom, wat is veranderd, opstart en afspraken. Geen medische informatie.",me:["na","Niet van toepassing"]},
-     {t:"Procedure afwezigheden en vervangingen",st:"dev",w:"SharePoint",who:"Directie",d:"Bestaande procedure herwerken. Principes: kwaliteit, talenten, samenwerking, eerlijke verdeling, continuïteit.",own:"Voorbereiding directiedag",me:["na","–"]}]},
+   vragen:["Nemen we het terugkeergesprek op in het afsprakenkader?","Vanaf hoeveel weken afwezigheid is het standaard (voorstel: 4 weken)?","Wat wordt vastgelegd, en waar? Voorstel: enkel de afspraken, in de HR-tool, nooit medische informatie."]},
+  vragen:["Acute communicatie: Athenasoft-sms, meertaligheid en wat als het secretariaat onbereikbaar is?","Vervangingen: inzet van de aanvullende vervangingsuren en afspraken met Team Personeel.","Mandaten: beslissingsbevoegdheid van de coördinatoren NT2 en DS.","Plaatsvervanging: wie beslist als de adjunct of gemandateerde coördinator niet bereikbaar is?","Lesmateriaal: minimale afspraken voor heel het centrum.","Gemiste lessen: bijkomende lestijden, de grens van 92% en de gevolgen voor Vlaams opleidingsverlof (nog juridisch uit te klaren, voorlopig geen bindende norm).","Langdurige afwezigheid: contactafspraken en de rol van Katrien T.","Re-integratie: het kader van de scholengroep integreren.","Zorgzame aandacht: welke gebeurtenissen, welk budget, wie is verantwoordelijk?"],
+  bronnen:[["Melding van afwezigheid of ziekte (interne procedure, SharePoint)",""],["Directieverslag van 24 november, afwezigheden en vervangingen",""],["Edulex VWO/2024/01: Vervangingen in de centra voor volwassenenonderwijs","https://data-onderwijs.vlaanderen.be/edulex/document.aspx?docid=16091"],["Edulex PERS/2007/07: Ziekteverlof en verwante stelsels","https://data-onderwijs.vlaanderen.be/edulex/document.aspx?docid=13927"],["Omzendbrief controle op afwezigheid wegens ziekte","https://data-onderwijs.vlaanderen.be/doc/edulex/document/9246"],["Vlaanderen.be: re-integratie na ziekte","https://www.vlaanderen.be/onderwijsprofessionals/werken-in-het-onderwijs/ziekte-en-ongeval/re-integratie-na-ziekte-basis-tot-volwassenenonderwijs"]],
+  f:[{t:"Afsprakenkader afwezigheden",st:"dev",w:"SharePoint (na goedkeuring)",who:"Directie",d:"Bespreekversie. Vervangt na goedkeuring de procedure 'Melding van afwezigheid of ziekte'.",own:"Nick",me:["na","–"]},
+     {t:"Afwezigheid melden",st:"ok",w:"Telefoon secretariaat",who:"Personeelslid",d:"Telefonisch, zo snel mogelijk, met de vermoedelijke duur. Attesten naar Team Personeel en Certimed volgens de bestaande procedure.",me:["done","1 melding (ziekte, 6 okt)"]},
+     {t:"Registratie afwezigheden",st:"ok",w:"Excelbestand",who:"Secretariaat, Katrien T.",d:"Getroffen lessen of diensten en de communicatie naar cursisten. Geen medische details.",me:["na","–"]},
+     {t:"Cursisten verwittigen",st:"dev",w:"Athenasoft-sms, e-mail of telefoon",who:"Team Cursistenadministratie",d:"Eventueel meertalig. De communicatie wordt geregistreerd.",me:["done","Cursisten verwittigd op 6 okt"]},
+     {t:"Vervanging zoeken",st:"proto",w:"Personeelsdatabank",who:"Adjunct, Team Personeel",d:"Eerst een vervanging onderzoeken, dan pas annuleren. Ook in de wervingsreserve.",link:"wervingsreserve/",me:["na","Niet nodig"]},
+     {t:"Leeromgeving op orde",st:"todo",w:"Digitale leeromgeving",who:"Leerkracht",d:"Moduleplanning, behandelde inhouden, evaluaties en lesmateriaal toegankelijk voor een vervanger. Minimale afspraken nog vast te leggen.",me:["na","–"]},
+     {t:"Terugkeergesprek",st:"todo",w:"HR-tool (enkel de afspraken)",who:"Medewerker, adjunct",d:"Aanvulling, niet in het afsprakenkader. Welkom, wat is veranderd, opstart en afspraken.",me:["na","Niet van toepassing"]}]},
  {n:"Functioneren en coaching",pr:"Praktijk 3 · P2",why:"Formele gesprekken én een actieve feedbackcultuur, met tweerichtingsverkeer. Evaluaties zijn geen momentopname maar een kans om te groeien.",
   f:[{t:"Functioneringsgesprek",st:"dev",w:"HR-tool",who:"Medewerker, leidinggevende",d:"Formulier in de HR-tool; uitwerking op de directiedag P2 (24 nov).",me:["plan","Gepland mei 2027"]},
      {t:"Coachings- en begeleidingsgesprek",st:"dev",w:"HR-tool",who:"Medewerker, coach",d:"Informeel en ontwikkelingsgericht.",me:["done","Gesprek 20 okt 2026"]},
      {t:"Evaluatiegesprek",st:"dev",w:"HR-tool",who:"Medewerker, evaluatoren",d:"Indien nodig; transparant, rechtvaardig en stimulerend.",me:["na","Niet van toepassing"]}]},
  {n:"Professionele ontwikkeling",pr:"Praktijk 4 · P4",why:"Leren met impact: geen losse druppels, maar trajecten vanuit de 6 bouwstenen, volgens de SILVER-aanpak, op drie niveaus en verankerd in de vakgroep.",
   f:[{t:"POP",st:"proto",w:"Personeelsdatabank",who:"Medewerker, leidinggevende of coach",d:"Zelfreflectie op het minimumkompas van elke bouwsteen, in de kolom van je functie, met groeidoelen.",own:"Ine",link:"tijdlijn/#pop",me:["plan","Zelfreflectie ingevuld, gesprek 5 nov"]},
-     {t:"Leerpaden per bouwsteen (SILVER)",st:"dev",w:"SharePoint + Teams",who:"Lesgevers, begeleiders, directie",d:"Poolstervisie en Kwaliteitsvol uitgewerkt; de andere bouwstenen volgen het meerjarenplan 2026-2029.",own:"Bouwsteenteams",me:["plan","Poolstervisie vanaf feb 2027"]},
+     {t:"Leerpaden per bouwsteen (SILVER)",st:"dev",w:"SharePoint + Teams",who:"Leerkrachten, begeleiders, directie",d:"Poolstervisie en Kwaliteitsvol uitgewerkt; de andere bouwstenen volgen het meerjarenplan 2026-2029.",own:"Bouwsteenteams",me:["plan","Poolstervisie vanaf feb 2027"]},
      {t:"Aanvraag externe nascholing",st:"ok",w:"HR-tool",who:"Medewerker, directie",d:"Gekozen vanuit een traject of een groeidoel in het POP.",me:["done","Nascholing NT2 alfa, 2 dec"]},
      {t:"Vakgroep-intervisie",st:"dev",w:"Vakgroep + Teams",who:"Vakgroep, opleidingscoördinator",d:"Met de intervisiekaart van het lopende traject, 20 tot 30 minuten, geen verslagplicht.",me:["plan","Na blok 2 Kwaliteitsvol"]},
      {t:"Feedback op het traject",st:"dev",w:"Forms (eindscherm leerpad)",who:"Deelnemers, anoniem",d:"Max. 3 vragen; voedt de jaarlijkse zelfscan van de directie.",me:["plan","Einde traject"]}]},
@@ -687,20 +711,26 @@ function renderTimeline(){
   const s=STAGES[cur];
   $("#stagePanel").innerHTML=`<div class="sphead"><h3>${cur+1} · ${esc(s.n)}</h3><span class="tag">${esc(s.pr)}</span></div>
    <p class="sphead"><span class="why"><b>${s.whyLbl||"Uit onze visie"}:</b> ${esc(s.why)}</span></p>
-   ${s.flow?`<h4 class="subh">Voorstel verloop</h4><ol class="flow">${s.flow.map((x,i)=>`<li class="${x[2]?"dec":""}"><span class="fn">${i+1}</span><div><b>${esc(x[0])}</b><span class="d">${esc(x[1])}</span></div></li>`).join("")}</ol><h4 class="subh">Formulieren</h4>`:""}
-   ${view==="mw"?`<p class="hint">Weergave voor <b>Sofie Van Damme</b> (voorbeeld), lesgever NT2 sinds september 2026.</p>`:""}
+   ${s.kader?`<div class="kader"><div><b>${esc(s.kader.t)}</b><span class="hint"> · ${esc(s.kader.by)}</span></div><p style="margin:4px 0 0">${esc(s.kader.doel)}</p></div>`:""}
+   ${s.flow?`<h4 class="subh">${s.kader?"Verloop":"Voorstel verloop"}</h4><ol class="flow">${s.flow.map((x,i)=>`<li class="${x[2]?"dec":""}"><span class="fn">${i+1}</span><div><b>${esc(x[0])}</b><span class="d">${esc(x[1])}</span></div></li>`).join("")}</ol><h4 class="subh">Formulieren</h4>`:""}
+   ${view==="mw"?`<p class="hint">Weergave voor <b>Sofie Van Damme</b> (voorbeeld), leerkracht NT2 sinds september 2026.</p>`:""}
    <div class="forms">${s.f.map(f=>`<div class="fcard"><div class="t"><span>${esc(f.t)}</span><span class="pill ${ST[f.st][0]}">${ST[f.st][1]}</span></div>
      <div class="meta"><span class="tag">${esc(f.w)}</span></div>
      <div class="d">${esc(f.d)}</div>
      <div class="d"><b>Wie:</b> ${esc(f.who)}${f.own?` · <b>uitwerking:</b> ${esc(f.own)}`:""}</div>
      ${f.link?(f.link==="tijdlijn/#pop"?`<a class="link" href="#pop">Open het POP →</a>`:`<a class="link" href="${GH+f.link}" target="_blank" rel="noopener">Open het prototype →</a>`):""}
      ${view==="mw"?`<div class="mine ${f.me[0]}">${f.me[0]==="done"?"✓ ":f.me[0]==="plan"?"◷ ":""}${esc(f.me[1])}</div>`:""}</div>`).join("")}</div>
+   ${s.sporen?`<h4 class="subh">Drie sporen voor leerkrachten</h4><div class="sporen">${s.sporen.map((x,i)=>`<div class="spoor"><span class="sn">${["Acuut","< 10 dagen","≥ 10 dagen"][i]}</span><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join("")}</div>`:""}
+   ${s.rollen?`<div class="two"><div><h4 class="subh">Wie beslist wat?</h4><div class="scroll"><table class="simple"><tr><th>Wie</th><th>Verantwoordelijkheid</th></tr>${s.rollen.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div></div>
+     <div><h4 class="subh">Gemiste lessen en leerplandoelen</h4><p class="hint" style="margin:0 0 6px">Een zieke leerkracht moet gemiste lessen niet inhalen. Na werkhervatting:</p><div class="scroll"><table class="simple"><tr><th>Situatie</th><th>Aanpak</th></tr>${s.gemist.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div></div></div>`:""}
+   ${s.blokken?`<div class="blokken">${s.blokken.map(b=>`<div class="blok"><h4 class="subh">${esc(b.t)}</h4>${b.p.map(x=>`<p>${esc(x)}</p>`).join("")}${b.li?`<ul class="hex">${b.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${b.na?`<p class="hint">${esc(b.na)}</p>`:""}</div>`).join("")}</div>`:""}
    ${s.sub?`<div class="subblock"><h4 class="subh">${esc(s.sub.t)}</h4><p style="margin:0">${esc(s.sub.intro)}</p>
      <ol class="flow">${s.sub.flow.map((x,i)=>`<li class="${x[2]?"dec":""}"><span class="fn">${i+1}</span><div><b>${esc(x[0])}</b><span class="d">${esc(x[1])}</span></div></li>`).join("")}</ol>
      <div class="two"><div><h4 class="subh">Waarover praat je?</h4><ul class="hex">${s.sub.onderwerpen.map(q=>`<li>${esc(q)}</li>`).join("")}</ul><p class="hint" style="margin:8px 0 0">Coachende vragen voor dit gesprek staan in het tabblad <a href="#coaches">Coaches</a>.</p></div>
      <div><h4 class="subh">Liever niet</h4><ul class="hex">${s.sub.niet.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div></div>
      <div class="qbox"><h4 class="subh" style="margin:0">Te beslissen voor het terugkeergesprek</h4><ul class="hex">${s.sub.vragen.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div></div>`:""}
-   ${s.vragen?`<div class="qbox"><h4 class="subh" style="margin:0">Te beslissen bij het herwerken van de procedure</h4><ul class="hex">${s.vragen.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`:""}`;
+   ${s.vragen?`<div class="qbox"><h4 class="subh" style="margin:0">${s.kader?"Openstaande beslissingen":"Te beslissen bij het herwerken van de procedure"}</h4><ul class="hex">${s.vragen.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`:""}
+   ${s.bronnen?`<div class="bronnen"><h4 class="subh">Bronnen en juridische toetsing</h4><ul>${s.bronnen.map(b=>`<li>${b[1]?`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`:esc(b[0])}</li>`).join("")}</ul><p class="hint" style="margin:0">Bespreekversie, geen juridisch gevalideerde procedure. De GO!-rechtspositieregels en het decreet volwassenenonderwijs worden bij de definitieve goedkeuring mee getoetst.</p></div>`:""}`;
 }
 $$("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;$$("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTimeline()});
 
@@ -732,7 +762,7 @@ const KOMPAS={"Kwaliteitsvol":{
  q:[{t:"Waar werken we naartoe?",s:"het doel · feed-up"},{t:"Hoe raken wij daar met cursisten?",s:"de leeractiviteit · feedback",dev:1},{t:"Hoe weten we waar ze staan?",s:"de evaluatie · feedback"},{t:"Wat is de volgende stap?",s:"de lus terug · feedforward",dev:1}],
  cells:{
   klas:["Elke leerkracht maakt bij de start van de module of les duidelijk welke doelen gelden en op welk niveau, in taal die de cursist begrijpt.","Wat geëvalueerd wordt, is geoefend. De weg mag verschillen, de lat niet.","Elke leerkracht bepaalt duidelijke criteria voor de evaluatie. Cursisten kennen deze verwachtingen. De evaluatievorm past bij het doel.","Elke cursist krijgt minstens twee keer feedback vóór het einde van de module, op een tijdstip waarop hij er nog iets aan kan doen."],
-  opl:["De doelen van de opleiding worden verdeeld over de modules. Elke lesgever kan raadplegen wat vóór en wat ná zijn module komt.","Binnen de opleiding gelden geen tegenstrijdige verwachtingen tussen modules of lesgevers. Waar ze botsen, wordt dat in de vakgroep uitgeklaard.","De opleiding kan tonen dat alle competenties uit het profiel ergens geëvalueerd worden, en dat de evaluaties gespreid zijn.","Wat evaluaties opleveren, wordt minstens één keer per jaar in de vakgroep besproken en stuurt het programma bij."],
+  opl:["De doelen van de opleiding worden verdeeld over de modules. Elke leerkracht kan raadplegen wat vóór en wat ná zijn module komt.","Binnen de opleiding gelden geen tegenstrijdige verwachtingen tussen modules of leerkrachten. Waar ze botsen, wordt dat in de vakgroep uitgeklaard.","De opleiding kan tonen dat alle competenties uit het profiel ergens geëvalueerd worden, en dat de evaluaties gespreid zijn.","Wat evaluaties opleveren, wordt minstens één keer per jaar in de vakgroep besproken en stuurt het programma bij."],
   cen:["Het aanbod dekt het gevalideerd doelenkader. Het centrum stelt de opleidingsprofielen actief ter beschikking van wie lesgeeft.","Professionalisering ondersteunt precies dit, en wordt gegeven door collega's die het zelf doen.","Het centrum kijkt met kwalitatieve én kwantitatieve bronnen naar de evaluatiepraktijk. Resultaten gaan terug naar de opleidingen, nooit naar personen.","De kwaliteitscyclus draait: meten leidt tot beslissen, en wat beslist wordt, wordt teruggekoppeld."]},
  note:"Eerste voorzet van het bouwsteenteam, niet definitief. Vraag 2 en 4 werkt het team verder uit op 8 januari. Vraag 3 in de klas: het team twijfelt nog tussen verwachtingen en beoordelingscriteria."}};
 const VISIE=[
@@ -742,7 +772,7 @@ const VISIE=[
  {p:"4 · Professionele ontwikkeling",s:["Ik heb zicht op de ontwikkelnoden van mijn medewerkers en van mijn team.","Ik stimuleer wederzijds leren, zodat collega's putten uit elkaars expertise en ervaring."]},
  {p:"5 · Waardering",s:["Ik erken en waardeer niet alleen prestaties, maar ook inzet en betrokkenheid.","Door die waardering stimuleer ik medewerkers om te blijven groeien."]}];
 const LV=["Nog niet","Soms","Vast in mijn praktijk","Ik help anderen"];
-const FUNCS={lk:{cols:["klas"],who:"Voorbeeld: Sofie Van Damme, lesgever NT2 · schooljaar 2026-2027"},oc:{cols:["klas","opl"],who:"Voorbeeld: Pieter Claes, opleidingscoördinator Talen, geeft ook les"},ad:{cols:["cen"],visie:true,who:"Voorbeeld: adjunct-directeur"}};
+const FUNCS={lk:{cols:["klas"],who:"Voorbeeld: Sofie Van Damme, leerkracht NT2 · schooljaar 2026-2027"},oc:{cols:["klas","opl"],who:"Voorbeeld: Pieter Claes, opleidingscoördinator Talen, geeft ook les"},ad:{cols:["cen"],visie:true,who:"Voorbeeld: adjunct-directeur"}};
 const SC={zelf:{},gesprek:{}};
 const setS=(f,b,c,vals)=>vals.forEach((v,i)=>{SC.zelf[`${f}|${b}|${c}|${i}`]=v});
 setS("lk","Kwaliteitsvol","klas",[3,2,2,1]);setS("oc","Kwaliteitsvol","klas",[3,3,2,2]);setS("oc","Kwaliteitsvol","opl",[2,2,1,2]);setS("ad","Kwaliteitsvol","cen",[2,1,2,1]);
@@ -765,7 +795,7 @@ function renderPOP(){
     else cells=`<span class="kopm">kompas in opmaak · ${esc(BC[k].th)}</span>`;
     return`<button class="krow" style="${bv(k)}" data-k="${esc(k)}" aria-pressed="${k===psel}">${chip(k)}<span class="kcells">${cells}</span></button>`}).join("");
   $$("#kOverview .krow").forEach(b=>b.onclick=()=>{psel=b.dataset.k;renderPOP()});
-  $("#pVisieNote").textContent=F.visie?"Voor leidinggevenden is de visietekst personeelsbeleid het minimum, naast de kolom \"In het centrum\" van elk kompas.":"Voor lesgevers en coördinatoren is het onderwijsbeleid, met de 6 bouwstenen, de kapstok. De visieteksten voor andere functies (administratie, ICT, trajectbegeleiding, zorg) volgen nog.";
+  $("#pVisieNote").textContent=F.visie?"Voor leidinggevenden is de visietekst personeelsbeleid het minimum, naast de kolom \"In het centrum\" van elk kompas.":"Voor leerkrachten en coördinatoren is het onderwijsbeleid, met de 6 bouwstenen, de kapstok. De visieteksten voor andere functies (administratie, ICT, trajectbegeleiding, zorg) volgen nog.";
   renderDetail();renderFull();renderGoals();markStep();renderVerslag();
 }
 function lvRadios(key){const S=SC[pbron];return`<div class="lv" role="radiogroup" aria-label="Hoe sterk zit dit in jouw praktijk?">${LV.map((l,j)=>`<label><input type="radio" name="r-${esc(key)}" value="${j+1}" data-key="${esc(key)}" ${S[key]===j+1?"checked":""}>${l}</label>`).join("")}</div>`}
@@ -856,7 +886,7 @@ const VIZ=[
   min:["Geen vergelijking met vorig jaar in hetzelfde beeld","Minder een totaalbeeld dan het spinnenweb"]},
  {t:"Groeilijn",f:vGroei,
   bouw:"Per bouwsteen een lijn van 1 tot 4. Een open bolletje toont vorig jaar, een ruitje de inschatting na het gesprek, een vol bolletje de zelfreflectie nu. De gekleurde lijn ertussen is de groei.",
-  lees:"Hoe langer de gekleurde lijn, hoe meer groei. Hier is de groei het grootst bij Kwaliteitsvol. Ligt het ruitje ver van het volle bolletje, dan kijken medewerker en leidinggevende verschillend naar dezelfde bouwsteen: bij Kwaliteitsvol en Innovatief schat het gesprek hoger in dan de lesgever zelf.",
+  lees:"Hoe langer de gekleurde lijn, hoe meer groei. Hier is de groei het grootst bij Kwaliteitsvol. Ligt het ruitje ver van het volle bolletje, dan kijken medewerker en leidinggevende verschillend naar dezelfde bouwsteen: bij Kwaliteitsvol en Innovatief schat het gesprek hoger in dan de leerkracht zelf.",
   plus:["Groei is meteen zichtbaar","Nauwkeurig en makkelijk te lezen","Geschikt voor het coachingsgesprek en de terugblik in juni"],
   min:["Toont per bouwsteen een gemiddelde, niet per kompasvraag","Minder beeldend"]},
  {t:"Honingraat",f:vHoning,
@@ -872,7 +902,7 @@ function renderViz(){
 $("#toViz").onclick=()=>$("#vizOpties").scrollIntoView({behavior:"smooth"});
 
 // ---------------- verslag coachingsgesprek ----------------
-const PERS={lk:{naam:"Sofie Van Damme",functie:"Lesgever NT2",coach:"Adjunct-directeur NT2"},oc:{naam:"Pieter Claes",functie:"Opleidingscoördinator Talen",coach:"Adjunct-directeur Talen"},ad:{naam:"Adjunct-directeur (voorbeeld)",functie:"Adjunct-directeur",coach:"Directeur"}};
+const PERS={lk:{naam:"Sofie Van Damme",functie:"Leerkracht NT2",coach:"Adjunct-directeur NT2"},oc:{naam:"Pieter Claes",functie:"Opleidingscoördinator Talen",coach:"Adjunct-directeur Talen"},ad:{naam:"Adjunct-directeur (voorbeeld)",functie:"Adjunct-directeur",coach:"Directeur"}};
 const NOTES={};
 const NF=[["goed","Wat loopt goed?"],["groei","Waar wil je groeien, en waarom?"],["afspraken","Afspraken en ondersteuning"]];
 function vItems(){
@@ -975,9 +1005,9 @@ function renderTeam(){
   const sorted=[...S].sort((a,b)=>b.nood-a.nood||a.m-b.m),gt=[...S].sort((a,b)=>b.goals-a.goals)[0];
   const scope=cl?`cluster ${cl}`:"het centrum";
   $("#tKpi").innerHTML=`<div class="kpi"><span>POP's ingevuld</span><b>${done.length}/${sel.length}</b><small>${sel.length-done.length} nog open</small></div>
-   <div class="kpi"><span>Coachingsgesprek gevoerd</span><b>${sel.filter(p=>p.st==="gesprek").length}</b><small>van ${sel.length} lesgevers</small></div>
+   <div class="kpi"><span>Coachingsgesprek gevoerd</span><b>${sel.filter(p=>p.st==="gesprek").length}</b><small>van ${sel.length} leerkrachten</small></div>
    <div class="kpi warn"><span>Grootste nood</span><b>Kwaliteitsvol · ${QSHORT[sorted[0].i]}</b><small>${Math.round(sorted[0].nood*100)}% op "nog niet" of "soms"</small></div>
-   <div class="kpi"><span>Meest gekozen groeidoel</span><b>${QSHORT[gt.i]}</b><small>${gt.goals} ${gt.goals===1?"lesgever":"lesgevers"}</small></div>`;
+   <div class="kpi"><span>Meest gekozen groeidoel</span><b>${QSHORT[gt.i]}</b><small>${gt.goals} ${gt.goals===1?"leerkracht":"leerkrachten"}</small></div>`;
   $("#tHeat").innerHTML=`<span></span>${[1,2,3,4].map(n=>`<span class="hh">Vraag ${n}</span>`).join("")}`+BOUW.map(b=>{
     if(!KOMPAS[b.k])return`<span>${chip(b.k)}</span><div class="open">kompas in opmaak</div>`;
     return`<span>${chip(b.k)}</span>`+S.map(s=>{const p=Math.round(s.nood*100);return`<div class="hc" style="background:color-mix(in srgb,${b.t} ${10+Math.round(s.nood*90)}%,var(--surface));color:${s.nood>.55?"#fff":"var(--fg)"}">${p}%<small>${QSHORT[s.i]}${cl?` · centrum ${Math.round(s.ca*100)}%`:""}</small></div>`}).join("")}).join("");
@@ -986,13 +1016,13 @@ function renderTeam(){
   const t=sorted[0],t2=sorted[1],insp=done.filter(p=>src(p).some(v=>v===4)).length;
   $("#tConcl").innerHTML=`<h3>Wat betekent dit voor ${esc(scope)}?</h3><ul class="hex">
    <li><b>Vraag ${t.i+1}, ${QSHORT[t.i].toLowerCase()}:</b> ${Math.round(t.nood*100)}% staat op "nog niet" of "soms". Het minimum in de klas: <i>${esc(K.cells.klas[t.i])}</i></li>
-   <li><b>Vraag ${t2.i+1}, ${QSHORT[t2.i].toLowerCase()}:</b> ${Math.round(t2.nood*100)}%. ${t2.goals} ${t2.goals===1?"lesgever koos":"lesgevers kozen"} dit als groeidoel.</li>
+   <li><b>Vraag ${t2.i+1}, ${QSHORT[t2.i].toLowerCase()}:</b> ${Math.round(t2.nood*100)}%. ${t2.goals} ${t2.goals===1?"leerkracht koos":"leerkrachten kozen"} dit als groeidoel.</li>
    ${[t,t2].some(s=>K.q[s.i].dev)?`<li>Let op: vraag 2 en 4 zijn nog in uitwerking door het bouwsteenteam.</li>`:""}
    <li>${insp} ${insp===1?"collega staat":"collega's staan"} op minstens één vraag op "ik help anderen". Zij kunnen de vakgroep-intervisie mee begeleiden.</li>
    <li>Het leerpad Kwaliteitsvol loopt in 2026-2027. Bespreek in de vakgroep welke kompasvraag eerst aandacht krijgt.</li></ul>`;
-  if(!cl){$("#tPeople").innerHTML=`<h3>Individuele POP's</h3><p class="hint">Op centrumniveau toont de databank enkel anonieme cijfers. Kies een cluster om de POP's van jouw lesgevers te zien.</p>`;return}
-  $("#tPeople").innerHTML=`<h3>Lesgevers cluster ${esc(cl)} · Kwaliteitsvol in de klas</h3><p class="hint">Zichtbaar voor de adjunct van deze cluster als leidinggevende.</p>
-   <div class="scroll"><table class="heat" style="${bv(KV)}"><tr><th>Lesgever</th><th>Status</th>${QSHORT.map((q,i)=>`<th>${i+1} · ${q}</th>`).join("")}<th>Groeidoelen</th></tr>
+  if(!cl){$("#tPeople").innerHTML=`<h3>Individuele POP's</h3><p class="hint">Op centrumniveau toont de databank enkel anonieme cijfers. Kies een cluster om de POP's van jouw leerkrachten te zien.</p>`;return}
+  $("#tPeople").innerHTML=`<h3>Leerkrachten cluster ${esc(cl)} · Kwaliteitsvol in de klas</h3><p class="hint">Zichtbaar voor de adjunct van deze cluster als leidinggevende.</p>
+   <div class="scroll"><table class="heat" style="${bv(KV)}"><tr><th>Leerkracht</th><th>Status</th>${QSHORT.map((q,i)=>`<th>${i+1} · ${q}</th>`).join("")}<th>Groeidoelen</th></tr>
    ${sel.map(p=>`<tr><td><b>${esc(p.n)}</b></td><td><span class="pill ${p.st==="gesprek"?"s-ok":p.st==="ingevuld"?"s-proto":"s-dev"}">${p.st==="gesprek"?"gesprek gevoerd":p.st==="ingevuld"?"zelfreflectie ingevuld":"nog niet ingevuld"}</span></td>${p.st==="open"?QSHORT.map(()=>`<td class="lc">–</td>`).join(""):src(p).map(v=>`<td class="lc lc${v}">${LV[v-1]}</td>`).join("")}<td>${p.st==="open"?"–":p.goals.map(i=>QSHORT[i]).join(", ")}</td></tr>`).join("")}</table></div>`;
 }
 $("#tCl").onchange=renderTeam;$("#tBron").onchange=renderTeam;
@@ -1065,17 +1095,17 @@ function bindPlanCommon(){
 }
 const TEAM=[
   ["Sofie Van Damme","NT2 · avond","gepland","do 15 okt · 18:30 · campus"],
-  ["Lesgever B","NT2 · dag","ingediend",""],
-  ["Lesgever C","NT2 · avond","gepland","di 20 okt · 10:00 · Teams"],
-  ["Lesgever D","NT2 · dag","niet",""],
-  ["Lesgever E","NT2 · avond","gehad","ma 12 okt · verslag klaar"],
-  ["Lesgever F","NT2 · dag","ingediend",""],
-  ["Lesgever G","NT2 · dag","gepland","wo 21 okt · 13:30 · campus"],
-  ["Lesgever H","NT2 · avond","niet",""]];
+  ["Leerkracht B","NT2 · dag","ingediend",""],
+  ["Leerkracht C","NT2 · avond","gepland","di 20 okt · 10:00 · Teams"],
+  ["Leerkracht D","NT2 · dag","niet",""],
+  ["Leerkracht E","NT2 · avond","gehad","ma 12 okt · verslag klaar"],
+  ["Leerkracht F","NT2 · dag","ingediend",""],
+  ["Leerkracht G","NT2 · dag","gepland","wo 21 okt · 13:30 · campus"],
+  ["Leerkracht H","NT2 · avond","niet",""]];
 const TST={niet:["n","POP nog niet ingediend"],ingediend:["warn","POP ingediend · nog niet gepland"],gepland:["info","gepland"],gehad:["ok","gesprek gehad"]};
 function coachView(){const n=k=>TEAM.filter(r=>r[2]===k).length;
   return`<div style="display:flex;flex-direction:column;gap:14px">
-  <div class="pkpi"><div><b>${TEAM.length}</b><span>lesgevers bij jou</span></div><div><b>${n("gepland")}</b><span>gepland</span></div><div><b>${n("gehad")}</b><span>gesprek gehad</span></div><div><b>${n("ingediend")}</b><span>wachten op planning</span></div><div><b>${n("niet")}</b><span>POP nog niet ingediend</span></div></div>
+  <div class="pkpi"><div><b>${TEAM.length}</b><span>leerkrachten bij jou</span></div><div><b>${n("gepland")}</b><span>gepland</span></div><div><b>${n("gehad")}</b><span>gesprek gehad</span></div><div><b>${n("ingediend")}</b><span>wachten op planning</span></div><div><b>${n("niet")}</b><span>POP nog niet ingediend</span></div></div>
   <div class="scroll"><table class="simple"><tr><th>Medewerker</th><th>Groep</th><th>Status</th><th>Moment</th><th></th></tr>
   ${TEAM.map((r,i)=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="pst ${TST[r[2]][0]}">${TST[r[2]][1]}</span></td><td>${esc(r[3])}</td><td>${r[2]==="ingediend"||r[2]==="niet"?`<button class="small" data-rem="${i}">Stuur herinnering</button>`:r[2]==="gepland"?`<button class="small" data-pop="${i}">Open POP</button>`:`<button class="small" data-pop="${i}">Open verslag</button>`}</td></tr>`).join("")}
   </table></div>
@@ -1122,10 +1152,10 @@ function renderRQ(){const K=KOMPAS.Kwaliteitsvol,c=BC["Kwaliteitsvol"];
   $("#rqLv").innerHTML=ANK[rq].map((a,i)=>`<div class="lvc"><div class="tint" style="background:${tints[i]}"></div><b>${LV[i]}</b><span>${esc(a[0])}</span><span class="ask">${esc(a[1])}</span></div>`).join("")}
 $$("[data-rq]").forEach(b=>b.onclick=()=>{rq=+b.dataset.rq;$$("[data-rq]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderRQ()});
 const CASES=[
- {n:"Nadia, lesgever ICT",q:0,t:"Ik toon in de eerste les de modulefiche met alle doelen. Daarna ga ik er niet meer op in, want de cursisten weten het dan.",a:[1],u:"Soms. De doelen komen enkel bij de start aan bod, niet per les, en in de taal van de fiche. Doorvraag: 'Wat weten cursisten in week 6 nog van die doelen?'"},
- {n:"Tom, lesgever NT2",q:0,t:"Elke les begint met 'Vandaag kan je …' op het bord. Op het einde vraag ik: lukt het? Vorige maand deelde ik dat in de vakgroep; twee collega's doen het nu ook.",a:[3],u:"Ik help anderen. Het zit vast in elke les, en collega's hebben het overgenomen."},
- {n:"Els, lesgever Koken",q:3,t:"Ze krijgen feedback tijdens de praktijk, ik loop altijd rond. Een geplande tussentijdse feedback heb ik niet.",a:[1,2],u:"Twijfelgeval, hier verschillen coaches vaak. Voorstel: 'vast' als elke cursist het merkt en het op tijd komt; anders 'soms'. Doorvraag: 'Krijgt elke cursist twee keer feedback waar hij nog iets mee kan?' Leg jullie afspraak vast als anker."},
- {n:"Ahmed, lesgever Techniek",q:3,t:"Na hoofdstuk 2 is er een proefopdracht met een feedbackformulier, en halfweg de module een kort gesprekje met elke cursist.",a:[2],u:"Vast in mijn praktijk. Twee geplande momenten, voor elke cursist, op tijd."}];
+ {n:"Nadia, leerkracht ICT",q:0,t:"Ik toon in de eerste les de modulefiche met alle doelen. Daarna ga ik er niet meer op in, want de cursisten weten het dan.",a:[1],u:"Soms. De doelen komen enkel bij de start aan bod, niet per les, en in de taal van de fiche. Doorvraag: 'Wat weten cursisten in week 6 nog van die doelen?'"},
+ {n:"Tom, leerkracht NT2",q:0,t:"Elke les begint met 'Vandaag kan je …' op het bord. Op het einde vraag ik: lukt het? Vorige maand deelde ik dat in de vakgroep; twee collega's doen het nu ook.",a:[3],u:"Ik help anderen. Het zit vast in elke les, en collega's hebben het overgenomen."},
+ {n:"Els, leerkracht Koken",q:3,t:"Ze krijgen feedback tijdens de praktijk, ik loop altijd rond. Een geplande tussentijdse feedback heb ik niet.",a:[1,2],u:"Twijfelgeval, hier verschillen coaches vaak. Voorstel: 'vast' als elke cursist het merkt en het op tijd komt; anders 'soms'. Doorvraag: 'Krijgt elke cursist twee keer feedback waar hij nog iets mee kan?' Leg jullie afspraak vast als anker."},
+ {n:"Ahmed, leerkracht Techniek",q:3,t:"Na hoofdstuk 2 is er een proefopdracht met een feedbackformulier, en halfweg de module een kort gesprekje met elke cursist.",a:[2],u:"Vast in mijn praktijk. Twee geplande momenten, voor elke cursist, op tijd."}];
 const CSEL={};
 function renderCases(){$("#cases").innerHTML=CASES.map((c,i)=>{const s=CSEL[i];
   return`<div class="case"><div><b>${esc(c.n)}</b><div class="hint" style="margin:0">Vraag ${c.q+1} · ${esc(KOMPAS.Kwaliteitsvol.q[c.q].t)}</div></div><q>${esc(c.t)}</q>
