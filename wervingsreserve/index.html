@@ -1,4 +1,4 @@
- <meta charset="utf-8">
+<meta charset="utf-8">
 <title>Wervingsreserve Crescendo CVO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
@@ -293,7 +293,8 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <div class="f"><label for="fCV">CV *</label><div class="drop"><input id="fCV" type="file" accept=".pdf,.doc,.docx"><span class="hint">PDF of Word, max. 5 MB</span></div></div>
         <div class="f"><label for="fMot">Motivatiebrief</label><div class="drop"><input id="fMot" type="file" accept=".pdf,.doc,.docx"><span class="hint">Mag ook kort. Wat spreekt je aan in werken met volwassenen?</span></div></div>
         <div class="f full"><label for="fExtra">Andere documenten <span class="hint">· niet verplicht, bv. diploma, getuigschrift of attest kennis Nederlands</span></label><div class="drop"><input id="fExtra" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.png"><span class="hint">Meerdere bestanden mogelijk, max. 5 MB per bestand</span></div></div>
-        <div class="f full"><label class="consent"><input type="checkbox" id="fGdpr"> <span>Ik ga ermee akkoord dat Crescendo CVO mijn gegevens en documenten bijhoudt in de wervingsreserve, zodat ik gecontacteerd kan worden voor een passende opdracht. Na 2 jaar krijg ik de vraag of ik in de wervingsreserve wil blijven. Ik kan mijn gegevens altijd laten aanpassen of verwijderen. *</span></label></div>
+        <p class="f full hint" id="gdprInfo" hidden style="margin:0">We gebruiken je gegevens voor deze sollicitatie. Na afloop van de procedure verwijderen we ze, tenzij je hieronder aanduidt dat je ook in onze wervingsreserve wil.</p>
+        <div class="f full"><label class="consent"><input type="checkbox" id="fGdpr"> <span>Ik ga ermee akkoord dat Crescendo CVO mijn gegevens en documenten bijhoudt in de wervingsreserve, zodat ik gecontacteerd kan worden voor een passende opdracht. Na 2 jaar krijg ik de vraag of ik in de wervingsreserve wil blijven. Ik kan mijn gegevens altijd laten aanpassen of verwijderen. <span id="gdprStar">*</span><span id="gdprOpt" hidden class="hint">(niet verplicht)</span></span></label></div>
       </fieldset>
 
       <div class="formfoot">
@@ -475,6 +476,7 @@ code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding
         <li>Welk algemeen adres gebruiken we als afzender en voor antwoorden (bv. jobs@ of een no-reply)?</li>
         <li>Komen administratieve en ICT-profielen in dezelfde lijst, met Team Personeel als ontvanger?</li>
         <li>Bewaartermijn: 2 jaar zoals in het voorstel, of korter?</li>
+        <li>Wie via een vacature solliciteert, kiest zelf of hij ook in de wervingsreserve wil (vinkje niet verplicht). Wie dat niet aanvinkt: hoe lang bewaren we die sollicitatie na de beslissing? Voorstel: tot 6 maanden. Af te toetsen met de DPO.</li>
         <li>Taal: we vragen niet naar de moedertaal, wel naar de taal van het diploma en een attest Nederlands. Welk niveau is vereist per functie? Na te vragen bij Team Personeel.</li>
         <li>Mogen collega's elkaars kandidaten zien over clusters heen? (Aanbevolen: ja, zo benut je talent breder.)</li>
       </ul>
@@ -544,7 +546,7 @@ $("#fFunctie").innerHTML=chipHtml("functie",FUNCTIE);
 $("#fCluster").innerHTML=chipHtml("cluster",CLUSTERS.map(c=>c[0]),"checkbox",true);
 $("#fCampus").innerHTML=chipHtml("campus",CAMPUS);
 $("#fAvail").innerHTML=`<tr><th></th>${DAGEN.map(d=>`<th>${d}</th>`).join("")}</tr>`+DEEL.map(([k,l])=>`<tr><th style="text-align:left">${l}</th>${DAGEN.map(d=>`<td><input type="checkbox" name="mom" value="${d}-${k}" aria-label="${d} ${l}"></td>`).join("")}</tr>`).join("");
-function setIntText(){const v=$("#fBron").value==="vacature";$("#vacWrap").hidden=!v;
+function setIntText(){const v=$("#fBron").value==="vacature";$("#vacWrap").hidden=!v;$("#gdprInfo").hidden=!v;$("#gdprStar").hidden=v;$("#gdprOpt").hidden=!v;
   $("#intText").textContent=v?"Naast je reactie op deze vacature brengen we graag je interesses in kaart, zodat we je ook kunnen contacteren voor andere passende opdrachten.":"Waar ligt je interesse? Zo kunnen we je contacteren zodra er een opdracht is die bij je past."}
 $("#fBron").addEventListener("change",setIntText);
 $("#fDipTaal").addEventListener("change",e=>{$("#nlWrap").hidden=e.target.value!=="Een andere taal"});
@@ -573,7 +575,7 @@ $("#candForm").addEventListener("submit",e=>{
   if(!vals("cluster").length)miss.push("opleidingsdomein");
   if(!vals("campus").length)miss.push("campus");
   if(!$("#fDipTaal").value)miss.push("taal van je diploma");
-  if(!$("#fGdpr").checked)miss.push("toestemming bewaartermijn");
+  if(!$("#fGdpr").checked&&$("#fBron").value!=="vacature")miss.push("toestemming wervingsreserve");
   if(miss.length){$("#formErr").textContent="Nog in te vullen: "+miss.join(", ")+".";return}
   const today=TODAY.toISOString().slice(0,10);
   const c={id:data.length+1,voornaam:$("#fVoornaam").value.trim(),naam:$("#fNaam").value.trim(),email:$("#fMail").value.trim(),tel:$("#fTel").value,woon:$("#fWoon").value,
